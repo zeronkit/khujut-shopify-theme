@@ -1,0 +1,147 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Specifications table.
+  Sources, in order: the product metafield khujut.specs, then the fallback text, then basic product data.
+  khujut.specs can be:
+    - JSON: { "Battery": "30 h", "Display": "" }  (an empty value starts a group)
+    - multi-line text or a list of single-line text: "Battery: 30 h" per line, a line without a colon starts a group
+  Params: product, variant, fallback (text, same line format), show_basic (boolean), limit (rows shown before "Show all", 0 = all),
+          mode ('readout': only the first [limit] rows as label and value cells, for the readout column)
+  The compare drawer reads the th / td pairs of this table, so keep that structure.
+{%- endcomment -%}
+{%- liquid
+  assign field = product.metafields.khujut.specs
+  assign rows = ''
+  assign sep = '@@'
+  assign cell = '~~'
+  if field != blank
+    if field.type == 'json'
+      for pair in field.value
+        assign rows = rows | append: pair[0] | append: cell | append: pair[1] | append: sep
+      endfor
+    else
+      if field.type contains 'list.'
+        assign lines = field.value
+      else
+        assign lines = field.value | newline_to_br | split: '<br />'
+      endif
+      for line in lines
+        assign rows = rows | append: line | append: sep
+      endfor
+    endif
+  endif
+  if rows == blank and fallback != blank
+    assign lines = fallback | newline_to_br | split: '<br />'
+    for line in lines
+      assign rows = rows | append: line | append: sep
+    endfor
+  endif
+  if show_basic
+    if product.vendor != blank
+      assign spec_label = 'products.specs.brand' | t
+      assign rows = rows | append: spec_label | append: cell | append: product.vendor | append: sep
+    endif
+    if variant.sku != blank
+      assign spec_label = 'products.specs.sku' | t
+      assign rows = rows | append: spec_label | append: cell | append: variant.sku | append: sep
+    endif
+    if product.type != blank
+      assign spec_label = 'products.specs.type' | t
+      assign rows = rows | append: spec_label | append: cell | append: product.type | append: sep
+    endif
+    if variant.weight > 0
+      assign weight = variant.weight | weight_with_unit: variant.weight_unit
+      assign spec_label = 'products.specs.weight' | t
+      assign rows = rows | append: spec_label | append: cell | append: weight | append: sep
+    endif
+    if variant.barcode != blank
+      assign spec_label = 'products.specs.barcode' | t
+      assign rows = rows | append: spec_label | append: cell | append: variant.barcode | append: sep
+    endif
+  endif
+  assign row_list = rows | split: sep
+  assign total = 0
+  assign limit = limit | default: 0
+-%}
+{%- if mode == 'readout' -%}
+  {%- assign shown = 0 -%}
+  {%- capture cells -%}
+    {%- for raw in row_list -%}
+      {%- liquid
+        assign line = raw | strip
+        if line == blank or shown >= limit
+          continue
+        endif
+        if line contains cell
+          assign label = line | split: cell | first | strip
+          assign value = line | remove_first: label | remove_first: cell | strip
+        elsif line contains ':'
+          assign label = line | split: ':' | first | strip
+          assign value = line | remove_first: label | remove_first: ':' | strip
+        else
+          continue
+        endif
+        assign plain = value | downcase
+        if value == blank or plain contains 'applicable' or plain contains 'لا ينطبق'
+          continue
+        endif
+        assign shown = shown | plus: 1
+      -%}
+      <div class="kj-ro__cell">
+        <dt>{{ label | escape }}</dt>
+        <dd>{{ value | escape }}</dd>
+      </div>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if shown > 0 -%}<dl class="kj-ro__cells">{{ cells }}</dl>{%- endif -%}
+{%- else -%}
+{%- capture body -%}
+  {%- for raw in row_list -%}
+    {%- liquid
+      assign line = raw | strip
+      if line == blank
+        continue
+      endif
+      if line contains cell
+        assign label = line | split: cell | first | strip
+        assign value = line | remove_first: label | remove_first: cell | strip
+      elsif line contains ':'
+        assign label = line | split: ':' | first | strip
+        assign value = line | remove_first: label | remove_first: ':' | strip
+      else
+        assign label = line
+        assign value = ''
+      endif
+    -%}
+    {%- if value == blank -%}
+      <tr class="oh-specs__group{% if limit > 0 and total >= limit %} oh-specs__more{% endif %}"><th scope="colgroup" colspan="2">{{ label | escape }}</th></tr>
+    {%- else -%}
+      {%- assign total = total | plus: 1 -%}
+      <tr{% if limit > 0 and total > limit %} class="oh-specs__more"{% endif %}>
+        <th scope="row">{{ label | escape }}</th>
+        <td>{{ value | escape }}</td>
+      </tr>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if total > 0 -%}
+  <div class="oh-specs">
+    <table class="oh-specs__table">
+      <caption class="oh-visually-hidden">{{ product.title | escape }}</caption>
+      <tbody>{{ body }}</tbody>
+    </table>
+    {%- if limit > 0 and total > limit -%}
+      <button
+        type="button"
+        class="oh-link-button oh-specs__toggle"
+        data-oh-specs-toggle
+        aria-expanded="false"
+        data-more="{{ 'products.specs.show_all' | t: count: total | escape }}"
+        data-less="{{ 'products.specs.show_less' | t | escape }}"
+      >
+        {{- 'products.specs.show_all' | t: count: total -}}
+      </button>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+{%- endif -%}

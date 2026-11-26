@@ -1,0 +1,256 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Collection page: the comparison table. A one-line readout bar (title, items, brands, starting price and a
+  small figure cell), then the filter sidebar beside a table of parts with their key specs, price, Add and
+  Compare. "Cards" brings back a card grid. On phones every row becomes a spec card.
+{%- endcomment -%}
+{%- liquid
+  # A shopper's "Show" and "Table / Cards" choices are kept in hidden cart attributes, because Liquid cannot read URL parameters.
+  assign per_page = section.settings.per_page
+  assign chosen = cart.attributes['_oh_per_page'] | plus: 0
+  if section.settings.show_per_page and chosen >= 8 and chosen <= 48
+    assign per_page = chosen
+  endif
+  assign view = section.settings.default_view
+  assign chosen_view = cart.attributes['_kj_view']
+  if section.settings.show_view_switch and chosen_view == 'table' or section.settings.show_view_switch and chosen_view == 'cards'
+    assign view = chosen_view
+  endif
+  # The figure cell shows the collection's own image. Without one it shows a small tray of its first parts,
+  # so a collection never borrows another collection's photo.
+  assign banner_image = nil
+  assign banner_tray = false
+  if section.settings.show_image
+    assign banner_image = collection.image
+    if banner_image == blank and collection.products_count > 0
+      assign banner_tray = true
+    endif
+  endif
+  # Lowest price in the collection, worked out from its products.
+  assign price_floor = nil
+  for p in collection.products limit: 50
+    if p.gift_card? == false and price_floor == nil or p.gift_card? == false and p.price_min < price_floor
+      assign price_floor = p.price_min
+    endif
+  endfor
+  # Spec columns: the collection metafield khujut.spec_columns (for example "khujut.battery, weight") wins over the section settings.
+  assign col_source = collection.metafields.khujut.spec_columns.value | append: ''
+  if col_source == blank
+    assign col_source = section.settings.spec_1 | append: ',' | append: section.settings.spec_2 | append: ',' | append: section.settings.spec_3 | append: ',' | append: section.settings.spec_4
+  endif
+  assign cols = ''
+  assign labels = ''
+  assign col_tokens = col_source | split: ','
+  for token in col_tokens limit: 4
+    assign token = token | strip | downcase
+    if token == blank
+      continue
+    endif
+    assign short = token | split: '.' | last
+    assign label_key = 'kj.cols.' | append: short
+    assign label = label_key | t
+    if label contains 'ranslation missing' or label contains 'kj.cols.'
+      assign label = short | replace: '_', ' ' | capitalize
+    endif
+    assign cols = cols | append: token | append: ','
+    assign labels = labels | append: label | append: '|'
+  endfor
+  # Sort links in the table head keep the active filters.
+  assign sort_url = collection.url
+  assign qs = ''
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil
+        assign amount = filter.min_value.value | divided_by: 100.0
+        assign qs = qs | append: '&' | append: filter.min_value.param_name | append: '=' | append: amount
+      endif
+      if filter.max_value.value != nil
+        assign amount = filter.max_value.value | divided_by: 100.0
+        assign qs = qs | append: '&' | append: filter.max_value.param_name | append: '=' | append: amount
+      endif
+    else
+      for value in filter.active_values
+        assign qs = qs | append: '&' | append: value.param_name | append: '=' | append: value.value | url_encode
+      endfor
+    endif
+  endfor
+  if qs != ''
+    assign sort_url = sort_url | append: '?' | append: qs | remove_first: '&'
+  endif
+  assign caption = 'kj.sheet.caption' | t: name: collection.title
+-%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="oh-section oh-collection kj-cmp kj-cmp--{{ view }} color-{{ section.settings.color_scheme }}">
+  <div class="oh-wrap">
+    <header class="kj-bar">
+      <div class="kj-bar__title">
+        <p class="oh-eyebrow">{{ 'collections.eyebrow' | t }}</p>
+        <h1 class="oh-h2 kj-bar__h">{{ collection.title | escape }}</h1>
+      </div>
+      {%- if section.settings.show_readout and collection.products_count > 0 -%}
+        <dl class="kj-bar__cells">
+          <div class="kj-bar__cell">
+            <dt class="oh-spec-label">{{ 'collections.readout_items' | t }}</dt>
+            <dd>{{ collection.products_count }}</dd>
+          </div>
+          {%- if collection.all_vendors.size > 1 -%}
+            <div class="kj-bar__cell">
+              <dt class="oh-spec-label">{{ 'collections.readout_brands' | t }}</dt>
+              <dd>{{ collection.all_vendors.size }}</dd>
+            </div>
+          {%- endif -%}
+          {%- if price_floor != nil -%}
+            <div class="kj-bar__cell">
+              <dt class="oh-spec-label">{{ 'collections.readout_from' | t }}</dt>
+              <dd>{{ price_floor | money }}</dd>
+            </div>
+          {%- endif -%}
+        </dl>
+      {%- endif -%}
+      {%- if banner_image or banner_tray -%}
+        <figure class="kj-bar__fig">
+          {%- if banner_image -%}
+            <div class="kj-bar__plate">{% render 'image', image: banner_image, sizes: '160px', eager: true, max: 400 %}</div>
+          {%- else -%}
+            <ul class="kj-bar__plate kj-tray" role="list">
+              {%- for p in collection.products limit: 4 -%}
+                {%- if p.featured_media -%}
+                  <li class="kj-tray__cell">{% render 'image', image: p.featured_media.preview_image, sizes: '80px', eager: true, alt: p.title, max: 240 %}</li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <figcaption class="kj-bar__figcap oh-spec-label">{{ 'kj.sheet.fig' | t }} 1</figcaption>
+        </figure>
+      {%- endif -%}
+    </header>
+    {%- if section.settings.show_description and collection.description != blank -%}
+      <div class="oh-rte kj-bar__desc">{{ collection.description }}</div>
+    {%- endif -%}
+
+    {%- paginate collection.products by per_page -%}
+      <oh-facets class="oh-facets oh-facets--sidebar" data-section-id="{{ section.id }}">
+        {%- assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by -%}
+        {% render 'facets',
+          filters: collection.filters,
+          sort_options: collection.sort_options,
+          sort_by: collection.sort_by,
+          default_sort: collection.default_sort_by,
+          count: collection.products_count,
+          section_id: section.id,
+          clear_url: clear_url,
+          enable_filtering: section.settings.enable_filtering,
+          enable_sorting: section.settings.enable_sorting,
+          show_colour_bar: section.settings.show_colour_bar,
+          scheme: section.settings.color_scheme,
+          show_per_page: section.settings.show_per_page,
+          per_page: per_page,
+          view: view,
+          show_view_switch: section.settings.show_view_switch
+        %}
+
+        <div class="oh-facets__results" data-oh-results>
+          {%- if collection.products.size > 0 -%}
+            {%- if view == 'cards' -%}
+              <ul class="oh-grid oh-grid--3 oh-grid--m{{ section.settings.columns_mobile }} kj-cmp__cards" role="list" data-kj-items>
+                {%- for product in collection.products -%}
+                  {%- liquid
+                    assign eager = false
+                    if forloop.index <= 2
+                      assign eager = true
+                    endif
+                  -%}
+                  <li>{% render 'product-card', product: product, eager: eager, sizes: '(min-width: 1200px) 22vw, (min-width: 750px) 33vw, 50vw' %}</li>
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              {% render 'kj-spec-table',
+                products: collection.products,
+                cols: cols,
+                labels: labels,
+                caption: caption,
+                sort_by: collection.sort_by,
+                sort_url: sort_url,
+                compare: section.settings.show_compare,
+                uid: section.id
+              %}
+            {%- endif -%}
+          {%- else -%}
+            <div class="oh-empty oh-empty--signal">
+              <span class="oh-empty__icon" aria-hidden="true">{% render 'icon', name: 'filter' %}</span>
+              <p class="oh-h4">{{ 'collections.empty' | t }}</p>
+              <a class="oh-button oh-button--ghost" href="{{ clear_url }}" data-oh-facet-link>{{ 'collections.clear_all' | t }}</a>
+            </div>
+          {%- endif -%}
+          {%- assign shown = paginate.current_offset | plus: collection.products.size -%}
+          {% render 'pagination', paginate: paginate, style: section.settings.pagination_style, shown: shown %}
+        </div>
+      </oh-facets>
+    {%- endpaginate -%}
+  </div>
+  {%- if section.settings.show_compare -%}
+    {% render 'compare-tray', section_id: section.id, color_scheme: section.settings.color_scheme %}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:names.collection_grid",
+  "class": "oh-shopify-section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "header", "content": "t:labels.banner" },
+    { "type": "checkbox", "id": "show_description", "label": "t:labels.show_description", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "t:labels.show_collection_image", "default": true, "info": "t:info.banner_image" },
+    { "type": "checkbox", "id": "show_readout", "label": "t:labels.show_readout", "default": true, "info": "t:info.readout" },
+    { "type": "header", "content": "t:labels.kj_table" },
+    {
+      "type": "select",
+      "id": "default_view",
+      "label": "t:labels.kj_default_view",
+      "options": [
+        { "value": "table", "label": "t:options.kj_view_table" },
+        { "value": "cards", "label": "t:options.kj_view_cards" }
+      ],
+      "default": "table"
+    },
+    { "type": "checkbox", "id": "show_view_switch", "label": "t:labels.kj_view_switch", "default": true },
+    { "type": "text", "id": "spec_1", "label": "t:labels.kj_spec_1", "default": "khujut.connectivity", "info": "t:info.kj_spec_columns" },
+    { "type": "text", "id": "spec_2", "label": "t:labels.kj_spec_2", "default": "khujut.battery" },
+    { "type": "text", "id": "spec_3", "label": "t:labels.kj_spec_3", "default": "khujut.warranty" },
+    { "type": "text", "id": "spec_4", "label": "t:labels.kj_spec_4" },
+    { "type": "checkbox", "id": "show_compare", "label": "t:labels.kj_show_compare", "default": true },
+    { "type": "header", "content": "t:labels.products" },
+    { "type": "range", "id": "per_page", "label": "t:labels.products_per_page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:labels.pagination_style",
+      "options": [
+        { "value": "sheet", "label": "t:options.kj_pagination_sheet" },
+        { "value": "numbered", "label": "t:options.pagination_numbered" },
+        { "value": "load_more", "label": "t:options.pagination_load_more" },
+        { "value": "infinite", "label": "t:options.pagination_infinite" }
+      ],
+      "default": "sheet"
+    },
+    { "type": "checkbox", "id": "show_per_page", "label": "t:labels.show_per_page", "default": true, "info": "t:info.show_per_page" },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:labels.columns_mobile",
+      "info": "t:info.kj_cards_mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    { "type": "header", "content": "t:labels.filters" },
+    { "type": "checkbox", "id": "enable_filtering", "label": "t:labels.enable_filtering", "default": true, "info": "t:info.filters" },
+    { "type": "checkbox", "id": "show_colour_bar", "label": "t:labels.show_colour_bar", "default": true, "info": "t:info.colour_bar" },
+    { "type": "checkbox", "id": "enable_sorting", "label": "t:labels.enable_sorting", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

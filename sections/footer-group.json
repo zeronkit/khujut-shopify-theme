@@ -1,0 +1,75 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu-1": {
+          "type": "menu",
+          "settings": {
+            "menu": "main-menu"
+          }
+        },
+        "menu-2": {
+          "type": "menu",
+          "settings": {
+            "menu": "footer"
+          }
+        },
+        "newsletter-1": {
+          "type": "newsletter",
+          "settings": {}
+        },
+        "perk-1": {
+          "type": "perk",
+          "settings": {
+            "icon": "shield"
+          }
+        },
+        "perk-2": {
+          "type": "perk",
+          "settings": {
+            "icon": "truck"
+          }
+        },
+        "perk-3": {
+          "type": "perk",
+          "settings": {
+            "icon": "return"
+          }
+        },
+        "perk-4": {
+          "type": "perk",
+          "settings": {
+            "icon": "chat"
+          }
+        }
+      },
+      "block_order": [
+        "perk-1",
+        "perk-2",
+        "perk-3",
+        "perk-4",
+        "menu-1",
+        "menu-2",
+        "newsletter-1"
+      ],
+      "settings": {
+        "layout": "columns",
+        "show_brand": true,
+        "color_scheme": "scheme-2",
+        "show_social": true,
+        "show_follow_on_shop": true,
+        "show_country": true,
+        "show_language": true,
+        "show_payment": true,
+        "show_policies": true,
+        "show_powered_by": false
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

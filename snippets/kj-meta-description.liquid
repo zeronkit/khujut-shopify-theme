@@ -1,0 +1,47 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Meta description for every template. The description set in the admin wins; without it the text comes
+  from the page's own content (collection, product, article, page), then the store description, then a
+  sentence in the page language. Outputs plain text, at most 160 characters.
+{%- endcomment -%}
+{%- liquid
+  assign kj_desc = page_description
+  if kj_desc == blank
+    case request.page_type
+      when 'collection'
+        assign kj_desc = collection.description
+        if kj_desc == blank
+          assign kj_desc = 'general.meta.collection' | t: title: collection.title, shop: shop.name, count: collection.products_count
+        endif
+      when 'product'
+        assign kj_desc = product.description
+      when 'article'
+        assign kj_desc = article.excerpt_or_content
+      when 'blog'
+        assign kj_desc = 'general.meta.blog' | t: title: blog.title, shop: shop.name
+      when 'page'
+        assign kj_desc = page.content
+      when 'list-collections'
+        assign kj_desc = 'general.meta.collections' | t: shop: shop.name
+      when 'search'
+        if search.performed
+          assign kj_desc = 'general.meta.search_results' | t: terms: search.terms, shop: shop.name
+        else
+          assign kj_desc = 'general.meta.search' | t: shop: shop.name
+        endif
+      when 'cart'
+        assign kj_desc = 'general.meta.cart' | t: shop: shop.name
+      when 'policy'
+        assign kj_desc = 'general.meta.policy' | t: title: page_title, shop: shop.name
+      when '404'
+        assign kj_desc = 'general.meta.not_found' | t: shop: shop.name
+    endcase
+  endif
+  if kj_desc == blank
+    assign kj_desc = shop.description
+  endif
+  if kj_desc == blank
+    assign kj_desc = 'general.meta.default' | t: shop: shop.name
+  endif
+  echo kj_desc | strip_html | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' | strip_newlines | replace: '  ', ' ' | strip | truncate: 160
+-%}

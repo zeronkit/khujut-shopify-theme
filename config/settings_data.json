@@ -1,0 +1,452 @@
+{
+  "current": "Datasheet",
+  "presets": {
+    "Datasheet": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#F4F5F2",
+            "background_gradient": "",
+            "text": "#15181B",
+            "accent": "#0A6A4C",
+            "button": "#0A6A4C",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#0E2A24",
+            "background_gradient": "",
+            "text": "#E8F1ED",
+            "accent": "#7FE0B8",
+            "button": "#7FE0B8",
+            "button_label": "#0E2A24"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#E7EAE5",
+            "background_gradient": "",
+            "text": "#15181B",
+            "accent": "#095E44",
+            "button": "#15181B",
+            "button_label": "#F4F5F2"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#F6D32D",
+            "background_gradient": "",
+            "text": "#15181B",
+            "accent": "#0E2A24",
+            "button": "#15181B",
+            "button_label": "#F6D32D"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FFFFFF",
+            "background_gradient": "",
+            "text": "#15181B",
+            "accent": "#0A6A4C",
+            "button": "#0A6A4C",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#15181B",
+            "background_gradient": "",
+            "text": "#F4F5F2",
+            "accent": "#F6D32D",
+            "button": "#F6D32D",
+            "button_label": "#15181B"
+          }
+        }
+      },
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_heading_font": "archivo_n7",
+      "type_body_font": "ibm_plex_sans_n4",
+      "heading_scale": 100,
+      "body_scale": 100,
+      "page_width": 1400,
+      "corner_radius": 0,
+      "button_style": "solid",
+      "card_ratio": "1",
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "subtle",
+      "search_popular": "",
+      "corner_style": "sharp",
+      "card_style": "spec",
+      "spacing": "regular",
+      "type_scale": "balanced",
+      "size_option_names": "Size,Storage,Capacity,Memory,Length,Wattage,Taille,Größe,Talla,Beden",
+      "type_mono_font": "ibm_plex_mono_n4"
+    },
+    "Bench": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#F2F3F0",
+            "text": "#101317",
+            "accent": "#1C5BFF",
+            "button": "#101317",
+            "button_label": "#F2F3F0"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#101317",
+            "text": "#E8ECEF",
+            "accent": "#7FA6FF",
+            "button": "#E8ECEF",
+            "button_label": "#101317"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#E4E7E2",
+            "text": "#101317",
+            "accent": "#1546D1",
+            "button": "#101317",
+            "button_label": "#E4E7E2"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#1C5BFF",
+            "text": "#FFFFFF",
+            "accent": "#D9FF4A",
+            "button": "#FFFFFF",
+            "button_label": "#1C5BFF"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#101317",
+            "accent": "#1C5BFF",
+            "button": "#1C5BFF",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#000000",
+            "accent": "#0033CC",
+            "button": "#000000",
+            "button_label": "#FFFFFF"
+          }
+        }
+      },
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_heading_font": "work_sans_n6",
+      "type_body_font": "manrope_n4",
+      "heading_scale": 100,
+      "body_scale": 100,
+      "page_width": 1400,
+      "corner_radius": 6,
+      "button_style": "solid",
+      "card_ratio": "1",
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "subtle",
+      "search_popular": "Headphones, Chargers, Smart watch, Speakers, Cables",
+      "corner_style": "soft",
+      "card_style": "spec",
+      "spacing": "regular",
+      "type_scale": "balanced",
+      "size_option_names": "Size,Storage,Capacity,Memory,Length,Wattage,Taille,Größe,Talla,Beden"
+    },
+    "Circuit": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#0D1117",
+            "text": "#E6EDF3",
+            "accent": "#C6FF3D",
+            "button": "#C6FF3D",
+            "button_label": "#0D1117"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#E6EDF3",
+            "text": "#0D1117",
+            "accent": "#3B6B00",
+            "button": "#0D1117",
+            "button_label": "#E6EDF3"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#161B22",
+            "text": "#E6EDF3",
+            "accent": "#C6FF3D",
+            "button": "#E6EDF3",
+            "button_label": "#161B22"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#C6FF3D",
+            "text": "#0D1117",
+            "accent": "#0D1117",
+            "button": "#0D1117",
+            "button_label": "#C6FF3D"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#1C2430",
+            "text": "#E6EDF3",
+            "accent": "#7EE0FF",
+            "button": "#E6EDF3",
+            "button_label": "#1C2430"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#000000",
+            "accent": "#0033CC",
+            "button": "#000000",
+            "button_label": "#FFFFFF"
+          }
+        }
+      },
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_heading_font": "oswald_n5",
+      "type_body_font": "figtree_n4",
+      "heading_scale": 105,
+      "body_scale": 100,
+      "page_width": 1400,
+      "corner_radius": 0,
+      "button_style": "solid",
+      "card_ratio": "1",
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "expressive",
+      "search_popular": "Headphones, Chargers, Smart watch, Speakers, Cables",
+      "corner_style": "sharp",
+      "card_style": "panel",
+      "spacing": "tight",
+      "type_scale": "bold",
+      "size_option_names": "Size,Storage,Capacity,Memory,Length,Wattage,Taille,Größe,Talla,Beden"
+    },
+    "Signal": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FAF8F5",
+            "text": "#1A1A1A",
+            "accent": "#D2470C",
+            "button": "#1A1A1A",
+            "button_label": "#FAF8F5"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#1A1A1A",
+            "text": "#FAF8F5",
+            "accent": "#FF7A3D",
+            "button": "#FAF8F5",
+            "button_label": "#1A1A1A"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#F0ECE6",
+            "text": "#1A1A1A",
+            "accent": "#B53C0A",
+            "button": "#1A1A1A",
+            "button_label": "#F0ECE6"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#D2470C",
+            "text": "#FFFFFF",
+            "accent": "#1A1A1A",
+            "button": "#FFFFFF",
+            "button_label": "#D2470C"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#1A1A1A",
+            "accent": "#D2470C",
+            "button": "#D2470C",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#000000",
+            "accent": "#0033CC",
+            "button": "#000000",
+            "button_label": "#FFFFFF"
+          }
+        }
+      },
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_heading_font": "archivo_narrow_n7",
+      "type_body_font": "dm_sans_n4",
+      "heading_scale": 110,
+      "body_scale": 100,
+      "page_width": 1400,
+      "corner_radius": 16,
+      "button_style": "pill",
+      "card_ratio": "1",
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "subtle",
+      "search_popular": "Headphones, Chargers, Smart watch, Speakers, Cables",
+      "corner_style": "round",
+      "card_style": "minimal",
+      "spacing": "regular",
+      "type_scale": "bold",
+      "size_option_names": "Size,Storage,Capacity,Memory,Length,Wattage,Taille,Größe,Talla,Beden"
+    },
+    "Synth": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#15122B",
+            "text": "#F1EEFF",
+            "accent": "#FF4FA3",
+            "button": "#F1EEFF",
+            "button_label": "#15122B"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F1EEFF",
+            "text": "#15122B",
+            "accent": "#B0186A",
+            "button": "#15122B",
+            "button_label": "#F1EEFF"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#1F1A3D",
+            "text": "#F1EEFF",
+            "accent": "#FF4FA3",
+            "button": "#F1EEFF",
+            "button_label": "#1F1A3D"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#FF4FA3",
+            "text": "#15122B",
+            "accent": "#15122B",
+            "button": "#15122B",
+            "button_label": "#FF4FA3"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#2A2350",
+            "text": "#F1EEFF",
+            "accent": "#6EF0D8",
+            "button": "#F1EEFF",
+            "button_label": "#2A2350"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#000000",
+            "accent": "#0033CC",
+            "button": "#000000",
+            "button_label": "#FFFFFF"
+          }
+        }
+      },
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_heading_font": "outfit_n7",
+      "type_body_font": "instrument_sans_n4",
+      "heading_scale": 100,
+      "body_scale": 100,
+      "page_width": 1400,
+      "corner_radius": 16,
+      "button_style": "outline",
+      "card_ratio": "1",
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "expressive",
+      "search_popular": "Headphones, Chargers, Smart watch, Speakers, Cables",
+      "corner_style": "round",
+      "card_style": "overlay",
+      "spacing": "airy",
+      "type_scale": "balanced",
+      "size_option_names": "Size,Storage,Capacity,Memory,Length,Wattage,Taille,Größe,Talla,Beden"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Params: paginate, style ('sheet' | 'numbered' | 'load_more' | 'infinite'), shown (items shown up to this page)
+  'sheet' is a mono "Sheet 1 of 3" readout between Previous and Next.
+  Load more and infinite scroll are enhancements: without JavaScript the button is a link to the next page.
+{%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  {%- if style == 'sheet' -%}
+    <nav class="kj-sheetnav" aria-label="{{ 'general.pagination.label' | t }}">
+      {%- if paginate.previous -%}
+        <a class="kj-sheetnav__step" href="{{ paginate.previous.url }}" data-oh-facet-link rel="prev">{% render 'icon', name: 'back' %}<span>{{ 'general.pagination.previous' | t }}</span></a>
+      {%- else -%}
+        <span class="kj-sheetnav__step is-off" aria-hidden="true">{% render 'icon', name: 'back' %}<span>{{ 'general.pagination.previous' | t }}</span></span>
+      {%- endif -%}
+      <p class="kj-sheetnav__read">{{ 'kj.sheet.sheet_of' | t: current: paginate.current_page, total: paginate.pages }}</p>
+      {%- if paginate.next -%}
+        <a class="kj-sheetnav__step" href="{{ paginate.next.url }}" data-oh-facet-link rel="next"><span>{{ 'general.pagination.next' | t }}</span>{% render 'icon', name: 'chevron' %}</a>
+      {%- else -%}
+        <span class="kj-sheetnav__step is-off" aria-hidden="true"><span>{{ 'general.pagination.next' | t }}</span>{% render 'icon', name: 'chevron' %}</span>
+      {%- endif -%}
+    </nav>
+  {%- elsif style == 'load_more' or style == 'infinite' -%}
+    {%- liquid
+      assign shown = shown | default: paginate.current_offset | plus: 0
+      assign percent = shown | times: 100 | divided_by: paginate.items
+    -%}
+    <div class="oh-load-more" data-oh-load-more data-mode="{{ style }}">
+      <p class="oh-small oh-muted" role="status">{{ 'collections.showing' | t: shown: shown, total: paginate.items }}</p>
+      <span class="oh-load-more__bar" aria-hidden="true"><span style="inline-size: {{ percent }}%;"></span></span>
+      {%- if paginate.next -%}
+        <a class="oh-button oh-button--ghost" href="{{ paginate.next.url }}" data-oh-more>{{ 'collections.load_more' | t }}</a>
+      {%- endif -%}
+    </div>
+  {%- else -%}
+    <nav class="oh-pagination" aria-label="{{ 'general.pagination.label' | t }}">
+      <ul role="list">
+        {%- if paginate.previous -%}
+          <li><a href="{{ paginate.previous.url }}" class="oh-pagination__step" data-oh-facet-link>{% render 'icon', name: 'back' %}<span class="oh-visually-hidden">{{ 'general.pagination.previous' | t }}</span></a></li>
+        {%- endif -%}
+        {%- for part in paginate.parts -%}
+          <li>
+            {%- if part.is_link -%}
+              <a href="{{ part.url }}" data-oh-facet-link>
+                <span class="oh-visually-hidden">{{ 'general.pagination.page' | t: number: part.title }}</span><span aria-hidden="true">{{ part.title }}</span>
+              </a>
+            {%- elsif part.title == paginate.current_page -%}
+              <span aria-current="page"><span class="oh-visually-hidden">{{ 'general.pagination.page' | t: number: part.title }}</span><span aria-hidden="true">{{ part.title }}</span></span>
+            {%- else -%}
+              <span>{{ part.title }}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- if paginate.next -%}
+          <li><a href="{{ paginate.next.url }}" class="oh-pagination__step" data-oh-facet-link>{% render 'icon', name: 'chevron' %}<span class="oh-visually-hidden">{{ 'general.pagination.next' | t }}</span></a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,73 @@
+{
+  "sections": {
+    "page_head": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "form": {
+      "type": "contact-form",
+      "blocks": {
+        "name": {
+          "type": "name",
+          "settings": {
+            "required": true,
+            "width": "half"
+          }
+        },
+        "email": {
+          "type": "email",
+          "settings": {
+            "width": "half"
+          }
+        },
+        "topic": {
+          "type": "topic",
+          "settings": {
+            "required": true,
+            "width": "half"
+          }
+        },
+        "order": {
+          "type": "order",
+          "settings": {
+            "required": false,
+            "width": "half"
+          }
+        },
+        "device": {
+          "type": "device",
+          "settings": {
+            "required": false,
+            "width": "full"
+          }
+        },
+        "message": {
+          "type": "message",
+          "settings": {
+            "required": true,
+            "width": "full"
+          }
+        }
+      },
+      "block_order": [
+        "name",
+        "email",
+        "topic",
+        "order",
+        "device",
+        "message"
+      ],
+      "settings": {
+        "enabled": true,
+        "layout": "form_info",
+        "show_checklist": true,
+        "info_menu": "footer",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "page_head",
+    "form"
+  ]
+}

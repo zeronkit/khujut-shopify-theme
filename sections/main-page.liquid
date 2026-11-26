@@ -1,0 +1,105 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- capture kj_eyebrow -%}{% render 'kj-t', value: section.settings.eyebrow, sid: section.id, key: 'eyebrow', def: 'main_page' %}{%- endcapture -%}
+{%- comment -%}
+  Standard page. Tables in the page content are styled as spec sheets (see pages.css).
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  # Numbered document: each h2 in the page gets an anchor and a line in the contents column.
+  assign kj_parts = page.content | split: '<h2'
+  assign kj_body = kj_parts.first
+  assign kj_toc = ''
+  for part in kj_parts offset: 1
+    assign kj_n = forloop.index
+    assign kj_title = part | split: '</h2>' | first | split: '>' | last | strip_html | strip
+    assign kj_body = kj_body | append: '<h2 id="kj-s' | append: kj_n | append: '"' | append: part
+    capture kj_item
+      assign kj_label = kj_n | prepend: '0' | slice: -2, 2
+      echo '<li><a href="#kj-s' | append: kj_n | append: '"><span class="kj-doc__num">' | append: kj_label | append: '</span>' | append: kj_title | append: '</a></li>'
+    endcapture
+    assign kj_toc = kj_toc | append: kj_item
+  endfor
+-%}
+<section class="oh-section oh-page kj-doc color-{{ section.settings.color_scheme }}">
+  <div class="oh-wrap{% if section.settings.width == 'narrow' %} oh-wrap--narrow{% endif %} kj-doc__grid{% if kj_toc != blank %} kj-doc__grid--toc{% endif %}">
+    {%- if section.settings.show_title -%}
+      <header class="oh-page__head kj-doc-head">
+        <p class="kj-doc-head__ref oh-spec-label">{% if kj_eyebrow != blank %}{{ kj_eyebrow | escape }}{% else %}{{ 'general.document' | t }}{% endif %}</p>
+        <h1 class="oh-h1 kj-doc-head__title">{{ page.title | escape }}</h1>
+        <p class="kj-doc-head__meta oh-spec-label">{{ 'general.updated' | t }} {{ page.published_at | time_tag: format: 'date' }}</p>
+      </header>
+    {%- else -%}
+      <h1 class="oh-visually-hidden">{{ page.title | escape }}</h1>
+    {%- endif -%}
+    {%- if kj_toc != blank -%}
+      <nav class="kj-doc__toc" aria-label="{{ 'general.contents' | t }}">
+        <p class="oh-spec-label">{{ 'general.contents' | t }}</p>
+        <ol role="list">{{ kj_toc }}</ol>
+      </nav>
+    {%- endif -%}
+    <div class="oh-rte oh-page__content kj-doc__body">{{ kj_body }}</div>
+    {%- comment -%} A page with the handle contact gets a working form even on the default page template. {%- endcomment -%}
+    {%- if page.handle == 'contact' and template.suffix != 'contact' -%}
+      {%- form 'contact', class: 'oh-form oh-contact__form oh-page__form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="oh-notice oh-notice--success" role="status">{% render 'icon', name: 'check' %} {{ 'contact.success' | t }}</p>
+        {%- elsif form.errors -%}
+          <div class="oh-notice oh-notice--error" role="alert" id="PageContact-errors">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="oh-contact__fields">
+          {% render 'contact-field', type: 'name', id: 'PageContact-name', form: form, form_id: 'PageContact', width: 'half' %}
+          {% render 'contact-field', type: 'email', id: 'PageContact-email', form: form, form_id: 'PageContact', width: 'half', required: true %}
+          {% render 'contact-field', type: 'message', id: 'PageContact-message', form: form, form_id: 'PageContact', width: 'full', required: true %}
+        </div>
+        <button type="submit" class="oh-button oh-button--primary">{{ 'contact.send' | t }}</button>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.page",
+  "class": "oh-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "t:labels.show_title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:labels.width",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "t:options.narrow"
+        },
+        {
+          "value": "wide",
+          "label": "t:options.wide"
+        }
+      ],
+      "default": "narrow"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

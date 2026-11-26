@@ -1,0 +1,150 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- capture kj_eyebrow -%}{% render 'kj-t', value: section.settings.eyebrow, sid: section.id, key: 'eyebrow', def: 'main_blog' %}{%- endcapture -%}
+{%- comment -%}
+  Blog as a knowledge base: a sticky panel on the start side with the topics (links with a check mark and a
+  count) and the years, beside the posts as horizontal spec cards (photo, a meta grid of date, topic and
+  read time, title, excerpt, Read). The newest post is the first row, marked Latest. Phones: a sideways row
+  of topic chips above the list, and the photo above the meta cells.
+{%- endcomment -%}
+{%- liquid
+  # Counts per topic and per year, from the posts of this blog (up to 50).
+  assign tag_counts = ''
+  assign tag_names = ''
+  assign years = ''
+  for a in blog.articles limit: 50
+    for t in a.tags
+      assign tag_counts = tag_counts | append: '|' | append: t | append: '|'
+      assign tag_names = tag_names | append: t | append: '|'
+    endfor
+    assign y = a.published_at | date: '%Y'
+    assign years = years | append: y | append: ','
+  endfor
+  assign year_list = years | split: ',' | uniq
+  # Topics come from the posts themselves (blog.all_tags can be empty), in name order.
+  assign topic_list = tag_names | split: '|' | uniq | sort_natural
+  # A closing mark keeps the last match countable (split drops empty pieces at the end).
+  assign tag_counts = tag_counts | append: '#'
+  assign years = years | append: '#'
+-%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="oh-section oh-blog kj-kb color-{{ section.settings.color_scheme }}">
+  <div class="oh-wrap">
+    <header class="oh-blog__head kj-doc-head">
+      {%- if kj_eyebrow != blank -%}
+        <p class="kj-doc-head__ref oh-spec-label">{{ kj_eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="oh-h1 kj-doc-head__title">{{ blog.title | escape }}</h1>
+      <p class="kj-doc-head__meta oh-spec-label">{{ 'blogs.notes_count' | t: count: blog.articles_count }}</p>
+    </header>
+
+    <div class="kj-kb__grid">
+      {%- if section.settings.show_tags and topic_list.size > 0 or year_list.size > 0 -%}
+        <aside class="kj-kb__side">
+          {%- if section.settings.show_tags and topic_list.size > 0 -%}
+            <nav class="kj-kb__panel" aria-labelledby="KbTopics-{{ section.id }}">
+              <h2 class="kj-kb__head" id="KbTopics-{{ section.id }}">{{ 'blogs.tags' | t }}</h2>
+              <ul class="kj-kb__list" role="list">
+                <li>
+                  <a class="kj-kb__item" href="{{ blog.url }}"{% unless current_tags %} aria-current="page"{% endunless %}>
+                    <span class="kj-kb__box" aria-hidden="true"></span>
+                    <span class="kj-kb__label">{{ 'blogs.all' | t }}</span>
+                    <span class="kj-kb__n">{{ blog.articles_count }}</span>
+                  </a>
+                </li>
+                {%- for tag in topic_list -%}
+                  {%- assign needle = '|' | append: tag | append: '|' -%}
+                  {%- assign n = tag_counts | split: needle | size | minus: 1 -%}
+                  <li>
+                    <a class="kj-kb__item" href="{{ blog.url }}/tagged/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>
+                      <span class="kj-kb__box" aria-hidden="true"></span>
+                      <span class="kj-kb__label">{% render 'tag-label', tag: tag %}</span>
+                      {%- if n > 0 -%}<span class="kj-kb__n">{{ n }}</span>{%- endif -%}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </nav>
+          {%- endif -%}
+          {%- if year_list.size > 0 -%}
+            <div class="kj-kb__panel kj-kb__panel--years">
+              <h2 class="kj-kb__head">{{ 'kj.blog.years' | t }}</h2>
+              <dl class="kj-kb__years">
+                {%- for y in year_list -%}
+                  {%- assign needle = y | append: ',' -%}
+                  {%- assign n = years | split: needle | size | minus: 1 -%}
+                  <div class="kj-kb__year"><dt>{{ y }}</dt><dd>{{ 'blogs.notes_count' | t: count: n }}</dd></div>
+                {%- endfor -%}
+              </dl>
+            </div>
+          {%- endif -%}
+        </aside>
+      {%- endif -%}
+
+      <div class="kj-kb__main">
+        {%- paginate blog.articles by section.settings.per_page -%}
+          <ol class="kj-kb__posts" role="list">
+            {%- for article in blog.articles -%}
+              {%- liquid
+                assign kj_no = paginate.current_offset | plus: forloop.index
+                assign latest = false
+                if forloop.first and paginate.current_page == 1 and current_tags == blank
+                  assign latest = true
+                endif
+              -%}
+              <li>{% render 'article-card', article: article, variant: 'spec', latest: latest, show_excerpt: section.settings.show_excerpt, number: kj_no %}</li>
+            {%- else -%}
+              <li><div class="oh-empty"><p>{{ 'blogs.empty' | t }}</p></div></li>
+            {%- endfor -%}
+          </ol>
+          {% render 'pagination', paginate: paginate, style: 'sheet' %}
+        {%- endpaginate -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.blog_posts",
+  "class": "oh-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "blog"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "t:labels.show_excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "t:labels.show_tags",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "t:labels.posts_per_page",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 9
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

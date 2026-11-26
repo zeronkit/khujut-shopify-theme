@@ -1,0 +1,13 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Product price with one status tag beside it, the same tag the part cards use.
+  Params: product, variant
+{%- endcomment -%}
+<div class="kj-pricebar">
+  {% render 'price', product: product, variant: variant, class: 'oh-price--large' %}
+  {%- if variant.compare_at_price > variant.price -%}
+    <span class="oh-badge oh-badge--accent kj-pricebar__badge">{{ 'products.badge_sale' | t }}</span>
+  {%- elsif variant.available == false and product.gift_card? == false -%}
+    <span class="oh-badge oh-badge--muted kj-pricebar__badge">{{ 'products.sold_out' | t }}</span>
+  {%- endif -%}
+</div>

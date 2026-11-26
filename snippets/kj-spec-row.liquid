@@ -1,0 +1,126 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  One product as a row of a spec table. Used by the collection and search comparison tables,
+  the home release log and the "Works with" log on product pages.
+  On phones the same row turns into a spec card (CSS only).
+  Params:
+    product (required)
+    cols: column sources joined with commas. A source is a metafield (namespace.key) or one of
+          vendor, type, weight, sku. "key" means the one key spec (connectivity, then battery, then vendor).
+    labels: the column labels joined with "|", in the same order (shown on the phone card)
+    lead: blank, 'date' (date added) or 'rank' (best seller rank), shown as the first cell
+    rank: the number for lead 'rank'
+    compare: true adds the Compare check box (feeds the compare tray)
+    sku_col: true puts the SKU in its own cell (release logs) instead of above the name
+    uid: text that keeps ids unique on the page
+    eager: true loads the photo first
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign col_list = cols | split: ','
+  assign label_list = labels | split: '|'
+  assign row_id = 'KjRow-' | append: uid | append: '-' | append: product.id
+  assign title_html = product.title | escape | replace: 'USB-C', '<span class="kj-nb">USB-C</span>' | replace: 'USB-A', '<span class="kj-nb">USB-A</span>' | replace: 'Wi-Fi', '<span class="kj-nb">Wi-Fi</span>'
+  # One status tag: Sold out, then Sale, then New (same order as the part cards)
+  assign tag = ''
+  if product.available == false and product.gift_card? == false
+    assign tag = 'sold'
+  elsif product.compare_at_price > product.price
+    assign tag = 'sale'
+  else
+    for t in product.tags
+      assign t_down = t | downcase | strip
+      if t_down == 'new'
+        assign tag = 'new'
+        break
+      endif
+    endfor
+    if tag == '' and settings.new_badge_days > 0 and product.created_at
+      assign age_days = 'now' | date: '%s' | minus: 0
+      assign made = product.created_at | date: '%s' | minus: 0
+      assign age_days = age_days | minus: made | divided_by: 86400
+      if age_days <= settings.new_badge_days
+        assign tag = 'new'
+      endif
+    endif
+  endif
+-%}
+<tr class="kj-row{% if lead != blank %} kj-row--lead{% endif %}" id="{{ row_id }}">
+  {%- if lead == 'date' -%}
+    <td class="kj-row__lead"><time datetime="{{ product.created_at | date: '%Y-%m-%d' }}">{{ product.created_at | date: '%Y-%m-%d' }}</time></td>
+  {%- elsif lead == 'rank' -%}
+    <td class="kj-row__lead"><span class="oh-visually-hidden">{{ 'kj.sheet.rank' | t }} </span>{{ rank | prepend: '0' | slice: -2, 2 }}</td>
+  {%- endif -%}
+  {%- if sku_col -%}
+    <td class="kj-row__skucol">{%- if v.sku != blank -%}{{ v.sku | escape }}{%- else -%}<span class="kj-na" aria-hidden="true">-</span>{%- endif -%}</td>
+  {%- endif -%}
+  <td class="kj-row__fig">
+    <a class="kj-row__thumb" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_media -%}
+        {{ product.featured_media.preview_image | image_url: width: 160 | image_tag: width: 64, height: 64, loading: 'lazy', alt: '', class: 'kj-row__img' }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'kj-row__img' }}
+      {%- endif -%}
+    </a>
+  </td>
+  <th class="kj-row__part" scope="row">
+    {%- if v.sku != blank and sku_col != true -%}<span class="kj-row__sku"><span class="oh-visually-hidden">{{ 'products.specs.sku' | t }}: </span>{{ v.sku | escape }}</span>{%- endif -%}
+    <a class="kj-row__name" href="{{ product.url }}">{{ title_html }}</a>
+    {%- case tag -%}
+      {%- when 'sold' -%}<span class="oh-badge oh-badge--muted kj-row__tag">{{ 'products.sold_out' | t }}</span>
+      {%- when 'sale' -%}<span class="oh-badge oh-badge--accent kj-row__tag">{{ 'products.badge_sale' | t }}</span>
+      {%- when 'new' -%}<span class="oh-badge kj-row__tag">{{ 'products.new' | t }}</span>
+    {%- endcase -%}
+  </th>
+  {%- for col in col_list -%}
+    {%- liquid
+      assign token = col | strip
+      assign label = label_list[forloop.index0] | strip
+      if token == 'key'
+        assign raw = product.metafields.khujut.connectivity.value | append: ''
+        if raw == blank or raw contains 'applicable' or raw contains 'لا ينطبق'
+          assign raw = product.metafields.khujut.battery.value | append: ''
+        endif
+        if raw == blank or raw contains 'applicable' or raw contains 'لا ينطبق' or raw contains 'Mains' or raw contains 'الكهرباء'
+          assign raw = product.type
+        endif
+        capture cell
+          echo raw | escape
+        endcapture
+      elsif token contains '.'
+        capture cell
+          render 'home-spec-value', product: product, source: 'metafield', key: token
+        endcapture
+      else
+        capture cell
+          render 'home-spec-value', product: product, source: token
+        endcapture
+      endif
+      assign na = false
+      if cell contains 'kj-na' or cell == blank
+        assign na = true
+      endif
+    -%}
+    <td class="kj-row__spec{% if na %} kj-row__spec--na{% endif %}">
+      {%- if label != blank -%}<span class="kj-row__k" aria-hidden="true">{{ label | escape }}</span>{%- endif -%}
+      <span class="kj-row__v">{%- if na -%}<span class="kj-na" aria-hidden="true">-</span><span class="oh-visually-hidden">{{ 'sections.home.not_listed' | t }}</span>{%- else -%}{{ cell | strip }}{%- endif -%}</span>
+    </td>
+  {%- endfor -%}
+  <td class="kj-row__price">{% render 'price', product: product %}</td>
+  <td class="kj-row__act">
+    {% render 'kj-add-form', product: product, uid: row_id %}
+    {%- if compare -%}
+      <label class="kj-tick">
+        <input
+          type="checkbox"
+          class="kj-tick__box"
+          data-oh-compare-toggle
+          data-handle="{{ product.handle | escape }}"
+          data-title="{{ product.title | escape }}"
+          data-image="{% if product.featured_media %}{{ product.featured_media.preview_image | image_url: width: 160 }}{% endif %}"
+        >
+        <span>{{ 'products.compare.toggle' | t }}<span class="oh-visually-hidden"> {{ product.title | escape }}</span></span>
+      </label>
+    {%- endif -%}
+  </td>
+</tr>

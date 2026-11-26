@@ -1,0 +1,46 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Cart drawer. Suggestions in the empty state and the free shipping meter use the global Cart settings.
+{%- endcomment -%}
+{%- assign form_id = 'CartForm-drawer' -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<dialog class="oh-drawer oh-drawer--cart color-{{ settings.drawer_scheme }}" id="CartDrawer" aria-labelledby="CartDrawerTitle">
+  <oh-cart class="oh-drawer__cart" data-section-id="cart-drawer">
+    <div class="oh-drawer__head">
+      <h2 class="oh-h4 oh-drawer__title" id="CartDrawerTitle">
+        {{- 'cart.title' | t -}}
+        <span class="oh-spec-label oh-muted" aria-hidden="true" data-oh-cart-label>{{ 'cart.title_with_count' | t: count: cart.item_count }}</span>
+      </h2>
+      <button type="button" class="oh-icon-button" data-oh-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="oh-drawer__content" data-oh-cart-content data-count="{{ cart.item_count }}" data-count-label="{{ 'cart.title_with_count' | t: count: cart.item_count }}">
+      {%- if cart.item_count > 0 -%}
+        <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="oh-drawer__body" novalidate>
+          {% render 'cart-lines', section_id: 'drawer' %}
+        </form>
+        <div class="oh-drawer__foot">
+          {% render 'cart-summary', form_id: form_id, show_note: false %}
+          <a class="oh-link-button" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+        </div>
+      {%- else -%}
+        <div class="oh-drawer__body oh-drawer__empty">
+          <div class="oh-empty oh-empty--signal">
+            <span class="oh-empty__icon" aria-hidden="true">{% render 'icon', name: 'bag' %}</span>
+            <p class="oh-h4">{{ 'cart.empty' | t }}</p>
+            <a class="oh-button oh-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+          </div>
+          {%- if settings.cart_show_suggestions -%}
+            {% render 'cart-suggestions', collection: settings.cart_suggestions_collection, limit: 3, compact: true %}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </oh-cart>
+</dialog>
+
+{% schema %}
+{
+  "name": "t:names.cart_drawer",
+  "settings": []
+}
+{% endschema %}

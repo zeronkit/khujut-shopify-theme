@@ -1,0 +1,225 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Blog post as a document: a sticky contents list built from the post's h2 headings (numbered 01, 02 ...)
+  on the start side, the title, a meta grid, the photo with its Fig. 1 caption and the text in the centre,
+  and a sticky "Products in this article" panel on the end side (mini spec cards with Add).
+  The products are the ones linked in the post (/products/...) and the ones chosen in the article
+  metafield khujut.products (list of products). Phones: the contents fold under the title and the
+  products follow the post as a release log list.
+{%- endcomment -%}
+{%- liquid
+  # Words are counted across line breaks too; minutes round up at about 200 words a minute.
+  assign words = article.content | strip_html | newline_to_br | replace: '<br />', ' ' | split: ' ' | compact | size
+  assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1
+  # Number the h2 headings and give each an id for the contents list.
+  assign parts = article.content | split: '<h2'
+  assign body = parts.first
+  assign toc = ''
+  assign heads = 0
+  for part in parts offset: 1
+    assign heads = heads | plus: 1
+    assign sec_id = 'KjSec-' | append: heads
+    assign head_html = part | split: '</h2>' | first
+    assign attrs = head_html | split: '>' | first
+    assign head_text = head_html | remove_first: attrs | remove_first: '>' | strip_html | strip | escape
+    assign no = heads | prepend: '0' | slice: -2, 2
+    capture item
+      echo '<li><a class="kj-docu__toc-link" href="#' | append: sec_id | append: '"><span class="kj-docu__no" aria-hidden="true">' | append: no | append: '</span><span>' | append: head_text | append: '</span></a></li>'
+    endcapture
+    assign toc = toc | append: item
+    assign body = body | append: '<h2 id="' | append: sec_id | append: '"' | append: part
+  endfor
+  if parts.size <= 1
+    assign body = article.content
+  endif
+  # Products: links to /products/ in the post, then the article metafield.
+  assign handles = ''
+  assign link_parts = article.content | split: '/products/'
+  for lp in link_parts offset: 1
+    assign h = lp | split: '"' | first | split: '?' | first | split: '#' | first | split: '/' | first | split: "'" | first | strip
+    if h != blank
+      assign key = ',' | append: h | append: ','
+      unless handles contains key
+        assign handles = handles | append: key
+      endunless
+    endif
+  endfor
+  for ref in article.metafields.khujut.products.value
+    assign key = ',' | append: ref.handle | append: ','
+    unless handles contains key
+      assign handles = handles | append: key
+    endunless
+  endfor
+  assign found = ''
+  assign product_count = 0
+  assign handle_list = handles | split: ','
+  for h in handle_list
+    if h != blank and all_products[h].id
+      assign found = found | append: h | append: ','
+      assign product_count = product_count | plus: 1
+    endif
+  endfor
+  assign found_list = found | split: ','
+-%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<article class="oh-section oh-article kj-docu color-{{ section.settings.color_scheme }}">
+  <div class="oh-wrap kj-docu__grid{% if product_count > 0 %} kj-docu__grid--parts{% endif %}{% if heads > 1 %} kj-docu__grid--toc{% endif %}">
+    {%- if heads > 1 -%}
+      <nav class="kj-docu__toc" aria-labelledby="KjToc-{{ section.id }}">
+        <h2 class="kj-docu__toc-head" id="KjToc-{{ section.id }}">{{ 'kj.docu.contents' | t }}</h2>
+        <ol class="kj-docu__toc-list" role="list">{{ toc }}</ol>
+      </nav>
+    {%- endif -%}
+
+    <div class="kj-docu__main">
+      <header class="oh-article__head kj-docu__head">
+        <a class="oh-link-button oh-article__back" href="{{ blog.url }}">{% render 'icon', name: 'back' %} {{ blog.title | escape }}</a>
+        <h1 class="oh-h1 kj-docu__title">{{ article.title | escape }}</h1>
+        <dl class="kj-docu__meta">
+          <div><dt>{{ 'kj.blog.date' | t }}</dt><dd>{{ article.published_at | time_tag: '%Y-%m-%d' }}</dd></div>
+          {%- if section.settings.show_author -%}<div><dt>{{ 'kj.docu.author' | t }}</dt><dd>{{ article.author | escape }}</dd></div>{%- endif -%}
+          {%- if section.settings.show_read_time -%}<div><dt>{{ 'kj.blog.read' | t }}</dt><dd>{{ 'blogs.read_time' | t: minutes: minutes }}</dd></div>{%- endif -%}
+          {%- if heads > 0 -%}<div><dt>{{ 'kj.docu.sections' | t }}</dt><dd>{{ heads | prepend: '0' | slice: -2, 2 }}</dd></div>{%- endif -%}
+        </dl>
+        {%- if heads > 1 -%}
+          <details class="kj-docu__fold">
+            <summary class="kj-docu__fold-sum"><span>{{ 'kj.docu.contents' | t }}</span> <span class="kj-docu__no">{{ heads | prepend: '0' | slice: -2, 2 }}</span>{% render 'icon', name: 'plus' %}</summary>
+            <ol class="kj-docu__toc-list" role="list">{{ toc }}</ol>
+          </details>
+        {%- endif -%}
+      </header>
+      {%- if section.settings.show_image and article.image -%}
+        <figure class="kj-docu__fig">
+          <div class="oh-article__image">
+            {% render 'image', image: article.image, sizes: '(min-width: 1200px) 40rem, (min-width: 990px) 60vw, 100vw', eager: true %}
+          </div>
+          <figcaption class="kj-docu__cap"><span class="kj-docu__fig-no">{{ 'general.figure' | t: number: 1 }}</span>{%- if article.image.alt != blank -%}<span>{{ article.image.alt | escape }}</span>{%- endif -%}</figcaption>
+        </figure>
+      {%- endif -%}
+      <div class="oh-rte oh-article__content kj-docu__text">{{ body }}</div>
+
+    {%- if article.tags.size > 0 -%}
+      <ul class="oh-rail__list oh-rail__list--wrap" role="list" aria-label="{{ 'blogs.tags' | t }}">
+        {%- for tag in article.tags -%}
+          <li><a class="oh-rail__pill" href="{{ blog.url }}/tagged/{{ tag | handleize }}">{% render 'tag-label', tag: tag %}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if section.settings.show_nav -%}
+      {%- if blog.previous_article or blog.next_article -%}
+        <nav class="oh-article__nav" aria-label="{{ 'blogs.more_posts' | t }}">
+          {%- if blog.previous_article -%}
+            <a class="oh-article__step" href="{{ blog.previous_article.url }}" rel="prev">
+              <span class="oh-spec-label oh-muted">{{ 'blogs.previous' | t }}</span>
+              <span>{{ blog.previous_article.title | escape }}</span>
+            </a>
+          {%- endif -%}
+          {%- if blog.next_article -%}
+            <a class="oh-article__step oh-article__step--next" href="{{ blog.next_article.url }}" rel="next">
+              <span class="oh-spec-label oh-muted">{{ 'blogs.next' | t }}</span>
+              <span>{{ blog.next_article.title | escape }}</span>
+            </a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if blog.comments_enabled? -%}
+      <section class="oh-comments" aria-labelledby="Comments-{{ section.id }}">
+        <h2 class="oh-h3" id="Comments-{{ section.id }}">{{ 'blogs.comments.title' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 20 -%}
+          <ul class="oh-comments__list" role="list">
+            {%- for comment in article.comments -%}
+              <li class="oh-comment">
+                <p class="oh-spec-label oh-muted">{{ comment.author | escape }} / {{ comment.created_at | time_tag: format: 'date' }}</p>
+                <div class="oh-rte">{{ comment.content }}</div>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'oh-form oh-comments__form' -%}
+          <h3 class="oh-h4">{{ 'blogs.comments.leave' | t }}</h3>
+          {%- if form.posted_successfully? -%}
+            <p class="oh-notice oh-notice--success" role="status">
+              {%- if blog.moderated? -%}{{ 'blogs.comments.moderated' | t }}{%- else -%}{{ 'blogs.comments.posted' | t }}{%- endif -%}
+            </p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="oh-notice oh-notice--error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <div class="oh-form__row">
+            <div class="oh-field">
+              <label class="oh-field__label" for="CommentAuthor">{{ 'blogs.comments.name' | t }}</label>
+              <input class="oh-input" type="text" id="CommentAuthor" name="comment[author]" value="{{ form.author }}" autocomplete="name" required>
+            </div>
+            <div class="oh-field">
+              <label class="oh-field__label" for="CommentEmail">{{ 'blogs.comments.email' | t }}</label>
+              <input class="oh-input" type="email" id="CommentEmail" name="comment[email]" value="{{ form.email }}" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="oh-field">
+            <label class="oh-field__label" for="CommentBody">{{ 'blogs.comments.message' | t }}</label>
+            <textarea class="oh-input" id="CommentBody" name="comment[body]" rows="5" required>{{ form.body }}</textarea>
+          </div>
+          {%- if blog.moderated? -%}<p class="oh-small oh-muted">{{ 'blogs.comments.moderation_note' | t }}</p>{%- endif -%}
+          <button type="submit" class="oh-button oh-button--primary">{{ 'blogs.comments.post' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+    </div>
+
+    {%- if product_count > 0 -%}
+      <aside class="kj-docu__parts" aria-labelledby="KjParts-{{ section.id }}">
+        <h2 class="kj-docu__parts-head" id="KjParts-{{ section.id }}">{{ 'kj.docu.products' | t }} <span class="kj-docu__no">{{ product_count | prepend: '0' | slice: -2, 2 }}</span></h2>
+        <ul class="kj-docu__cards" role="list">
+          {%- for h in found_list -%}
+            {%- assign p = all_products[h] -%}
+            {%- assign mini_id = 'KjMini-' | append: p.id -%}
+            <li class="kj-mini">
+              <a class="kj-mini__img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+                {%- if p.featured_media -%}{{ p.featured_media.preview_image | image_url: width: 200 | image_tag: width: 72, height: 72, loading: 'lazy', alt: '' }}{%- endif -%}
+              </a>
+              <div class="kj-mini__body">
+                <a class="kj-mini__name" href="{{ p.url }}">{{ p.title | escape }}</a>
+                {% render 'price', product: p %}
+              </div>
+              <div class="kj-mini__add">{% render 'kj-add-form', product: p, uid: mini_id %}</div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </aside>
+    {%- endif -%}
+  </div>
+  {%- if product_count > 0 -%}
+    {%- liquid
+      assign key_label = 'kj.cols.key' | t
+      assign log_caption = 'kj.docu.products' | t
+    -%}
+    <div class="oh-wrap kj-docu__log">
+      <h2 class="kj-docu__parts-head">{{ log_caption }} <span class="kj-docu__no">{{ product_count | prepend: '0' | slice: -2, 2 }}</span></h2>
+      {% render 'kj-spec-table', handles: found, cols: 'key', labels: key_label, caption: log_caption, sku_col: true, uid: 'docu', modifier: 'kj-sheet--log' %}
+    </div>
+  {%- endif -%}
+
+  <script type="application/ld+json">
+    {{ article | structured_data }}
+  </script>
+</article>
+
+{% schema %}
+{
+  "name": "t:names.blog_post",
+  "class": "oh-shopify-section",
+  "enabled_on": { "templates": ["article"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_author", "label": "t:labels.show_author", "default": true },
+    { "type": "checkbox", "id": "show_read_time", "label": "t:labels.show_read_time", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "t:labels.show_image", "default": true },
+    { "type": "checkbox", "id": "show_nav", "label": "t:labels.show_post_nav", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

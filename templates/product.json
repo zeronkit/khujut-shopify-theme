@@ -1,0 +1,122 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "show_vendor": true,
+            "show_sku": true
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "picker": {
+          "type": "variant_picker",
+          "settings": {
+            "style": "chips"
+          }
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true,
+            "show_pickup": true
+          }
+        },
+        "compare": {
+          "type": "compare",
+          "settings": {}
+        },
+        "features": {
+          "type": "key_features",
+          "settings": {
+            "placement": "sheet",
+            "layout": "tiles"
+          }
+        },
+        "warranty": {
+          "type": "warranty",
+          "settings": {
+            "placement": "sheet",
+            "show_returns": false
+          }
+        },
+        "complementary": {
+          "type": "complementary",
+          "settings": {
+            "limit": 3
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "placement": "sheet"
+          }
+        },
+        "specs": {
+          "type": "specs",
+          "settings": {
+            "placement": "sheet",
+            "rows_visible": 10,
+            "show_basic": true
+          }
+        },
+        "box": {
+          "type": "in_box",
+          "settings": {
+            "placement": "sheet"
+          }
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "placement": "sheet",
+            "source": "shipping"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "picker",
+        "buy",
+        "compare",
+        "complementary",
+        "description",
+        "features",
+        "specs",
+        "box",
+        "warranty",
+        "shipping"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "gallery_layout": "viewer",
+        "colour_gallery": true,
+        "panel_style": "card",
+        "sticky_info": true,
+        "show_breadcrumbs": true,
+        "show_sheet_nav": true
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "limit": 6,
+        "columns": 4,
+        "layout": "log",
+        "show_arrows": true,
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

@@ -1,0 +1,26 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Data for the compare drawer. Not added to pages: assets/compare.js fetches it per product with
+  /products/<handle>?section_id=product-compare and reads the card and the spec table.
+{%- endcomment -%}
+{%- assign compare_variant = product.selected_or_first_available_variant -%}
+<div data-oh-compare-item data-handle="{{ product.handle | escape }}">
+  <a class="oh-compare-card" href="{{ product.url }}">
+    <span class="oh-compare-card__media">
+      {%- if product.featured_media -%}
+        {% render 'image', image: product.featured_media.preview_image, sizes: '160px', max: 400, alt: '' %}
+      {%- endif -%}
+    </span>
+    <span class="oh-compare-card__title">{{ product.title | escape }}</span>
+  </a>
+  <div data-oh-compare-price>{% render 'price', product: product %}</div>
+  {% render 'product-specs', product: product, variant: compare_variant, show_basic: true, limit: 0 %}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.product_compare",
+  "class": "oh-shopify-section",
+  "settings": []
+}
+{% endschema %}

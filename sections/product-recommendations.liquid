@@ -1,0 +1,167 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- capture kj_eyebrow -%}{% render 'kj-t', value: section.settings.eyebrow, sid: section.id, key: 'eyebrow', def: 'product_recommendations' %}{%- endcapture -%}
+{%- capture kj_heading -%}{% render 'kj-t', value: section.settings.heading, sid: section.id, key: 'heading', def: 'product_recommendations' %}{%- endcapture -%}
+{%- comment -%}
+  Related products. The first render shows products from the same collection (or the newest products),
+  then Shopify's recommendations replace them when they load, so the row is never empty.
+  Layout 'log' lists them as a release log table (SKU, photo, name, key spec, price, Add).
+{%- endcomment -%}
+{{ 'product.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign is_rail = false
+  if section.settings.layout == 'rail'
+    assign is_rail = true
+  endif
+  if recommendations.performed
+    assign items = recommendations.products
+  else
+    assign source = product.collections.first.products
+    if source == blank or source.size < 2
+      assign source = collections.all.products
+    endif
+    assign items = source
+  endif
+  assign shown = 0
+-%}
+<section class="oh-section oh-related color-{{ section.settings.color_scheme }}">
+  <oh-recommendations
+    class="oh-wrap"
+    data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related"
+  >
+    {%- capture cards -%}
+      {%- for item in items -%}
+        {%- if item.id == product.id -%}{%- continue -%}{%- endif -%}
+        {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        <li class="oh-related__item">
+          <span class="oh-related__index oh-spec-label" aria-hidden="true">{{ shown | prepend: '0' | slice: -2, 2 }}</span>
+          {% render 'product-card', product: item %}
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if shown > 0 and section.settings.layout == 'log' -%}
+      {%- liquid
+        assign key_label = 'kj.cols.key' | t
+        assign caption = 'kj.log.caption' | t: title: kj_heading
+      -%}
+      <div class="oh-section__head oh-related__head">
+        <div>
+          {%- if kj_eyebrow != blank -%}<p class="oh-eyebrow">{{ kj_eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="oh-h3">{{ kj_heading | escape }}</h2>
+        </div>
+      </div>
+      {% render 'kj-spec-table',
+        products: items,
+        limit: section.settings.limit,
+        exclude: product.id,
+        cols: 'key',
+        labels: key_label,
+        caption: caption,
+        sku_col: true,
+        uid: section.id,
+        modifier: 'kj-sheet--log'
+      %}
+    {%- elsif shown > 0 -%}
+      <oh-slider class="oh-slider">
+        <div class="oh-section__head oh-related__head">
+          <div>
+            {%- if kj_eyebrow != blank -%}<p class="oh-eyebrow">{{ kj_eyebrow | escape }}</p>{%- endif -%}
+            <h2 class="oh-h3">{{ kj_heading | escape }}</h2>
+          </div>
+          {%- if is_rail and section.settings.show_arrows -%}
+            <div class="oh-section__actions">{% render 'slider-controls', label: kj_heading %}</div>
+          {%- endif -%}
+        </div>
+        <ul class="oh-grid oh-grid--{{ section.settings.columns }} oh-grid--m2{% if is_rail %} oh-grid--rail{% endif %}" role="list"{% if is_rail %} data-oh-slider-track{% endif %}>
+          {{ cards }}
+        </ul>
+        {%- if is_rail -%}
+          <span class="oh-slider__progress" data-oh-slider-progress hidden aria-hidden="true"><span></span></span>
+        {%- endif -%}
+      </oh-slider>
+    {%- endif -%}
+  </oh-recommendations>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.related_products",
+  "class": "oh-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:info.related"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:labels.products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:labels.columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout",
+      "options": [
+        {
+          "value": "rail",
+          "label": "t:options.scroll_rail"
+        },
+        {
+          "value": "grid",
+          "label": "t:options.grid"
+        },
+        {
+          "value": "log",
+          "label": "t:options.kj_release_log"
+        }
+      ],
+      "default": "log"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "t:labels.show_arrows_rail",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.related_products"
+    }
+  ]
+}
+{% endschema %}

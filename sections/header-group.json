@@ -1,0 +1,69 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement": {
+      "type": "announcement",
+      "blocks": {
+        "message-1": {
+          "type": "message",
+          "settings": {
+            "icon": "truck"
+          }
+        },
+        "message-2": {
+          "type": "message",
+          "settings": {
+            "icon": "shield"
+          }
+        },
+        "message-3": {
+          "type": "message",
+          "settings": {
+            "icon": "bolt",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "message-1",
+        "message-2",
+        "message-3"
+      ],
+      "settings": {
+        "enabled": true,
+        "mode": "fade",
+        "speed": 5,
+        "pause_on_hover": true,
+        "dismissible": true,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "layout": "datasheet",
+        "logo_width": 120,
+        "sticky": "always",
+        "menu": "main-menu",
+        "show_navigator": true,
+        "hide_first_item": false,
+        "show_search": true,
+        "show_account": true,
+        "customer_account_menu": "customer-account-main-menu",
+        "show_cart": true,
+        "show_country": false,
+        "show_language": true,
+        "transparent_home": false,
+        "transparent_text": "#FFFFFF",
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "search_style": "bar"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

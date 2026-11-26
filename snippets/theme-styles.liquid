@@ -1,0 +1,138 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Fonts, global tokens and one class per colour scheme.
+  Theme settings > Style offers ready-made choices (palette, background style, font pairing, corners,
+  spacing, type scale) that map onto these variables. "Custom" keeps the raw pickers in charge.
+{%- endcomment -%}
+{%- liquid
+  assign heading_font = settings.type_heading_font
+  assign body_font = settings.type_body_font
+  assign body_bold = body_font | font_modify: 'weight', 'bold'
+  assign body_italic = body_font | font_modify: 'style', 'italic'
+  assign pairing = settings.font_pairing | default: 'custom'
+
+  assign sans = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+  assign mono = 'ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace'
+  case pairing
+    when 'system'
+      assign stack_heading = sans
+      assign stack_body = sans
+    when 'technical'
+      assign stack_heading = mono
+      assign stack_body = sans
+    when 'condensed'
+      assign stack_heading = 'Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif'
+      assign stack_body = sans
+    when 'rounded'
+      assign stack_heading = 'ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif'
+      assign stack_body = sans
+    when 'humanist'
+      assign stack_heading = 'Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif'
+      assign stack_body = 'Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif'
+    when 'arabic'
+      assign stack_heading = '"Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif'
+      assign stack_body = '"Noto Sans Arabic", "Noto Kufi Arabic", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif'
+  endcase
+
+  case settings.corner_style
+    when 'sharp'
+      assign radius = 0
+    when 'soft'
+      assign radius = 6
+    when 'round'
+      assign radius = 16
+    else
+      assign radius = settings.corner_radius
+  endcase
+
+  case settings.type_scale
+    when 'compact'
+      assign type_factor = 0.88
+    when 'bold'
+      assign type_factor = 1.16
+    else
+      assign type_factor = 1
+  endcase
+-%}
+{%- if pairing == 'custom' -%}
+  {{ heading_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+  {{ body_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+{%- endif -%}
+{% style %}
+  {%- if settings.type_mono_font != blank %}
+    {{ settings.type_mono_font | font_face: font_display: 'swap' }}
+    {{ settings.type_mono_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {%- endif %}
+  {%- if pairing == 'custom' %}
+    {{ heading_font | font_face: font_display: 'swap' }}
+    {{ body_font | font_face: font_display: 'swap' }}
+    {{ body_bold | font_face: font_display: 'swap' }}
+    {{ body_italic | font_face: font_display: 'swap' }}
+  {%- endif %}
+
+  :root {
+    --oh-font-script: "Noto Kufi Arabic", "Noto Sans Arabic", "Geeza Pro", Tahoma;
+    --oh-font-mono: {% if settings.type_mono_font != blank %}{{ settings.type_mono_font.family }}, {% endif %}{{ mono }};
+    {%- if pairing == 'custom' %}
+      --oh-font-heading: {{ heading_font.family }}, var(--oh-font-script), {{ heading_font.fallback_families }};
+      --oh-font-heading-weight: {{ heading_font.weight }};
+      --oh-font-heading-style: {{ heading_font.style }};
+      --oh-font-body: {{ body_font.family }}, var(--oh-font-script), {{ body_font.fallback_families }};
+      --oh-font-body-weight: {{ body_font.weight }};
+      --oh-font-body-weight-bold: {{ body_bold.weight | default: 700 }};
+    {%- else %}
+      --oh-font-heading: {{ stack_heading }};
+      --oh-font-heading-weight: 700;
+      --oh-font-heading-style: normal;
+      --oh-font-body: {{ stack_body }};
+      --oh-font-body-weight: 400;
+      --oh-font-body-weight-bold: 700;
+    {%- endif %}
+    --oh-heading-scale: {{ settings.heading_scale | divided_by: 100.0 | times: type_factor }};
+    --oh-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+    --oh-page-width: {{ settings.page_width }}px;
+    --oh-radius: {{ radius }}px;
+    --oh-radius-lg: {{ radius | times: 2 }}px;
+    --oh-button-radius: {% if settings.button_style == 'pill' %}999px{% else %}{{ radius }}px{% endif %};
+    --oh-card-ratio: {{ settings.card_ratio }};
+  }
+
+  {% for scheme in settings.color_schemes -%}
+    {% render 'scheme-vars', id: scheme.id, bg: scheme.settings.background, gradient: scheme.settings.background_gradient, text: scheme.settings.text, accent: scheme.settings.accent, button: scheme.settings.button, label: scheme.settings.button_label %}
+  {% endfor %}
+
+  {%- comment -%} A ready-made palette replaces the main scheme (1) and the soft scheme (3). Order: bg, text, accent, button, label, soft bg. {%- endcomment -%}
+  {%- liquid
+    case settings.palette
+      when 'bench'
+        assign p = '#F2F3F0,#101317,#1C5BFF,#101317,#F2F3F0,#E4E7E2' | split: ','
+      when 'circuit'
+        assign p = '#0D1117,#E6EDF3,#C6FF3D,#C6FF3D,#0D1117,#161B22' | split: ','
+      when 'signal'
+        assign p = '#FAF8F5,#1A1A1A,#D2470C,#1A1A1A,#FAF8F5,#F0ECE6' | split: ','
+      when 'synth'
+        assign p = '#15122B,#F1EEFF,#FF4FA3,#F1EEFF,#15122B,#1F1A3D' | split: ','
+      when 'graphite'
+        assign p = '#1E2124,#ECEEF0,#5EC8FF,#ECEEF0,#1E2124,#272B2F' | split: ','
+      when 'arctic'
+        assign p = '#EEF5FA,#0B1E2D,#0A7BC2,#0B1E2D,#EEF5FA,#DCEAF4' | split: ','
+      when 'volt'
+        assign p = '#FFFFFF,#111111,#3D7A00,#111111,#D7FF3A,#F1F5E6' | split: ','
+      when 'copper'
+        assign p = '#F6F1EC,#221A15,#A5522A,#221A15,#F6F1EC,#EADFD5' | split: ','
+      when 'mono'
+        assign p = '#FFFFFF,#111111,#4A4A4A,#111111,#FFFFFF,#F2F2F2' | split: ','
+      when 'contrast'
+        assign p = '#FFFFFF,#000000,#0033CC,#000000,#FFFFFF,#F0F0F0' | split: ','
+      else
+        assign p = nil
+    endcase
+    if settings.background_style == 'dark'
+      assign p = '#0F1216,#E8ECEF,#7FA6FF,#E8ECEF,#0F1216,#181C22' | split: ','
+    endif
+  -%}
+  {%- if p -%}
+    {% render 'scheme-vars', id: 'scheme-1', bg: p[0], text: p[1], accent: p[2], button: p[3], label: p[4] %}
+    {% render 'scheme-vars', id: 'scheme-3', bg: p[5], text: p[1], accent: p[2], button: p[3], label: p[4] %}
+  {%- endif -%}
+{% endstyle %}

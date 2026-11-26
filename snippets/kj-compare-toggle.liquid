@@ -1,0 +1,17 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%} The Compare toggle in the product control panel. Params: product, attrs (block attributes) {%- endcomment -%}
+<div class="oh-compare-toggle" {{ attrs }}>
+  <button
+    type="button"
+    class="oh-compare-toggle__button"
+    data-oh-compare-toggle
+    data-handle="{{ product.handle | escape }}"
+    data-title="{{ product.title | escape }}"
+    data-image="{% if product.featured_media %}{{ product.featured_media.preview_image | image_url: width: 160 }}{% endif %}"
+    aria-pressed="false"
+  >
+    {% render 'feature-icon', name: 'compare' %}
+    <span>{{ 'products.compare.toggle' | t }}</span>
+    <span class="oh-compare-toggle__state oh-spec-label" aria-hidden="true"></span>
+  </button>
+</div>

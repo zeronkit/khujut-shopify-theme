@@ -1,0 +1,34 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Product page readout column: the first key specs as label and value cells, the number of parts in the box
+  and a jump to the full specifications. Blocks placed in the readout follow (extra).
+  Params: product, variant, section_id, show, rows, box_block_id, specs_block_id, extra (HTML)
+  Gift cards have no readout.
+{%- endcomment -%}
+{%- if show and product.gift_card? == false -%}
+{%- liquid
+  assign box_count = 0
+  assign box_field = product.metafields.khujut.in_box
+  if box_field != blank
+    if box_field.type contains 'list.'
+      assign box_count = box_field.value.size
+    else
+      assign box_count = box_field.value | newline_to_br | split: '<br />' | size
+    endif
+  endif
+-%}
+<aside class="kj-ro" aria-labelledby="KjRo-{{ section_id }}" data-oh-swap="readout">
+  <h2 class="kj-ro__head" id="KjRo-{{ section_id }}">{{ 'kj.panel.readout' | t }}</h2>
+  {% render 'product-specs', product: product, variant: variant, mode: 'readout', limit: rows %}
+  {%- if box_count > 0 -%}
+    <a class="kj-ro__box" href="{% if box_block_id != blank %}#Sheet-{{ box_block_id }}{% else %}#{% endif %}">
+      <span class="kj-ro__n">{{ box_count | prepend: '0' | slice: -2, 2 }}</span>
+      <span class="kj-ro__box-label">{{ 'kj.panel.in_box' | t: count: box_count }}</span>
+    </a>
+  {%- endif -%}
+  {%- if specs_block_id != blank -%}
+    <a class="kj-ro__all" href="#Sheet-{{ specs_block_id }}">{{ 'kj.panel.all_specs' | t }}<span aria-hidden="true">{% render 'icon', name: 'chevron' %}</span></a>
+  {%- endif -%}
+  {{ extra }}
+</aside>
+{%- endif -%}

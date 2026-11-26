@@ -1,0 +1,1424 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Product page as an instrument panel: a framed media viewer, a control panel with the buy controls,
+  and a numbered spec sheet below with its own jump bar. Content blocks choose where they sit
+  ("panel" or "sheet"). Variant changes re-render the [data-oh-swap] regions from the server (assets/product.js).
+{%- endcomment -%}
+{{ 'product.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  # Description parts that have their own block are taken out of the overview.
+  assign moved = ''
+  assign has_compare = false
+  for b in section.blocks
+    case b.type
+      when 'specs'
+        assign moved = moved | append: 'specs,'
+        assign specs_block_id = b.id
+      when 'in_box'
+        assign moved = moved | append: 'box,'
+        assign box_block_id = b.id
+      when 'warranty'
+        assign moved = moved | append: 'warranty,'
+      when 'compare'
+        assign has_compare = true
+      when 'collapsible'
+        assign tab_source = b.settings.source | default: 'auto'
+        if tab_source == 'auto'
+          assign tab_heading = b.settings.heading | downcase
+          if tab_heading contains 'ship' or tab_heading contains 'return' or tab_heading contains 'deliver'
+            assign tab_source = 'shipping'
+          endif
+        endif
+        if tab_source == 'shipping'
+          assign moved = moved | append: 'shipping,'
+        endif
+    endcase
+  endfor
+  assign crumb_collection = collection | default: product.collections.first
+  assign sheet_nav = ''
+  assign sheet_body = ''
+  assign sheet_count = 0
+  assign readout_extra = ''
+-%}
+<section class="oh-product color-{{ section.settings.color_scheme }}" aria-label="{{ product.title | escape }}">
+  <oh-product
+    class="oh-wrap oh-product__frame"
+    data-section-id="{{ section.id }}"
+    data-url="{{ product.url }}"
+  >
+    {% render 'kj-crumbs', product: product, crumb_collection: crumb_collection, show: section.settings.show_breadcrumbs %}
+
+    <div class="oh-product__grid oh-product__grid--{{ section.settings.gallery_layout }}">
+      {% render 'product-gallery', product: product, variant: variant, section_id: section.id, layout: section.settings.gallery_layout, colour_filter: section.settings.colour_gallery %}
+
+      <div class="oh-product__info oh-product__info--{{ section.settings.panel_style }}{% if section.settings.sticky_info %} oh-product__info--sticky{% endif %}">
+        {%- assign gift_skip = 'key_features,specs,in_box,warranty,collapsible,compare' | split: ',' -%}
+        {%- for block in section.blocks -%}
+          {%- comment -%} Gift cards skip the device chapters (features, specs, box, warranty, delivery). {%- endcomment -%}
+          {%- if product.gift_card? and gift_skip contains block.type -%}{%- continue -%}{%- endif -%}
+          {%- capture kjb_note -%}{% render 'kj-t', value: block.settings.note, sid: section.id, bid: block.id, bt: block.type, key: 'note', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_heading -%}{% render 'kj-t', value: block.settings.heading, sid: section.id, bid: block.id, bt: block.type, key: 'heading', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_feature_1_title -%}{% render 'kj-t', value: block.settings.feature_1_title, sid: section.id, bid: block.id, bt: block.type, key: 'feature_1_title', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_feature_1_text -%}{% render 'kj-t', value: block.settings.feature_1_text, sid: section.id, bid: block.id, bt: block.type, key: 'feature_1_text', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_feature_2_title -%}{% render 'kj-t', value: block.settings.feature_2_title, sid: section.id, bid: block.id, bt: block.type, key: 'feature_2_title', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_feature_2_text -%}{% render 'kj-t', value: block.settings.feature_2_text, sid: section.id, bid: block.id, bt: block.type, key: 'feature_2_text', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_feature_3_title -%}{% render 'kj-t', value: block.settings.feature_3_title, sid: section.id, bid: block.id, bt: block.type, key: 'feature_3_title', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_feature_3_text -%}{% render 'kj-t', value: block.settings.feature_3_text, sid: section.id, bid: block.id, bt: block.type, key: 'feature_3_text', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_feature_4_title -%}{% render 'kj-t', value: block.settings.feature_4_title, sid: section.id, bid: block.id, bt: block.type, key: 'feature_4_title', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_feature_4_text -%}{% render 'kj-t', value: block.settings.feature_4_text, sid: section.id, bid: block.id, bt: block.type, key: 'feature_4_text', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_fallback -%}{% render 'kj-t', value: block.settings.fallback, sid: section.id, bid: block.id, bt: block.type, key: 'fallback', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_items -%}{% render 'kj-t', value: block.settings.items, sid: section.id, bid: block.id, bt: block.type, key: 'items', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_warranty_title -%}{% render 'kj-t', value: block.settings.warranty_title, sid: section.id, bid: block.id, bt: block.type, key: 'warranty_title', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_warranty_text -%}{% render 'kj-t', value: block.settings.warranty_text, sid: section.id, bid: block.id, bt: block.type, key: 'warranty_text', def: 'main_product', html: true %}{%- endcapture -%}
+          {%- capture kjb_support_text -%}{% render 'kj-t', value: block.settings.support_text, sid: section.id, bid: block.id, bt: block.type, key: 'support_text', def: 'main_product', html: true %}{%- endcapture -%}
+          {%- capture kjb_support_label -%}{% render 'kj-t', value: block.settings.support_label, sid: section.id, bid: block.id, bt: block.type, key: 'support_label', def: 'main_product' %}{%- endcapture -%}
+          {%- capture kjb_content -%}{% render 'kj-t', value: block.settings.content, sid: section.id, bid: block.id, bt: block.type, key: 'content', def: 'main_product', html: true %}{%- endcapture -%}
+          {%- capture kjb_text -%}{% render 'kj-t', value: block.settings.text, sid: section.id, bid: block.id, bt: block.type, key: 'text', def: 'main_product', html: true %}{%- endcapture -%}
+          {%- assign placement = block.settings.placement | default: 'panel' -%}
+          {%- capture block_html -%}
+            {%- case block.type -%}
+              {%- when 'text' -%}
+                <div class="oh-product__text oh-text--{{ block.settings.style }}">{{ kjb_text }}</div>
+
+              {%- when 'description' -%}
+                {%- capture main_description -%}{% render 'description-part', description: product.description, want: 'main', moved: moved %}{%- endcapture -%}
+                {%- if main_description != blank -%}
+                  <div class="oh-rte oh-product__description">{{ main_description }}</div>
+                {%- endif -%}
+
+              {%- when 'key_features' -%}
+                {%- liquid
+                  assign feature_field = product.metafields.khujut.key_features
+                  if feature_field.type contains 'list.'
+                    assign feature_lines = feature_field.value
+                  else
+                    assign feature_lines = feature_field.value | newline_to_br | split: '<br />'
+                  endif
+                -%}
+                <ul class="oh-features oh-features--{{ block.settings.layout }}" role="list">
+                  {%- assign from_field = false -%}
+                  {%- for raw in feature_lines limit: 6 -%}
+                    {%- assign line = raw | strip -%}
+                    {%- if line == blank -%}{%- continue -%}{%- endif -%}
+                    {%- assign from_field = true -%}
+                    {%- assign feature_title = line | split: '|' | first | strip -%}
+                    {%- assign feature_text = line | remove_first: feature_title | remove_first: '|' | strip -%}
+                    <li class="oh-feature">
+                      <span class="oh-feature__icon">{% render 'feature-icon', name: 'auto', text: line %}</span>
+                      <span class="oh-feature__body">
+                        <span class="oh-feature__title">{{ feature_title | escape }}</span>
+                        {%- if feature_text != blank -%}<span class="oh-feature__text">{{ feature_text | escape }}</span>{%- endif -%}
+                      </span>
+                    </li>
+                  {%- endfor -%}
+                  {%- unless from_field -%}
+                    {%- for i in (1..4) -%}
+                      {%- liquid
+                        assign icon_key = 'feature_' | append: i | append: '_icon'
+                        case i
+                          when 1
+                            assign feature_title = kjb_feature_1_title
+                            assign feature_text = kjb_feature_1_text
+                          when 2
+                            assign feature_title = kjb_feature_2_title
+                            assign feature_text = kjb_feature_2_text
+                          when 3
+                            assign feature_title = kjb_feature_3_title
+                            assign feature_text = kjb_feature_3_text
+                          else
+                            assign feature_title = kjb_feature_4_title
+                            assign feature_text = kjb_feature_4_text
+                        endcase
+                      -%}
+                      {%- if feature_title != blank -%}
+                        <li class="oh-feature">
+                          <span class="oh-feature__icon">{% render 'feature-icon', name: block.settings[icon_key], text: feature_title %}</span>
+                          <span class="oh-feature__body">
+                            <span class="oh-feature__title">{{ feature_title | escape }}</span>
+                            {%- if feature_text != blank -%}<span class="oh-feature__text">{{ feature_text | escape }}</span>{%- endif -%}
+                          </span>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endunless -%}
+                </ul>
+
+              {%- when 'specs' -%}
+                {%- capture spec_part -%}{% render 'description-part', description: product.description, want: 'specs' %}{%- endcapture -%}
+                <div class="oh-specs-wrap" data-oh-swap="specs-{{ block.id }}">
+                  {% render 'product-specs', product: product, variant: variant, fallback: kjb_fallback, show_basic: block.settings.show_basic, limit: block.settings.rows_visible %}
+                  {%- if spec_part != blank -%}<div class="oh-rte oh-specs__extra">{{ spec_part }}</div>{%- endif -%}
+                </div>
+
+              {%- when 'in_box' -%}
+                {%- liquid
+                  capture box_part
+                    render 'description-part', description: product.description, want: 'box'
+                  endcapture
+                  assign box_field = product.metafields.khujut.in_box
+                  assign box_items = ''
+                  if box_field != blank
+                    if box_field.type contains 'list.'
+                      assign box_items = box_field.value | join: '@@'
+                    else
+                      assign box_items = box_field.value | newline_to_br | split: '<br />' | join: '@@'
+                    endif
+                  elsif box_part == blank
+                    assign box_items = kjb_items | newline_to_br | split: '<br />' | join: '@@'
+                  endif
+                  assign box_list = box_items | split: '@@'
+                  assign box_image = product.metafields.khujut.box_image.value | default: block.settings.image
+                -%}
+                <div class="oh-box{% if box_image != blank %} oh-box--image{% endif %}">
+                  {%- if box_image != blank -%}
+                    <div class="oh-box__media">{% render 'image', image: box_image, sizes: '(min-width: 990px) 30vw, 100vw', max: 1200 %}</div>
+                  {%- endif -%}
+                  <div class="oh-box__content">
+                    {%- if box_items != blank -%}
+                      <ol class="oh-box__list" role="list">
+                        {%- assign box_count = 0 -%}
+                        {%- for raw in box_list -%}
+                          {%- assign item = raw | strip -%}
+                          {%- if item == blank -%}{%- continue -%}{%- endif -%}
+                          {%- assign box_count = box_count | plus: 1 -%}
+                          <li class="oh-box__item">
+                            <span class="oh-box__index oh-spec-label" aria-hidden="true">{{ box_count | prepend: '0' | slice: -2, 2 }}</span>
+                            <span>{{ item | escape }}</span>
+                          </li>
+                        {%- endfor -%}
+                      </ol>
+                    {%- endif -%}
+                    {%- if box_part != blank -%}<div class="oh-rte">{{ box_part }}</div>{%- endif -%}
+                  </div>
+                </div>
+
+              {%- when 'warranty' -%}
+                {%- liquid
+                  capture warranty_part
+                    render 'description-part', description: product.description, want: 'warranty'
+                  endcapture
+                  assign warranty_title = product.metafields.khujut.warranty.value | default: kjb_warranty_title
+                  assign support_url = block.settings.support_link | default: pages.contact.url
+                  assign support_label = kjb_support_label
+                  if support_label == blank
+                    assign support_label = 'products.warranty.contact' | t
+                  endif
+                -%}
+                <ul class="oh-warranty" role="list">
+                  {%- if warranty_title != blank -%}
+                    <li class="oh-warranty__row">
+                      <span class="oh-warranty__icon">{% render 'icon', name: 'shield' %}</span>
+                      <div class="oh-warranty__body">
+                        <p class="oh-warranty__title">{{ warranty_title | escape }}</p>
+                        {%- if product.metafields.khujut.warranty_details != blank -%}
+                          <div class="oh-warranty__text">{{ product.metafields.khujut.warranty_details | metafield_tag }}</div>
+                        {%- elsif warranty_part != blank -%}
+                          <div class="oh-warranty__text oh-rte">{{ warranty_part }}</div>
+                        {%- elsif kjb_warranty_text != blank -%}
+                          <div class="oh-warranty__text">{{ kjb_warranty_text }}</div>
+                        {%- endif -%}
+                      </div>
+                    </li>
+                  {%- endif -%}
+                  {%- if kjb_support_text != blank or support_url != blank -%}
+                    <li class="oh-warranty__row">
+                      <span class="oh-warranty__icon">{% render 'icon', name: 'chat' %}</span>
+                      <div class="oh-warranty__body">
+                        <p class="oh-warranty__title">{{ 'products.warranty.support' | t }}</p>
+                        {%- if kjb_support_text != blank -%}<div class="oh-warranty__text">{{ kjb_support_text }}</div>{%- endif -%}
+                        {%- if support_url != blank -%}
+                          <a class="oh-warranty__link" href="{{ support_url }}">{{ support_label | escape }}</a>
+                        {%- endif -%}
+                      </div>
+                    </li>
+                  {%- endif -%}
+                  {%- if block.settings.show_returns and shop.refund_policy.body != blank -%}
+                    <li class="oh-warranty__row">
+                      <span class="oh-warranty__icon">{% render 'icon', name: 'return' %}</span>
+                      <div class="oh-warranty__body">
+                        <p class="oh-warranty__title">{{ 'products.warranty.returns' | t }}</p>
+                        <a class="oh-warranty__link" href="{{ shop.refund_policy.url }}">{{ 'products.warranty.returns_link' | t }}</a>
+                      </div>
+                    </li>
+                  {%- endif -%}
+                </ul>
+
+              {%- when 'collapsible' -%}
+                {%- liquid
+                  assign tab_source = block.settings.source | default: 'auto'
+                  if tab_source == 'auto'
+                    assign tab_heading = kjb_heading | downcase
+                    assign tab_source = 'custom'
+                    if tab_heading contains 'ship' or tab_heading contains 'return' or tab_heading contains 'deliver'
+                      assign tab_source = 'shipping'
+                    endif
+                  endif
+                  capture tab_body
+                    if tab_source == 'shipping'
+                      capture from_shipping
+                        render 'description-part', description: product.description, want: 'shipping'
+                      endcapture
+                      if kjb_content != blank
+                        echo kjb_content
+                      elsif from_shipping != blank
+                        echo from_shipping
+                      else
+                        echo 'products.tabs.shipping_default_html' | t
+                      endif
+                    else
+                      echo kjb_content
+                    endif
+                    echo block.settings.page.content
+                  endcapture
+                  assign show_policy_links = false
+                  if tab_source == 'shipping'
+                    if shop.shipping_policy.body != blank or shop.refund_policy.body != blank
+                      assign show_policy_links = true
+                    endif
+                  endif
+                -%}
+                {%- if tab_body != blank or show_policy_links -%}
+                  {%- capture fold_inner -%}
+                    {{ tab_body }}
+                    {%- if show_policy_links -%}
+                      <ul class="oh-fold__links" role="list">
+                        {%- if shop.shipping_policy.body != blank -%}<li><a href="{{ shop.shipping_policy.url }}">{{ 'products.tabs.shipping_policy' | t }}</a></li>{%- endif -%}
+                        {%- if shop.refund_policy.body != blank -%}<li><a href="{{ shop.refund_policy.url }}">{{ 'products.tabs.refund_policy' | t }}</a></li>{%- endif -%}
+                      </ul>
+                    {%- endif -%}
+                  {%- endcapture -%}
+                  {%- if placement == 'sheet' -%}
+                    <div class="oh-rte">{{ fold_inner }}</div>
+                  {%- else -%}
+                    <details class="oh-fold">
+                      <summary class="oh-fold__summary">
+                        <span>{{ kjb_heading | escape }}</span>
+                        {% render 'icon', name: 'plus' %}
+                      </summary>
+                      <div class="oh-fold__body oh-rte">{{ fold_inner }}</div>
+                    </details>
+                  {%- endif -%}
+                {%- endif -%}
+
+              {%- when 'complementary' -%}
+                <oh-recommendations
+                  class="oh-complementary"
+                  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ block.settings.limit }}&intent=complementary"
+                  data-block="{{ block.id }}"
+                >
+                  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+                    <h2 class="oh-product__block-title oh-spec-label">{{ kjb_heading | escape }}</h2>
+                    <ul class="oh-mini-list" role="list">
+                      {%- for rec in recommendations.products -%}
+                        <li class="oh-mini">
+                          <a class="oh-mini__link" href="{{ rec.url }}">
+                            {%- if rec.featured_media -%}
+                              {% render 'image', image: rec.featured_media.preview_image, sizes: '96px', max: 200, class: 'oh-mini__img', alt: '' %}
+                            {%- endif -%}
+                            <span class="oh-mini__title">{{ rec.title | escape }}</span>
+                          </a>
+                          {% render 'price', product: rec %}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </oh-recommendations>
+
+              {%- when 'custom_liquid' -%}
+                {{ block.settings.custom_liquid }}
+            {%- endcase -%}
+          {%- endcapture -%}
+
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+
+            {%- when 'title' -%}
+              <div class="oh-product__title" {{ block.shopify_attributes }}>
+                {%- if block.settings.show_vendor or block.settings.show_sku -%}
+                  <p class="oh-modelline oh-spec-label" data-oh-swap="model-{{ block.id }}">
+                    {%- if block.settings.show_vendor and product.vendor != blank -%}<span>{{ product.vendor | escape }}</span>{%- endif -%}
+                    {%- if block.settings.show_sku and variant.sku != blank -%}<span>{{ 'products.specs.sku' | t }} {{ variant.sku | escape }}</span>{%- endif -%}
+                  </p>
+                {%- endif -%}
+                <h1 class="oh-h2">{{ product.title | escape | replace: 'USB-C', '<span class="kj-nb">USB-C</span>' | replace: 'USB-A', '<span class="kj-nb">USB-A</span>' | replace: 'Wi-Fi', '<span class="kj-nb">Wi-Fi</span>' }}</h1>
+              </div>
+
+            {%- when 'stock' -%}
+              {%- liquid
+                assign stock_state = 'in'
+                if variant == blank or variant.available == false
+                  assign stock_state = 'out'
+                elsif variant.inventory_management != blank and variant.inventory_quantity <= 0
+                  assign stock_state = 'backorder'
+                elsif variant.inventory_management != blank and variant.inventory_quantity <= block.settings.low_threshold
+                  assign stock_state = 'low'
+                endif
+              -%}
+              <div class="oh-stock oh-stock--{{ stock_state }}" data-oh-swap="stock-{{ block.id }}" {{ block.shopify_attributes }}>
+                <span class="oh-led" aria-hidden="true"></span>
+                <p>
+                  <strong>
+                    {%- case stock_state -%}
+                      {%- when 'out' -%}{{ 'products.sold_out' | t }}
+                      {%- when 'backorder' -%}{{ 'products.stock.backorder' | t }}
+                      {%- when 'low' -%}{{ 'products.stock.low' | t: count: variant.inventory_quantity }}
+                      {%- else -%}{{ 'products.stock.in_stock' | t }}
+                    {%- endcase -%}
+                  </strong>
+                  {%- if stock_state != 'out' and kjb_note != blank %} <span class="oh-muted">{{ kjb_note | escape }}</span>{%- endif -%}
+                </p>
+              </div>
+
+            {%- when 'price' -%}
+              <div class="oh-product__price" data-oh-swap="price-{{ block.id }}" {{ block.shopify_attributes }}>
+                {%- comment -%} Delivery is stated once, in the stock and delivery box, so no shipping line here. {%- endcomment -%}
+                {% render 'kj-pricebar', product: product, variant: variant %}
+                {%- if cart.taxes_included -%}
+                  <p class="oh-small oh-muted">{{ 'products.tax_included' | t }}</p>
+                {%- endif -%}
+              </div>
+
+            {%- when 'variant_picker' -%}
+              <div data-oh-swap="picker-{{ block.id }}" data-variant-id="{{ variant.id }}" data-variant-media="{{ variant.featured_media.id }}" {{ block.shopify_attributes }}>
+                {% render 'variant-picker', product: product, section_id: section.id, style: block.settings.style %}
+              </div>
+
+            {%- when 'buy_buttons' -%}
+              <div class="oh-product__buy" data-oh-swap="buy-{{ block.id }}" {{ block.shopify_attributes }}>
+                {% render 'buy-form',
+                  product: product,
+                  variant: variant,
+                  section_id: section.id,
+                  show_checkout: block.settings.show_dynamic_checkout,
+                  show_pickup: block.settings.show_pickup,
+                  show_quantity: block.settings.show_quantity,
+                  stock_box: true
+                %}
+              </div>
+
+            {%- when 'compare' -%}
+              {% render 'kj-compare-toggle', product: product, attrs: block.shopify_attributes %}
+
+            {%- else -%}
+              {%- if block_html != blank -%}
+                {%- if placement == 'sheet' -%}
+                  {%- liquid
+                    assign sheet_count = sheet_count | plus: 1
+                    assign sheet_number = sheet_count | prepend: '0' | slice: -2, 2
+                    assign sheet_heading = kjb_heading | default: product.title | escape
+                    capture nav_item
+                      echo '<li><a href="#Sheet-' | append: block.id | append: '" data-kj-jump><span class="oh-sheet__num" aria-hidden="true">' | append: sheet_number | append: '</span><span class="kj-jump__label">' | append: sheet_heading | append: '</span></a></li>'
+                    endcapture
+                    assign sheet_nav = sheet_nav | append: nav_item
+                  -%}
+                  {%- capture panel_html -%}
+                    <section class="oh-sheet__panel oh-sheet__panel--{{ block.type }}" id="Sheet-{{ block.id }}" aria-labelledby="SheetTitle-{{ block.id }}" {{ block.shopify_attributes }}>
+                      <header class="oh-sheet__head">
+                        <span class="oh-sheet__num oh-spec-label" aria-hidden="true">{{ sheet_number }}</span>
+                        <h2 class="oh-h3" id="SheetTitle-{{ block.id }}">{{ sheet_heading }}</h2>
+                      </header>
+                      <div class="oh-sheet__body">{{ block_html }}</div>
+                    </section>
+                  {%- endcapture -%}
+                  {%- assign sheet_body = sheet_body | append: panel_html -%}
+                {%- elsif placement == 'readout' -%}
+                  {%- capture readout_html -%}
+                    <div class="kj-ro__block kj-ro__block--{{ block.type }}" {{ block.shopify_attributes }}>
+                      {%- if kjb_heading != blank and block.type != 'collapsible' -%}<h3 class="kj-ro__sub">{{ kjb_heading | escape }}</h3>{%- endif -%}
+                      {{ block_html }}
+                    </div>
+                  {%- endcapture -%}
+                  {%- assign readout_extra = readout_extra | append: readout_html -%}
+                {%- else -%}
+                  <div class="oh-product__block oh-product__block--{{ block.type }}" {{ block.shopify_attributes }}>
+                    {%- if kjb_heading != blank and block.type != 'collapsible' and block.type != 'complementary' -%}
+                      <h2 class="oh-product__block-title oh-spec-label">{{ kjb_heading | escape }}</h2>
+                    {%- endif -%}
+                    {{ block_html }}
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+
+      {% render 'kj-readout', product: product, variant: variant, section_id: section.id, show: section.settings.show_readout, rows: section.settings.readout_rows, box_block_id: box_block_id, specs_block_id: specs_block_id, extra: readout_extra %}
+    </div>
+
+    {%- if sheet_count > 0 -%}
+      <div class="oh-sheet kj-sheet-v" data-kj-sheet-v>
+        {%- if section.settings.show_sheet_nav and sheet_count > 1 -%}
+          <nav class="oh-sheet__nav" aria-label="{{ 'products.sheet.nav' | t }}">
+            <p class="kj-jump__head" aria-hidden="true">{{ 'kj.panel.jump' | t }}</p>
+            <ol class="oh-sheet__nav-list oh-spec-label" role="list">{{ sheet_nav }}</ol>
+          </nav>
+        {%- endif -%}
+        <div class="oh-sheet__panels">{{ sheet_body }}</div>
+      </div>
+    {%- endif -%}
+  </oh-product>
+
+  {%- if has_compare -%}
+    {% render 'compare-tray', section_id: section.id, color_scheme: section.settings.color_scheme %}
+  {%- endif -%}
+
+  {% render 'kj-product-ld', product: product, crumb_collection: crumb_collection %}
+</section>
+
+{% schema %}
+{
+  "name": "t:names.product_information",
+  "tag": "div",
+  "class": "oh-shopify-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "label": "t:labels.gallery_layout",
+      "options": [
+        {
+          "value": "viewer",
+          "label": "t:options.gallery_viewer"
+        },
+        {
+          "value": "sheet",
+          "label": "t:options.two_columns"
+        },
+        {
+          "value": "stack",
+          "label": "t:options.single_column"
+        }
+      ],
+      "default": "viewer"
+    },
+    {
+      "type": "checkbox",
+      "id": "colour_gallery",
+      "label": "t:labels.colour_gallery",
+      "default": true,
+      "info": "t:info.colour_gallery"
+    },
+    {
+      "type": "select",
+      "id": "panel_style",
+      "label": "t:labels.panel_style",
+      "options": [
+        {
+          "value": "card",
+          "label": "t:options.panel_card"
+        },
+        {
+          "value": "open",
+          "label": "t:options.panel_open"
+        }
+      ],
+      "default": "card"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_info",
+      "label": "t:labels.sticky_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "t:labels.show_breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_readout",
+      "label": "t:labels.kj_show_readout",
+      "default": true,
+      "info": "t:info.kj_readout"
+    },
+    {
+      "type": "range",
+      "id": "readout_rows",
+      "label": "t:labels.kj_readout_rows",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sheet_nav",
+      "label": "t:labels.show_sheet_nav",
+      "default": true,
+      "info": "t:info.sheet_nav"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:info.captions_metafield"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "title",
+      "name": "t:names.title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_vendor",
+          "label": "t:labels.show_vendor",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_sku",
+          "label": "t:labels.show_sku",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "stock",
+      "name": "t:names.stock",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "low_threshold",
+          "label": "t:labels.low_stock_threshold",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "t:labels.stock_note"
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "t:names.price",
+      "limit": 1
+    },
+    {
+      "type": "variant_picker",
+      "name": "t:names.variant_picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "style",
+          "label": "t:labels.style",
+          "options": [
+            {
+              "value": "chips",
+              "label": "t:options.chips"
+            },
+            {
+              "value": "dropdown",
+              "label": "t:options.dropdown"
+            }
+          ],
+          "default": "chips"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:info.swatches"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:names.buy_buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "t:labels.show_quantity",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "t:labels.show_dynamic_checkout",
+          "default": true,
+          "info": "t:info.dynamic_checkout"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_pickup",
+          "label": "t:labels.show_pickup",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "name": "t:names.compare",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:info.compare"
+        }
+      ]
+    },
+    {
+      "type": "key_features",
+      "name": "t:names.key_features",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:info.features_metafield"
+        },
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "t:labels.placement",
+          "options": [
+            {
+              "value": "panel",
+              "label": "t:options.placement_panel"
+            },
+            {
+              "value": "sheet",
+              "label": "t:options.placement_sheet"
+            },
+            {
+              "value": "readout",
+              "label": "t:options.kj_placement_readout"
+            }
+          ],
+          "default": "panel"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "t:labels.layout",
+          "options": [
+            {
+              "value": "tiles",
+              "label": "t:options.features_tiles"
+            },
+            {
+              "value": "list",
+              "label": "t:options.features_list"
+            }
+          ],
+          "default": "tiles"
+        },
+        {
+          "type": "header",
+          "content": "t:names.feature_1"
+        },
+        {
+          "type": "select",
+          "id": "feature_1_icon",
+          "label": "t:labels.icon",
+          "options": [
+            {
+              "value": "auto",
+              "label": "t:options.icon_auto"
+            },
+            {
+              "value": "battery",
+              "label": "t:options.icon_battery"
+            },
+            {
+              "value": "bolt",
+              "label": "t:options.icon_bolt"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:options.icon_bluetooth"
+            },
+            {
+              "value": "wifi",
+              "label": "t:options.icon_wifi"
+            },
+            {
+              "value": "water",
+              "label": "t:options.icon_water"
+            },
+            {
+              "value": "display",
+              "label": "t:options.icon_display"
+            },
+            {
+              "value": "chip",
+              "label": "t:options.icon_chip"
+            },
+            {
+              "value": "camera",
+              "label": "t:options.icon_camera"
+            },
+            {
+              "value": "audio",
+              "label": "t:options.icon_audio"
+            },
+            {
+              "value": "weight",
+              "label": "t:options.icon_weight"
+            },
+            {
+              "value": "cable",
+              "label": "t:options.icon_cable"
+            },
+            {
+              "value": "shield",
+              "label": "t:options.icon_shield"
+            },
+            {
+              "value": "spark",
+              "label": "t:options.icon_spark"
+            }
+          ],
+          "default": "battery"
+        },
+        {
+          "type": "text",
+          "id": "feature_1_title",
+          "label": "t:labels.feature_title"
+        },
+        {
+          "type": "text",
+          "id": "feature_1_text",
+          "label": "t:labels.feature_text"
+        },
+        {
+          "type": "header",
+          "content": "t:names.feature_2"
+        },
+        {
+          "type": "select",
+          "id": "feature_2_icon",
+          "label": "t:labels.icon",
+          "options": [
+            {
+              "value": "auto",
+              "label": "t:options.icon_auto"
+            },
+            {
+              "value": "battery",
+              "label": "t:options.icon_battery"
+            },
+            {
+              "value": "bolt",
+              "label": "t:options.icon_bolt"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:options.icon_bluetooth"
+            },
+            {
+              "value": "wifi",
+              "label": "t:options.icon_wifi"
+            },
+            {
+              "value": "water",
+              "label": "t:options.icon_water"
+            },
+            {
+              "value": "display",
+              "label": "t:options.icon_display"
+            },
+            {
+              "value": "chip",
+              "label": "t:options.icon_chip"
+            },
+            {
+              "value": "camera",
+              "label": "t:options.icon_camera"
+            },
+            {
+              "value": "audio",
+              "label": "t:options.icon_audio"
+            },
+            {
+              "value": "weight",
+              "label": "t:options.icon_weight"
+            },
+            {
+              "value": "cable",
+              "label": "t:options.icon_cable"
+            },
+            {
+              "value": "shield",
+              "label": "t:options.icon_shield"
+            },
+            {
+              "value": "spark",
+              "label": "t:options.icon_spark"
+            }
+          ],
+          "default": "bolt"
+        },
+        {
+          "type": "text",
+          "id": "feature_2_title",
+          "label": "t:labels.feature_title"
+        },
+        {
+          "type": "text",
+          "id": "feature_2_text",
+          "label": "t:labels.feature_text"
+        },
+        {
+          "type": "header",
+          "content": "t:names.feature_3"
+        },
+        {
+          "type": "select",
+          "id": "feature_3_icon",
+          "label": "t:labels.icon",
+          "options": [
+            {
+              "value": "auto",
+              "label": "t:options.icon_auto"
+            },
+            {
+              "value": "battery",
+              "label": "t:options.icon_battery"
+            },
+            {
+              "value": "bolt",
+              "label": "t:options.icon_bolt"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:options.icon_bluetooth"
+            },
+            {
+              "value": "wifi",
+              "label": "t:options.icon_wifi"
+            },
+            {
+              "value": "water",
+              "label": "t:options.icon_water"
+            },
+            {
+              "value": "display",
+              "label": "t:options.icon_display"
+            },
+            {
+              "value": "chip",
+              "label": "t:options.icon_chip"
+            },
+            {
+              "value": "camera",
+              "label": "t:options.icon_camera"
+            },
+            {
+              "value": "audio",
+              "label": "t:options.icon_audio"
+            },
+            {
+              "value": "weight",
+              "label": "t:options.icon_weight"
+            },
+            {
+              "value": "cable",
+              "label": "t:options.icon_cable"
+            },
+            {
+              "value": "shield",
+              "label": "t:options.icon_shield"
+            },
+            {
+              "value": "spark",
+              "label": "t:options.icon_spark"
+            }
+          ],
+          "default": "bluetooth"
+        },
+        {
+          "type": "text",
+          "id": "feature_3_title",
+          "label": "t:labels.feature_title"
+        },
+        {
+          "type": "text",
+          "id": "feature_3_text",
+          "label": "t:labels.feature_text"
+        },
+        {
+          "type": "header",
+          "content": "t:names.feature_4"
+        },
+        {
+          "type": "select",
+          "id": "feature_4_icon",
+          "label": "t:labels.icon",
+          "options": [
+            {
+              "value": "auto",
+              "label": "t:options.icon_auto"
+            },
+            {
+              "value": "battery",
+              "label": "t:options.icon_battery"
+            },
+            {
+              "value": "bolt",
+              "label": "t:options.icon_bolt"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:options.icon_bluetooth"
+            },
+            {
+              "value": "wifi",
+              "label": "t:options.icon_wifi"
+            },
+            {
+              "value": "water",
+              "label": "t:options.icon_water"
+            },
+            {
+              "value": "display",
+              "label": "t:options.icon_display"
+            },
+            {
+              "value": "chip",
+              "label": "t:options.icon_chip"
+            },
+            {
+              "value": "camera",
+              "label": "t:options.icon_camera"
+            },
+            {
+              "value": "audio",
+              "label": "t:options.icon_audio"
+            },
+            {
+              "value": "weight",
+              "label": "t:options.icon_weight"
+            },
+            {
+              "value": "cable",
+              "label": "t:options.icon_cable"
+            },
+            {
+              "value": "shield",
+              "label": "t:options.icon_shield"
+            },
+            {
+              "value": "spark",
+              "label": "t:options.icon_spark"
+            }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "text",
+          "id": "feature_4_title",
+          "label": "t:labels.feature_title"
+        },
+        {
+          "type": "text",
+          "id": "feature_4_text",
+          "label": "t:labels.feature_text"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "t:names.description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "t:labels.placement",
+          "options": [
+            {
+              "value": "panel",
+              "label": "t:options.placement_panel"
+            },
+            {
+              "value": "sheet",
+              "label": "t:options.placement_sheet"
+            },
+            {
+              "value": "readout",
+              "label": "t:options.kj_placement_readout"
+            }
+          ],
+          "default": "sheet"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "name": "t:names.specs",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:info.specs_metafield"
+        },
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "t:labels.placement",
+          "options": [
+            {
+              "value": "panel",
+              "label": "t:options.placement_panel"
+            },
+            {
+              "value": "sheet",
+              "label": "t:options.placement_sheet"
+            },
+            {
+              "value": "readout",
+              "label": "t:options.kj_placement_readout"
+            }
+          ],
+          "default": "sheet"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading"
+        },
+        {
+          "type": "range",
+          "id": "rows_visible",
+          "label": "t:labels.rows_visible",
+          "info": "t:info.rows_visible",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "type": "checkbox",
+          "id": "show_basic",
+          "label": "t:labels.show_basic_specs",
+          "default": true
+        },
+        {
+          "type": "textarea",
+          "id": "fallback",
+          "label": "t:labels.specs_fallback",
+          "info": "t:info.specs_fallback"
+        }
+      ]
+    },
+    {
+      "type": "in_box",
+      "name": "t:names.in_box",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:info.box_metafield"
+        },
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "t:labels.placement",
+          "options": [
+            {
+              "value": "panel",
+              "label": "t:options.placement_panel"
+            },
+            {
+              "value": "sheet",
+              "label": "t:options.placement_sheet"
+            },
+            {
+              "value": "readout",
+              "label": "t:options.kj_placement_readout"
+            }
+          ],
+          "default": "sheet"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading"
+        },
+        {
+          "type": "textarea",
+          "id": "items",
+          "label": "t:labels.box_items",
+          "info": "t:info.box_items"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image"
+        }
+      ]
+    },
+    {
+      "type": "warranty",
+      "name": "t:names.warranty",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:info.warranty_metafield"
+        },
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "t:labels.placement",
+          "options": [
+            {
+              "value": "panel",
+              "label": "t:options.placement_panel"
+            },
+            {
+              "value": "sheet",
+              "label": "t:options.placement_sheet"
+            },
+            {
+              "value": "readout",
+              "label": "t:options.kj_placement_readout"
+            }
+          ],
+          "default": "panel"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading"
+        },
+        {
+          "type": "text",
+          "id": "warranty_title",
+          "label": "t:labels.warranty_title"
+        },
+        {
+          "type": "richtext",
+          "id": "warranty_text",
+          "label": "t:labels.warranty_text"
+        },
+        {
+          "type": "richtext",
+          "id": "support_text",
+          "label": "t:labels.support_text"
+        },
+        {
+          "type": "url",
+          "id": "support_link",
+          "label": "t:labels.support_link",
+          "info": "t:info.support_link"
+        },
+        {
+          "type": "text",
+          "id": "support_label",
+          "label": "t:labels.support_label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_returns",
+          "label": "t:labels.show_returns",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "collapsible",
+      "name": "t:names.collapsible",
+      "settings": [
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "t:labels.placement",
+          "options": [
+            {
+              "value": "panel",
+              "label": "t:options.placement_panel"
+            },
+            {
+              "value": "sheet",
+              "label": "t:options.placement_sheet"
+            },
+            {
+              "value": "readout",
+              "label": "t:options.kj_placement_readout"
+            }
+          ],
+          "default": "panel"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading"
+        },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "t:labels.tab_source",
+          "info": "t:info.tab_source",
+          "options": [
+            {
+              "value": "auto",
+              "label": "t:options.auto_from_heading"
+            },
+            {
+              "value": "shipping",
+              "label": "t:options.tab_shipping"
+            },
+            {
+              "value": "custom",
+              "label": "t:options.tab_custom"
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:labels.content",
+          "info": "t:info.tab_content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:labels.page_content"
+        }
+      ]
+    },
+    {
+      "type": "complementary",
+      "name": "t:names.complementary",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:info.complementary"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading"
+        },
+        {
+          "type": "range",
+          "id": "limit",
+          "label": "t:labels.products_to_show",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "default": 3
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:names.text",
+      "settings": [
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "t:labels.placement",
+          "options": [
+            {
+              "value": "panel",
+              "label": "t:options.placement_panel"
+            },
+            {
+              "value": "sheet",
+              "label": "t:options.placement_sheet"
+            },
+            {
+              "value": "readout",
+              "label": "t:options.kj_placement_readout"
+            }
+          ],
+          "default": "panel"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "t:labels.text"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "t:labels.style",
+          "options": [
+            {
+              "value": "body",
+              "label": "t:options.body"
+            },
+            {
+              "value": "small",
+              "label": "t:options.small"
+            },
+            {
+              "value": "eyebrow",
+              "label": "t:options.eyebrow"
+            }
+          ],
+          "default": "small"
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:names.custom_liquid",
+      "settings": [
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "t:labels.placement",
+          "options": [
+            {
+              "value": "panel",
+              "label": "t:options.placement_panel"
+            },
+            {
+              "value": "sheet",
+              "label": "t:options.placement_sheet"
+            },
+            {
+              "value": "readout",
+              "label": "t:options.kj_placement_readout"
+            }
+          ],
+          "default": "panel"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading"
+        },
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:labels.custom_liquid"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

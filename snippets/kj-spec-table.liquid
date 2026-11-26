@@ -1,0 +1,128 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  A spec table of products: one row per product (snippets/kj-spec-row.liquid).
+  Wide tables scroll inside their own labelled region, so the page never scrolls sideways.
+  Params:
+    products, or handles (product handles joined with commas), limit and offset (optional), cols, labels (see kj-spec-row), caption (text)
+    sort_by + sort_url: the current sort and the page address with filters but without sort_by.
+          With them the Name and Price headers sort the list (links with aria-sort).
+    lead ('date' or 'rank') and lead_label: an extra first column
+    compare (boolean), uid (required, unique on the page), modifier (extra class)
+    sku_col (boolean): the SKU in its own column; exclude: a product id left out (the product being viewed)
+    foot_url + foot_label: a link at the foot of the table (for example View all)
+{%- endcomment -%}
+{%- liquid
+  assign label_list = labels | split: '|'
+  assign col_count = cols | split: ',' | size
+  assign limit = limit | default: 50
+  assign offset = offset | default: 0
+  assign sep = '?'
+  if sort_url contains '?'
+    assign sep = '&'
+  endif
+-%}
+<div class="kj-sheet{% if modifier != blank %} {{ modifier }}{% endif %}" data-kj-sheet>
+  <div class="kj-sheet__scroll" role="region" aria-labelledby="KjCap-{{ uid }}" tabindex="0">
+    <table class="kj-sheet__table" style="--kj-cols: {{ col_count }};">
+      <caption class="kj-sheet__caption" id="KjCap-{{ uid }}">{{ caption }}</caption>
+      <thead>
+        <tr>
+          {%- if lead != blank -%}<th scope="col" class="kj-sheet__h kj-sheet__h--lead">{{ lead_label }}</th>{%- endif -%}
+          {%- if sku_col -%}<th scope="col" class="kj-sheet__h kj-sheet__h--sku">{{ 'kj.cols.sku' | t }}</th>{%- endif -%}
+          <th scope="col" class="kj-sheet__h kj-sheet__h--fig"><span class="oh-visually-hidden">{{ 'kj.sheet.col_image' | t }}</span></th>
+          {%- liquid
+            assign name_sort = ''
+            assign price_sort = ''
+            if sort_by == 'title-ascending'
+              assign name_sort = 'ascending'
+            elsif sort_by == 'title-descending'
+              assign name_sort = 'descending'
+            elsif sort_by == 'price-ascending'
+              assign price_sort = 'ascending'
+            elsif sort_by == 'price-descending'
+              assign price_sort = 'descending'
+            endif
+          -%}
+          <th scope="col" class="kj-sheet__h kj-sheet__h--part"{% if name_sort != '' %} aria-sort="{{ name_sort }}"{% endif %}>
+            {%- if sort_url != blank -%}
+              {%- liquid
+                if name_sort == 'ascending'
+                  assign next_sort = 'title-descending'
+                  assign hint = 'kj.sheet.sort_za' | t
+                else
+                  assign next_sort = 'title-ascending'
+                  assign hint = 'kj.sheet.sort_az' | t
+                endif
+              -%}
+              <a class="kj-sheet__sort" href="{{ sort_url }}{{ sep }}sort_by={{ next_sort }}" data-oh-facet-link>
+                {{- 'kj.sheet.col_part' | t -}}
+                <span class="kj-sheet__arrow" aria-hidden="true">{% if name_sort == 'ascending' %}↑{% elsif name_sort == 'descending' %}↓{% else %}↕{% endif %}</span>
+                <span class="oh-visually-hidden">, {{ hint }}</span>
+              </a>
+            {%- else -%}
+              {{- 'kj.sheet.col_part' | t -}}
+            {%- endif -%}
+          </th>
+          {%- for label in label_list -%}
+            <th scope="col" class="kj-sheet__h kj-sheet__h--spec">{{ label | strip | escape }}</th>
+          {%- endfor -%}
+          <th scope="col" class="kj-sheet__h kj-sheet__h--price"{% if price_sort != '' %} aria-sort="{{ price_sort }}"{% endif %}>
+            {%- if sort_url != blank -%}
+              {%- liquid
+                if price_sort == 'ascending'
+                  assign next_sort = 'price-descending'
+                  assign hint = 'kj.sheet.sort_high' | t
+                else
+                  assign next_sort = 'price-ascending'
+                  assign hint = 'kj.sheet.sort_low' | t
+                endif
+              -%}
+              <a class="kj-sheet__sort" href="{{ sort_url }}{{ sep }}sort_by={{ next_sort }}" data-oh-facet-link>
+                {{- 'kj.sheet.col_price' | t -}}
+                <span class="kj-sheet__arrow" aria-hidden="true">{% if price_sort == 'ascending' %}↑{% elsif price_sort == 'descending' %}↓{% else %}↕{% endif %}</span>
+                <span class="oh-visually-hidden">, {{ hint }}</span>
+              </a>
+            {%- else -%}
+              {{- 'kj.sheet.col_price' | t -}}
+            {%- endif -%}
+          </th>
+          <th scope="col" class="kj-sheet__h kj-sheet__h--act">{{ 'kj.sheet.col_buy' | t }}</th>
+        </tr>
+      </thead>
+      <tbody data-kj-items>
+        {%- liquid
+          if handles != blank
+            assign list = handles | split: ','
+          else
+            assign list = products
+          endif
+        -%}
+        {%- for item in list limit: limit offset: offset -%}
+          {%- liquid
+            if handles != blank
+              assign product = all_products[item]
+            else
+              assign product = item
+            endif
+            # Search results mix products with articles and pages: only products are rows.
+            if product.object_type != blank and product.object_type != 'product'
+              continue
+            endif
+            if exclude != blank and product.id == exclude
+              continue
+            endif
+            assign rank = forloop.index | plus: offset
+            assign eager = false
+            if forloop.index <= 3
+              assign eager = true
+            endif
+          -%}
+          {% render 'kj-spec-row', product: product, cols: cols, labels: labels, lead: lead, rank: rank, compare: compare, uid: uid, eager: eager, sku_col: sku_col %}
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div>
+  {%- if foot_url != blank -%}
+    <p class="kj-sheet__foot"><a class="kj-sheet__more" href="{{ foot_url }}">{{ foot_label }}<span aria-hidden="true">{% render 'icon', name: 'chevron' %}</span></a></p>
+  {%- endif -%}
+</div>

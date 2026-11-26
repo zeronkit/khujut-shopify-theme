@@ -1,0 +1,45 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  One product media item: image, hosted video, external video or 3D model.
+  Video and 3D load only after the shopper asks for them.
+  Params: media (required), title (product title for AR), sizes, eager (boolean)
+{%- endcomment -%}
+{%- case media.media_type -%}
+  {%- when 'image' -%}
+    {% render 'image', image: media, sizes: sizes, eager: eager, class: 'oh-media__img' %}
+  {%- when 'video', 'external_video' -%}
+    <oh-deferred-media class="oh-media__deferred">
+      <button type="button" class="oh-media__poster" data-oh-load>
+        <span class="oh-visually-hidden">{{ 'products.media.play_video' | t }}</span>
+        {%- if media.preview_image -%}
+          {% render 'image', image: media.preview_image, sizes: sizes, eager: eager, alt: '', class: 'oh-media__img' %}
+        {%- endif -%}
+        <span class="oh-media__badge">{% render 'icon', name: 'play' %}</span>
+      </button>
+      <template>
+        {%- if media.media_type == 'video' -%}
+          {{ media | video_tag: controls: true, autoplay: true, playsinline: true }}
+        {%- else -%}
+          {{ media | external_video_url: autoplay: true, rel: 0 | external_video_tag }}
+        {%- endif -%}
+      </template>
+    </oh-deferred-media>
+  {%- when 'model' -%}
+    <oh-model class="oh-media__deferred" data-model-id="{{ media.id }}">
+      <button type="button" class="oh-media__poster" data-oh-load>
+        <span class="oh-visually-hidden">{{ 'products.media.load_model' | t }}</span>
+        {%- if media.preview_image -%}
+          {% render 'image', image: media.preview_image, sizes: sizes, alt: '', class: 'oh-media__img' %}
+        {%- endif -%}
+        <span class="oh-media__badge">{% render 'icon', name: 'cube' %}</span>
+      </button>
+      <template>
+        {{ media | model_viewer_tag: image_size: '1200x', reveal: 'interaction', toggleable: true, data-model-id: media.id }}
+      </template>
+      <button type="button" class="oh-button oh-button--ghost oh-media__xr" data-shopify-xr data-shopify-model3d-id="{{ media.id }}" data-shopify-title="{{ title | escape }}" data-shopify-xr-hidden>
+        {% render 'icon', name: 'cube' %} {{ 'products.media.view_in_space' | t }}
+      </button>
+    </oh-model>
+  {%- else -%}
+    {{ media | media_tag }}
+{%- endcase -%}

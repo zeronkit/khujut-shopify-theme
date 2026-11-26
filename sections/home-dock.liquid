@@ -1,0 +1,153 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- capture kj_eyebrow -%}{% render 'kj-t', value: section.settings.eyebrow, sid: section.id, key: 'eyebrow', def: 'home_dock' %}{%- endcapture -%}
+{%- capture kj_heading -%}{% render 'kj-t', value: section.settings.heading, sid: section.id, key: 'heading', def: 'home_dock' %}{%- endcapture -%}
+{%- comment -%}
+  Category dock: collections as compact ports with a contained thumbnail, a product count and an index.
+  Blocks without a collection use the store collections that have products, in order.
+{%- endcomment -%}
+{%- liquid
+  assign auto_list = ''
+  for c in collections limit: 30
+    if c.products_count > 0 and c.handle != 'all' and c.handle != 'frontpage'
+      assign auto_list = auto_list | append: c.handle | append: ','
+    endif
+  endfor
+  assign auto_handles = auto_list | split: ','
+  assign auto_index = 0
+-%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+<section class="oh-section oh-dock color-{{ section.settings.color_scheme }}">
+  <div class="oh-wrap">
+    {%- if kj_heading != blank or kj_eyebrow != blank -%}
+      <div class="oh-section__head">
+        <div>
+          {%- if kj_eyebrow != blank -%}<p class="oh-eyebrow">{{ kj_eyebrow | escape }}</p>{%- endif -%}
+          {%- if kj_heading != blank -%}<h2 class="oh-h2">{{ kj_heading | escape }}</h2>{%- endif -%}
+        </div>
+        {%- if section.settings.show_view_all -%}
+          <a class="oh-button oh-button--text" href="{{ routes.collections_url }}">{{ 'collections.view_all' | t }} {% render 'icon', name: 'arrow' %}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <ul class="oh-dock__list" role="list" style="--dock-cols: {{ section.settings.columns }};">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          if c == blank and auto_handles[auto_index] != blank
+            assign c = collections[auto_handles[auto_index]]
+            assign auto_index = auto_index | plus: 1
+          endif
+          assign thumb = c.featured_image | default: c.products.first.featured_media.preview_image
+          assign number = forloop.index | prepend: '0' | slice: -2, 2
+        -%}
+        <li class="oh-dock__item" {{ block.shopify_attributes }}>
+          {%- if c != blank -%}<a class="oh-dock__port" href="{{ c.url }}">{%- else -%}<div class="oh-dock__port">{%- endif -%}
+            {%- if section.settings.show_image -%}
+              <span class="oh-dock__thumb">
+                {%- if thumb != blank -%}
+                  {% render 'image', image: thumb, sizes: '96px', max: 300, alt: '' %}
+                {%- else -%}
+                  {%- assign p_index = forloop.index0 | modulo: 6 | plus: 1 -%}
+                  {{ 'product-' | append: p_index | placeholder_svg_tag: 'oh-placeholder' }}
+                {%- endif -%}
+              </span>
+            {%- endif -%}
+            <span class="oh-dock__body">
+              <span class="oh-dock__title">{% if c != blank %}{{ c.title | escape }}{% else %}{{ 'collections.placeholder_title' | t }}{% endif %}</span>
+              {%- if section.settings.show_count and c != blank -%}
+                <span class="oh-dock__count oh-spec-label">{{ 'collections.product_count' | t: count: c.all_products_count }}</span>
+              {%- endif -%}
+            </span>
+            <span class="oh-dock__index oh-spec-label" aria-hidden="true">{{ number }}</span>
+          {%- if c != blank -%}</a>{%- else -%}</div>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_dock",
+  "class": "oh-shopify-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:labels.columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:labels.show_collection_image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:labels.home_show_count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "t:labels.show_view_all",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:names.collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:labels.collection",
+          "info": "t:info.home_auto_collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_dock",
+      "blocks": [
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

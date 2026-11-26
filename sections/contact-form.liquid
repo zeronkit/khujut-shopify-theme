@@ -1,0 +1,610 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- capture kj_eyebrow -%}{% render 'kj-t', value: section.settings.eyebrow, sid: section.id, key: 'eyebrow', def: 'contact_form' %}{%- endcapture -%}
+{%- capture kj_heading -%}{% render 'kj-t', value: section.settings.heading, sid: section.id, key: 'heading', def: 'contact_form' %}{%- endcapture -%}
+{%- capture kj_intro -%}{% render 'kj-t', value: section.settings.intro, sid: section.id, key: 'intro', def: 'contact_form', html: true %}{%- endcapture -%}
+{%- capture kj_button_label -%}{% render 'kj-t', value: section.settings.button_label, sid: section.id, key: 'button_label', def: 'contact_form' %}{%- endcapture -%}
+{%- capture kj_success_message -%}{% render 'kj-t', value: section.settings.success_message, sid: section.id, key: 'success_message', def: 'contact_form' %}{%- endcapture -%}
+{%- capture kj_desk_label -%}{% render 'kj-t', value: section.settings.desk_label, sid: section.id, key: 'desk_label', def: 'contact_form' %}{%- endcapture -%}
+{%- capture kj_info_hours -%}{% render 'kj-t', value: section.settings.info_hours, sid: section.id, key: 'info_hours', def: 'contact_form', html: true %}{%- endcapture -%}
+{%- capture kj_info_address -%}{% render 'kj-t', value: section.settings.info_address, sid: section.id, key: 'info_address', def: 'contact_form', html: true %}{%- endcapture -%}
+{%- comment -%}
+  Contact form, laid out as a support desk: the form on a panel, contact details as a status card.
+  Uses Shopify's own contact form, so messages go to the store's sender email.
+  Field blocks can be added, removed and reordered. An email field is always present, because
+  Shopify needs it to send the message.
+{%- endcomment -%}
+{%- if section.settings.enabled -%}
+  {%- liquid
+    assign has_email_block = false
+    for block in section.blocks
+      capture kjb_label
+        render 'kj-t', value: block.settings.label, sid: section.id, bid: block.id, bt: block.type, key: 'label', def: 'contact_form'
+      endcapture
+      capture kjb_placeholder
+        render 'kj-t', value: block.settings.placeholder, sid: section.id, bid: block.id, bt: block.type, key: 'placeholder', def: 'contact_form'
+      endcapture
+      capture kjb_options
+        render 'kj-t', value: block.settings.options, sid: section.id, bid: block.id, bt: block.type, key: 'options', def: 'contact_form'
+      endcapture
+      capture kjb_text
+        render 'kj-t', value: block.settings.text, sid: section.id, bid: block.id, bt: block.type, key: 'text', def: 'contact_form', html: true
+      endcapture
+      if block.type == 'email'
+        assign has_email_block = true
+      endif
+    endfor
+    assign form_id = 'ContactForm-' | append: section.id
+    assign success_text = kj_success_message
+    if success_text == blank
+      assign success_text = 'contact.success' | t
+    endif
+    assign button_text = kj_button_label
+    if button_text == blank
+      assign button_text = 'contact.send' | t
+    endif
+    assign desk_label = kj_desk_label
+    if desk_label == blank
+      assign desk_label = 'contact.desk' | t
+    endif
+  -%}
+  {{ 'pages.css' | asset_url | stylesheet_tag }}
+  <section class="oh-section oh-contact color-{{ section.settings.color_scheme }}" aria-labelledby="ContactTitle-{{ section.id }}">
+    <div class="oh-wrap oh-contact__grid oh-contact__grid--{{ section.settings.layout }}">
+      <div class="oh-contact__main">
+        {%- if kj_eyebrow != blank -%}
+          <p class="oh-eyebrow">{{ kj_eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if kj_heading != blank -%}
+          <h2 class="oh-h3" id="ContactTitle-{{ section.id }}">{{ kj_heading | escape }}</h2>
+        {%- else -%}
+          <h2 class="oh-visually-hidden" id="ContactTitle-{{ section.id }}">{{ 'contact.title' | t }}</h2>
+        {%- endif -%}
+        {%- if kj_intro != blank -%}
+          <div class="oh-rte oh-muted">{{ kj_intro }}</div>
+        {%- endif -%}
+
+        {%- form 'contact', id: form_id, class: 'oh-form oh-contact__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="oh-notice oh-notice--success" role="status">
+              {% render 'icon', name: 'check' %}
+              {{ success_text | escape }}
+            </p>
+          {%- elsif form.errors -%}
+            <div class="oh-notice oh-notice--error" role="alert" id="{{ form_id }}-errors">
+              <div>
+                <p class="oh-strong">{{ 'contact.error_heading' | t }}</p>
+                {{ form.errors | default_errors }}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <div class="oh-contact__fields">
+            {%- unless has_email_block -%}
+              {%- assign email_id = form_id | append: '-email' -%}
+              {% render 'contact-field', type: 'email', id: email_id, form: form, form_id: form_id, width: 'full', required: true %}
+            {%- endunless -%}
+            {%- for block in section.blocks -%}
+              {%- capture kjb_label -%}{% render 'kj-t', value: block.settings.label, sid: section.id, bid: block.id, bt: block.type, key: 'label', def: 'contact_form' %}{%- endcapture -%}
+              {%- capture kjb_placeholder -%}{% render 'kj-t', value: block.settings.placeholder, sid: section.id, bid: block.id, bt: block.type, key: 'placeholder', def: 'contact_form' %}{%- endcapture -%}
+              {%- capture kjb_options -%}{% render 'kj-t', value: block.settings.options, sid: section.id, bid: block.id, bt: block.type, key: 'options', def: 'contact_form' %}{%- endcapture -%}
+              {%- capture kjb_text -%}{% render 'kj-t', value: block.settings.text, sid: section.id, bid: block.id, bt: block.type, key: 'text', def: 'contact_form', html: true %}{%- endcapture -%}
+              {%- liquid
+                assign field_id = form_id | append: '-' | append: block.id
+                assign required = block.settings.required
+                if block.type == 'email'
+                  assign required = true
+                endif
+              -%}
+              {% render 'contact-field',
+                type: block.type,
+                id: field_id,
+                form: form,
+                form_id: form_id,
+                label: kjb_label,
+                placeholder: kjb_placeholder,
+                width: block.settings.width,
+                required: required,
+                options: kjb_options,
+                consent_text: kjb_text,
+                attributes: block.shopify_attributes
+              %}
+            {%- endfor -%}
+          </div>
+          <div class="oh-contact__submit">
+            <button type="submit" class="oh-button oh-button--primary">
+              {{- button_text | escape -}}
+            </button>
+            <p class="oh-small oh-muted">{{ 'contact.required_note' | t }}</p>
+          </div>
+        {%- endform -%}
+      </div>
+
+      {%- if section.settings.layout == 'form_info' -%}
+        <aside class="oh-contact__info" aria-label="{{ 'contact.info_label' | t }}">
+          <p class="oh-contact__status">
+            <span class="oh-led" aria-hidden="true"></span>
+            <span class="oh-spec-label">{{ desk_label | escape }}</span>
+          </p>
+          {%- comment -%} The section's own address wins, then the store email from Theme settings. Empty: no email line, the form does the work. {%- endcomment -%}
+          {%- assign desk_email = section.settings.info_email | default: settings.store_email | strip -%}
+          {%- if desk_email != blank -%}
+            <div class="oh-contact__info-item">
+              <p class="oh-field__label">{{ 'contact.email' | t }}</p>
+              <p><a href="mailto:{{ desk_email | escape }}">{{ desk_email | escape }}</a></p>
+            </div>
+          {%- endif -%}
+          {%- if kj_info_hours != blank -%}
+            <div class="oh-contact__info-item">
+              <p class="oh-field__label">{{ 'contact.hours' | t }}</p>
+              <div class="oh-rte">{{ kj_info_hours }}</div>
+            </div>
+          {%- endif -%}
+          {%- if kj_info_address != blank -%}
+            <div class="oh-contact__info-item">
+              <p class="oh-field__label">{{ 'contact.address' | t }}</p>
+              <div class="oh-rte">{{ kj_info_address }}</div>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.show_checklist -%}
+            <div class="oh-contact__info-item">
+              <p class="oh-field__label">{{ 'contact.checklist_title' | t }}</p>
+              <ul class="oh-checklist" role="list">
+                <li>{{ 'contact.checklist_order' | t }}</li>
+                <li>{{ 'contact.checklist_model' | t }}</li>
+                <li>{{ 'contact.checklist_issue' | t }}</li>
+              </ul>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.info_menu.links.size > 0 -%}
+            <div class="oh-contact__info-item">
+              <p class="oh-field__label">{{ section.settings.info_menu.title | escape }}</p>
+              <ul class="oh-contact__links" role="list">
+                {%- for link in section.settings.info_menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title | escape }} {% render 'icon', name: 'arrow' %}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </aside>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:names.contact_form",
+  "class": "oh-shopify-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "t:labels.show_contact_form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:labels.intro"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "t:labels.success_message"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout",
+      "options": [
+        {
+          "value": "form",
+          "label": "t:options.form_only"
+        },
+        {
+          "value": "form_info",
+          "label": "t:options.form_with_info"
+        }
+      ],
+      "default": "form_info"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.info_column"
+    },
+    {
+      "type": "text",
+      "id": "desk_label",
+      "label": "t:labels.desk_label"
+    },
+    {
+      "type": "text",
+      "id": "info_email",
+      "label": "t:labels.info_email"
+    },
+    {
+      "type": "richtext",
+      "id": "info_hours",
+      "label": "t:labels.info_hours"
+    },
+    {
+      "type": "richtext",
+      "id": "info_address",
+      "label": "t:labels.info_address"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_checklist",
+      "label": "t:labels.show_checklist",
+      "default": true,
+      "info": "t:info.checklist"
+    },
+    {
+      "type": "link_list",
+      "id": "info_menu",
+      "label": "t:labels.info_menu",
+      "info": "t:info.info_menu"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:info.contact_form"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "name",
+      "name": "t:names.field_name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "email",
+      "name": "t:names.field_email",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:info.email_required"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "phone",
+      "name": "t:names.field_phone",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "name": "t:names.field_order",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "name": "t:names.field_device",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "topic",
+      "name": "t:names.field_topic",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "options",
+          "label": "t:labels.topic_options",
+          "info": "t:info.topic_options"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "name": "t:names.field_message",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.field_label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "t:labels.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "full"
+        }
+      ]
+    },
+    {
+      "type": "consent",
+      "name": "t:names.field_consent",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "t:labels.consent_text"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:labels.required",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [
+            {
+              "value": "half",
+              "label": "t:options.half"
+            },
+            {
+              "value": "full",
+              "label": "t:options.full"
+            }
+          ],
+          "default": "full"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.contact_form",
+      "blocks": [
+        {
+          "type": "name"
+        },
+        {
+          "type": "email"
+        },
+        {
+          "type": "topic"
+        },
+        {
+          "type": "device"
+        },
+        {
+          "type": "message"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

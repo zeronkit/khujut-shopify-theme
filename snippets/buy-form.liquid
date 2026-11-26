@@ -1,0 +1,104 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Product form: selling plans, quantity, add to cart, accelerated checkout,
+  Shop Pay Installments banner and pickup availability.
+  Params: product, variant, section_id, show_checkout, show_pickup, show_quantity,
+          stock_box (optional: stock and delivery box under the buttons)
+{%- endcomment -%}
+{%- assign form_id = 'ProductForm-' | append: section_id -%}
+<oh-product-form>
+  {%- form 'product', product, id: form_id, class: 'oh-buy', novalidate: 'novalidate' -%}
+    <input type="hidden" name="id" value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
+
+    {%- if product.selling_plan_groups.size > 0 and variant.selling_plan_allocations.size > 0 -%}
+      <fieldset class="oh-plans">
+        <legend class="oh-field__label">{{ 'products.purchase_options' | t }}</legend>
+        {%- unless product.requires_selling_plan -%}
+          <label class="oh-plans__row">
+            <input type="radio" name="selling_plan" value="" checked>
+            <span>{{ 'products.one_time' | t }}</span>
+            <span class="oh-plans__price">{{ variant.price | money }}</span>
+          </label>
+        {%- endunless -%}
+        {%- for allocation in variant.selling_plan_allocations -%}
+          <label class="oh-plans__row">
+            <input type="radio" name="selling_plan" value="{{ allocation.selling_plan.id }}" {% if product.requires_selling_plan and forloop.first %}checked{% endif %}>
+            <span>{{ allocation.selling_plan.name | escape }}</span>
+            <span class="oh-plans__price">{{ allocation.price | money }}</span>
+          </label>
+        {%- endfor -%}
+      </fieldset>
+    {%- endif -%}
+
+    <div class="oh-buy__row">
+      {%- if show_quantity -%}
+        {%- assign qty_id = 'Quantity-' | append: section_id -%}
+        <div class="oh-field oh-buy__qty">
+          <label class="oh-visually-hidden" for="{{ qty_id }}">{{ 'products.quantity' | t }}</label>
+          {% render 'quantity', id: qty_id, name: 'quantity', value: 1, min: 1 %}
+        </div>
+      {%- endif -%}
+      <button type="submit" name="add" class="oh-button oh-button--primary oh-buy__add" {% unless variant.available %}disabled{% endunless %}>
+        {%- if variant.available -%}
+          {{ 'products.add_to_cart' | t }}
+        {%- elsif variant == blank -%}
+          {{ 'products.unavailable' | t }}
+        {%- else -%}
+          {{ 'products.sold_out' | t }}
+        {%- endif -%}
+      </button>
+    </div>
+
+    {%- comment -%} Gift cards are delivered by email: no Buy it now, no delivery or returns rows. {%- endcomment -%}
+    {%- if show_checkout and product.gift_card? == false -%}
+      <div class="oh-buy__checkout">{{ form | payment_button }}</div>
+    {%- endif -%}
+
+    {%- if stock_box and product.gift_card? -%}
+      <div class="kj-stockbox kj-stockbox--in" role="status">
+        <p class="kj-stockbox__state"><span class="oh-led" aria-hidden="true"></span><strong>{{ 'products.gift_card.delivery' | t }}</strong></p>
+      </div>
+    {%- elsif stock_box -%}
+      {%- liquid
+        assign kj_state = 'out'
+        if variant.available
+          assign kj_state = 'in'
+          if variant.inventory_management == 'shopify' and variant.inventory_quantity <= 0
+            assign kj_state = 'backorder'
+          elsif variant.inventory_management == 'shopify' and variant.inventory_quantity <= 10
+            assign kj_state = 'low'
+          endif
+        endif
+        assign kj_warranty = product.metafields.khujut.warranty.value
+      -%}
+      <div class="kj-stockbox kj-stockbox--{{ kj_state }}" role="status">
+        <p class="kj-stockbox__state">
+          <span class="oh-led" aria-hidden="true"></span>
+          <strong>
+            {%- case kj_state -%}
+              {%- when 'low' -%}{{ 'products.stock.low' | t: count: variant.inventory_quantity }}
+              {%- when 'backorder' -%}{{ 'products.stock.backorder' | t }}
+              {%- when 'in' -%}{{ 'products.stock.in_stock' | t }}
+              {%- else -%}{{ 'products.sold_out' | t }}
+            {%- endcase -%}
+          </strong>
+        </p>
+        <dl class="kj-stockbox__rows">
+          <div><dt>{% render 'icon', name: 'bolt' %}{{ 'products.stock.dispatch_label' | t }}</dt><dd>{{ 'products.stock.dispatch' | t }}</dd></div>
+          <div><dt>{% render 'icon', name: 'truck' %}{{ 'products.stock.delivery_label' | t }}</dt><dd>{{ 'products.stock.delivery' | t }}</dd></div>
+          <div><dt>{% render 'icon', name: 'return' %}{{ 'products.stock.returns_label' | t }}</dt><dd>{{ 'products.stock.returns' | t }}</dd></div>
+          {%- if kj_warranty != blank -%}
+            <div><dt>{% render 'icon', name: 'shield' %}{{ 'products.stock.warranty_label' | t }}</dt><dd>{{ kj_warranty | escape }}</dd></div>
+          {%- endif -%}
+        </dl>
+      </div>
+    {%- endif -%}
+
+    <div class="oh-buy__terms">{{ form | payment_terms }}</div>
+    <p class="oh-buy__error" role="alert" hidden data-oh-error></p>
+  {%- endform -%}
+</oh-product-form>
+
+{%- if show_pickup and variant.available -%}
+  <oh-pickup class="oh-pickup" data-url="{{ routes.root_url | append: '/variants/' | replace: '//', '/' }}{{ variant.id }}/?section_id=pickup-availability"></oh-pickup>
+{%- endif -%}

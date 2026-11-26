@@ -1,0 +1,44 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Gear to start with, shown in an empty cart. Falls back to the newest products when no collection is set.
+  Params: collection (optional), limit, heading, compact (true in the drawer: small rows instead of cards)
+{%- endcomment -%}
+{%- liquid
+  if collection != blank and collection.products_count > 0
+    assign picks = collection.products
+  else
+    assign picks = collections.all.products | sort: 'published_at' | reverse
+  endif
+  assign limit = limit | default: 4
+  if heading == blank
+    assign heading = 'cart.suggestions' | t
+  endif
+-%}
+{%- if picks.size > 0 -%}
+  <div class="oh-cart-picks{% if compact %} oh-cart-picks--compact{% endif %}">
+    <h2 class="oh-eyebrow">{{ heading | escape }}</h2>
+    {%- if compact -%}
+      <ul class="oh-cart-picks__rows" role="list">
+        {%- for product in picks limit: limit -%}
+          <li>
+            <a class="oh-cart-picks__row" href="{{ product.url }}">
+              <span class="oh-cart-picks__thumb">
+                {%- if product.featured_media -%}
+                  {% render 'image', image: product.featured_media.preview_image, sizes: '64px', max: 160, alt: '' %}
+                {%- endif -%}
+              </span>
+              <span class="oh-cart-picks__title">{{ product.title | escape }}</span>
+              {% render 'price', product: product %}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <ul class="oh-grid oh-grid--4 oh-grid--m2" role="list">
+        {%- for product in picks limit: limit -%}
+          <li>{% render 'product-card', product: product, sizes: '(min-width: 990px) 22vw, 50vw' %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+{%- endif -%}

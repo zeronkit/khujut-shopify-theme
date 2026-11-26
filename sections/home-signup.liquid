@@ -1,0 +1,67 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- capture kj_eyebrow -%}{% render 'kj-t', value: section.settings.eyebrow, sid: section.id, key: 'eyebrow', def: 'home_signup' %}{%- endcapture -%}
+{%- capture kj_heading -%}{% render 'kj-t', value: section.settings.heading, sid: section.id, key: 'heading', def: 'home_signup' %}{%- endcapture -%}
+{%- capture kj_text -%}{% render 'kj-t', value: section.settings.text, sid: section.id, key: 'text', def: 'home_signup', html: true %}{%- endcapture -%}
+{%- capture kj_note -%}{% render 'kj-t', value: section.settings.note, sid: section.id, key: 'note', def: 'home_signup' %}{%- endcapture -%}
+{%- comment -%} Newsletter as a split panel: copy on one side, the sign-up form and a short note on the other. {%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+<section class="oh-section oh-signup color-{{ section.settings.color_scheme }}" aria-labelledby="SignupTitle-{{ section.id }}">
+  <div class="oh-wrap">
+    <div class="oh-signup__panel">
+      <div class="oh-signup__copy">
+        {%- if kj_eyebrow != blank -%}<p class="oh-eyebrow">{{ kj_eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="oh-h2" id="SignupTitle-{{ section.id }}">{{ kj_heading | escape }}</h2>
+        {%- if kj_text != blank -%}<div class="oh-rte oh-muted">{{ kj_text }}</div>{%- endif -%}
+      </div>
+      <div class="oh-signup__form">
+        {%- assign form_id = 'Signup-' | append: section.id -%}
+        {% render 'newsletter-form', id: form_id %}
+        {%- if kj_note != blank -%}<p class="oh-signup__note oh-spec-label oh-muted">{{ kj_note | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_signup",
+  "class": "oh-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:labels.home_note"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:info.newsletter"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_signup"
+    }
+  ]
+}
+{% endschema %}

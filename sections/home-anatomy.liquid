@@ -1,0 +1,219 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- capture kj_eyebrow -%}{% render 'kj-t', value: section.settings.eyebrow, sid: section.id, key: 'eyebrow', def: 'home_anatomy' %}{%- endcapture -%}
+{%- capture kj_heading -%}{% render 'kj-t', value: section.settings.heading, sid: section.id, key: 'heading', def: 'home_anatomy' %}{%- endcapture -%}
+{%- capture kj_text -%}{% render 'kj-t', value: section.settings.text, sid: section.id, key: 'text', def: 'home_anatomy', html: true %}{%- endcapture -%}
+{%- capture kj_button_label -%}{% render 'kj-t', value: section.settings.button_label, sid: section.id, key: 'button_label', def: 'home_anatomy' %}{%- endcapture -%}
+{%- comment -%}
+  Anatomy: a device photo with numbered pins and a matching numbered legend.
+  Hovering a legend item lights its pin. The image falls back to the chosen product, then the first store product.
+{%- endcomment -%}
+{%- liquid
+  assign image = section.settings.image
+  assign product = section.settings.product
+  if image == blank and product == blank
+    for candidate in collections.all.products limit: 20
+      if candidate.featured_media
+        assign product = candidate
+        break
+      endif
+    endfor
+  endif
+  if image == blank
+    assign image = product.featured_media.preview_image
+  endif
+  assign ratio = image.aspect_ratio | default: 1
+-%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- if section.blocks.size > 0 -%}
+  <style>
+    {%- for block in section.blocks -%}
+      {%- capture kjb_title -%}{% render 'kj-t', value: block.settings.title, sid: section.id, bid: block.id, bt: block.type, key: 'title', def: 'home_anatomy' %}{%- endcapture -%}
+      {%- capture kjb_text -%}{% render 'kj-t', value: block.settings.text, sid: section.id, bid: block.id, bt: block.type, key: 'text', def: 'home_anatomy' %}{%- endcapture -%}
+      #Anatomy-{{ section.id }}:has(.oh-anatomy__item[data-n="{{ forloop.index }}"]:hover) .oh-anatomy__pin[data-n="{{ forloop.index }}"] { background: var(--oh-accent); color: var(--oh-bg); box-shadow: var(--oh-glow); }
+    {%- endfor -%}
+  </style>
+{%- endif -%}
+<section class="oh-section oh-anatomy color-{{ section.settings.color_scheme }}" id="Anatomy-{{ section.id }}" aria-labelledby="AnatomyTitle-{{ section.id }}">
+  <div class="oh-wrap oh-anatomy__grid oh-anatomy__grid--{{ section.settings.legend_side }}">
+    <div class="oh-anatomy__figure">
+      <div class="oh-anatomy__canvas" style="--ratio: {{ ratio }};">
+        {%- if image != blank -%}
+          {% render 'image', image: image, sizes: '(min-width: 990px) 55vw, 100vw', max: 1800 %}
+        {%- else -%}
+          {{ 'product-2' | placeholder_svg_tag: 'oh-placeholder' }}
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- capture kjb_title -%}{% render 'kj-t', value: block.settings.title, sid: section.id, bid: block.id, bt: block.type, key: 'title', def: 'home_anatomy' %}{%- endcapture -%}
+          {%- capture kjb_text -%}{% render 'kj-t', value: block.settings.text, sid: section.id, bid: block.id, bt: block.type, key: 'text', def: 'home_anatomy' %}{%- endcapture -%}
+          {%- comment -%} Physical left on purpose: the photo does not mirror in right-to-left languages. {%- endcomment -%}
+          <span class="oh-anatomy__pin" data-n="{{ forloop.index }}" style="left: {{ block.settings.x }}%; top: {{ block.settings.y }}%;" aria-hidden="true">{{ forloop.index }}</span>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="oh-anatomy__copy">
+      {%- if kj_eyebrow != blank -%}<p class="oh-eyebrow">{{ kj_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="oh-h2" id="AnatomyTitle-{{ section.id }}">{{ kj_heading | escape }}</h2>
+      {%- if kj_text != blank -%}<div class="oh-rte oh-muted">{{ kj_text }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ol class="oh-anatomy__legend" role="list">
+          {%- for block in section.blocks -%}
+            {%- capture kjb_title -%}{% render 'kj-t', value: block.settings.title, sid: section.id, bid: block.id, bt: block.type, key: 'title', def: 'home_anatomy' %}{%- endcapture -%}
+            {%- capture kjb_text -%}{% render 'kj-t', value: block.settings.text, sid: section.id, bid: block.id, bt: block.type, key: 'text', def: 'home_anatomy' %}{%- endcapture -%}
+            <li class="oh-anatomy__item" data-n="{{ forloop.index }}" {{ block.shopify_attributes }}>
+              <span class="oh-anatomy__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <div>
+                <h3 class="oh-anatomy__title">{{ kjb_title | escape }}</h3>
+                {%- if kjb_text != blank -%}<p class="oh-anatomy__text">{{ kjb_text | escape }}</p>{%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+      {%- if kj_button_label != blank -%}
+        {%- assign button_url = section.settings.button_link | default: product.url | default: routes.all_products_collection_url -%}
+        <a class="oh-button oh-button--primary" href="{{ button_url }}">{{ kj_button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_anatomy",
+  "class": "oh-shopify-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image",
+      "info": "t:info.home_anatomy_image"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:labels.product",
+      "info": "t:info.home_anatomy_product"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.link"
+    },
+    {
+      "type": "select",
+      "id": "legend_side",
+      "label": "t:labels.home_legend_side",
+      "options": [
+        {
+          "value": "end",
+          "label": "t:options.position_end"
+        },
+        {
+          "value": "start",
+          "label": "t:options.position_start"
+        }
+      ],
+      "default": "end"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "name": "t:names.home_callout",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.heading"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:labels.text"
+        },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "t:labels.home_pin_x",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "t:labels.home_pin_y",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_anatomy",
+      "blocks": [
+        {
+          "type": "callout",
+          "settings": {
+            "title": "Controls",
+            "text": "Physical buttons you can find without looking.",
+            "x": 30,
+            "y": 28
+          }
+        },
+        {
+          "type": "callout",
+          "settings": {
+            "title": "Battery",
+            "text": "All-day power with fast top-ups.",
+            "x": 62,
+            "y": 52
+          }
+        },
+        {
+          "type": "callout",
+          "settings": {
+            "title": "USB-C port",
+            "text": "Charge and connect with one cable.",
+            "x": 44,
+            "y": 78
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

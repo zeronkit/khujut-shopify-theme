@@ -1,0 +1,50 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  One specification value for a product, used by the spec table and spotlight sections.
+  Params: product (required), variant (optional), source (price, vendor, type, availability, weight, sku, metafield),
+  key (metafield as namespace.key, for example khujut.battery)
+{%- endcomment -%}
+{%- liquid
+  assign v = variant | default: product.selected_or_first_available_variant
+  capture value
+    case source
+      when 'price'
+        render 'price', product: product, variant: variant
+      when 'vendor'
+        echo product.vendor | escape
+      when 'type'
+        echo product.type | escape
+      when 'availability'
+        if v.available
+          echo '<span class="oh-led" aria-hidden="true"></span> '
+          echo 'sections.home.in_stock' | t
+        else
+          echo 'sections.home.sold_out' | t
+        endif
+      when 'weight'
+        if v.weight > 0
+          echo v.weight | weight_with_unit: v.weight_unit
+        endif
+      when 'sku'
+        echo v.sku | escape
+      when 'metafield'
+        assign parts = key | strip | split: '.'
+        if parts.size == 2
+          assign field = product.metafields[parts[0]][parts[1]]
+          if field != blank
+            echo field | metafield_text
+          endif
+        endif
+    endcase
+  endcapture
+  # "Not applicable" (in either language) counts as no value.
+  assign plain = value | strip_html | strip | downcase
+  if plain == blank or plain contains 'applicable' or plain contains 'لا ينطبق' or plain == 'n/a' or plain == '-'
+    assign value = ''
+  endif
+-%}
+{%- if value != blank -%}
+  {{- value -}}
+{%- else -%}
+  <span class="kj-na" aria-hidden="true">-</span><span class="oh-visually-hidden">{{ 'sections.home.not_listed' | t }}</span>
+{%- endif -%}

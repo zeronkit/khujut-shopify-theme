@@ -1,0 +1,23 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  CSS variables for one colour scheme. Derived tones use color-mix, so any colour works.
+  Params: id, bg, gradient (optional), text, accent, button, label
+{%- endcomment -%}
+.color-{{ id }} {
+  --oh-bg: {{ bg }};
+  --oh-bg-gradient: {% if gradient != blank %}{{ gradient }}{% else %}{{ bg }}{% endif %};
+  --oh-text: {{ text }};
+  --oh-accent: {{ accent }};
+  --oh-button: {{ button }};
+  --oh-button-label: {{ label }};
+  --oh-line: color-mix(in srgb, {{ text }} 16%, transparent);
+  --oh-line-strong: color-mix(in srgb, {{ text }} 38%, transparent);
+  --oh-muted: color-mix(in srgb, {{ text }} 72%, {{ bg }});
+  --oh-tint: color-mix(in srgb, {{ text }} 6%, transparent);
+  --oh-soft: color-mix(in srgb, {{ text }} 5%, {{ bg }});
+  --oh-panel: color-mix(in srgb, {{ text }} 3.5%, {{ bg }});
+  --oh-accent-soft: color-mix(in srgb, {{ accent }} 14%, {{ bg }});
+  --oh-glow: 0 0 0 1px color-mix(in srgb, {{ accent }} 55%, transparent), 0 10px 28px -14px color-mix(in srgb, {{ accent }} 60%, transparent);
+  background: var(--oh-bg-gradient);
+  color: var(--oh-text);
+}

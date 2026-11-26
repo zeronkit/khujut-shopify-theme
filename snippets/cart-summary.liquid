@@ -1,0 +1,88 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Free shipping meter, order level discounts, subtotal and checkout buttons.
+  Params: form_id, show_note, heading (show the "Order summary" title), show_assurance
+  The meter only shows when the cart is in the store currency, because the goal is set in that currency.
+{%- endcomment -%}
+{%- liquid
+  assign goal = settings.cart_shipping_goal | default: 0 | times: 100
+  assign show_meter = false
+  if goal > 0 and cart.currency.iso_code == shop.currency
+    assign show_meter = true
+    assign remaining = goal | minus: cart.total_price
+    assign percent = cart.total_price | times: 100 | divided_by: goal | at_most: 100
+  endif
+-%}
+<div class="oh-summary">
+  {%- if heading -%}
+    <h2 class="oh-summary__title oh-eyebrow">{{ 'cart.summary' | t }}</h2>
+  {%- endif -%}
+
+  {%- if show_meter -%}
+    {%- comment -%} Free delivery gauge: ten signal segments light up as the order nears the threshold. {%- endcomment -%}
+    {%- assign lit = percent | divided_by: 10 -%}
+    <div class="kj-gauge{% if remaining <= 0 %} kj-gauge--done{% endif %}">
+      <p class="kj-gauge__head">
+        <span class="kj-gauge__label">{{ 'cart.gauge_label' | t }}</span>
+        <span class="kj-gauge__read">{{ cart.total_price | money }} / {{ goal | money_without_trailing_zeros }}</span>
+      </p>
+      <span class="kj-gauge__track" aria-hidden="true">
+        {%- for i in (1..10) -%}<i{% if i <= lit %} class="is-lit"{% endif %}></i>{%- endfor -%}
+      </span>
+      <p class="kj-gauge__msg" role="status">
+        {%- if remaining > 0 -%}
+          {%- assign remaining_money = remaining | money | prepend: '<bdi>' | append: '</bdi>' -%}
+          {{ 'cart.shipping_remaining' | t: amount: '[amount]' | replace: '[amount]', remaining_money }}
+        {%- else -%}
+          {% render 'icon', name: 'check' %} {{ 'cart.shipping_unlocked' | t }}
+        {%- endif -%}
+      </p>
+    </div>
+  {%- endif -%}
+
+  {%- if show_note -%}
+    <details class="oh-fold oh-summary__note"{% if cart.note != blank %} open{% endif %}>
+      <summary class="oh-fold__summary"><span>{{ 'cart.note' | t }}</span>{% render 'icon', name: 'plus' %}</summary>
+      <label class="oh-visually-hidden" for="{{ form_id }}-note">{{ 'cart.note' | t }}</label>
+      <textarea class="oh-input" id="{{ form_id }}-note" name="note" form="{{ form_id }}" rows="3" data-oh-note>{{ cart.note }}</textarea>
+    </details>
+  {%- endif -%}
+
+  <dl class="oh-summary__rows">
+    <div class="oh-summary__row">
+      <dt>{{ 'cart.items' | t }}</dt>
+      <dd>{{ cart.item_count }}</dd>
+    </div>
+    {%- for discount in cart.cart_level_discount_applications -%}
+      <div class="oh-summary__row oh-discount">
+        <dt>{{ discount.title | escape }}</dt>
+        <dd>-{{ discount.total_allocated_amount | money }}</dd>
+      </div>
+    {%- endfor -%}
+    <div class="oh-summary__row oh-summary__total">
+      <dt>{{ 'cart.subtotal' | t }}</dt>
+      <dd>{{ cart.total_price | money_with_currency }}</dd>
+    </div>
+  </dl>
+  <p class="oh-small oh-muted">
+    {%- if cart.duties_included and cart.taxes_included -%}
+      {{ 'cart.duties_taxes_included' | t }}
+    {%- elsif cart.taxes_included -%}
+      {{ 'cart.taxes_included' | t }}
+    {%- else -%}
+      {{ 'cart.taxes_at_checkout' | t }}
+    {%- endif -%}
+  </p>
+
+  <button type="submit" name="checkout" form="{{ form_id }}" class="oh-button oh-button--primary oh-button--full">
+    {{ 'cart.checkout' | t }}
+  </button>
+
+  {%- if additional_checkout_buttons -%}
+    <div class="oh-summary__extra">{{ content_for_additional_checkout_buttons }}</div>
+  {%- endif -%}
+
+  {%- if show_assurance -%}
+    <p class="oh-summary__assurance oh-small">{% render 'icon', name: 'shield' %} {{ 'cart.assurance' | t }}</p>
+  {%- endif -%}
+</div>

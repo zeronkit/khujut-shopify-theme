@@ -1,0 +1,217 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Product gallery with colour filtering and a lightbox.
+  Layouts: 'viewer' (one framed stage with arrows and a thumbnail rail), 'sheet' (two-up grid), 'stack' (one column).
+  When colour filtering is on, only the selected colour's media are shown:
+  1. media from the colour variant's featured image up to the next variant's featured image
+     (works in every language, because it uses the variants, not text),
+  2. otherwise media whose alt text names the colour after "in" ("Earbuds in sky blue", "Case in green, close-up"),
+  3. otherwise everything.
+  Params: product, variant, section_id, layout ('viewer' | 'sheet' | 'stack'), colour_filter (boolean)
+  Captions per image come from the metafield khujut.captions (one line per image).
+{%- endcomment -%}
+{%- liquid
+  assign caption_source = product.metafields.khujut.captions.value
+  assign model_lines = caption_source | newline_to_br | split: '<br />'
+  assign viewer = false
+  if layout == 'viewer'
+    assign viewer = true
+  endif
+  assign models = product.media | where: 'media_type', 'model'
+  assign locale_colour_names = 'products.option_names.colour' | t
+  assign colour_names = settings.colour_option_names | append: ',' | append: locale_colour_names | downcase | replace: ', ', ',' | split: ','
+  assign colour_index = -1
+  for option in product.options_with_values
+    assign option_name = option.name | downcase | strip
+    if option.values.first.swatch != blank or colour_names contains option_name
+      assign colour_index = forloop.index0
+      break
+    endif
+  endfor
+
+  assign selected = ''
+  assign markers = ''
+  if colour_filter and colour_index >= 0
+    assign selected = variant.options[colour_index] | downcase | strip
+    for v in product.variants limit: 250
+      if v.featured_media
+        assign marker_key = '|' | append: v.featured_media.position | append: ':'
+        unless markers contains marker_key
+          assign v_colour = v.options[colour_index] | downcase | strip
+          assign markers = markers | append: marker_key | append: v_colour
+        endunless
+      endif
+    endfor
+  endif
+  assign marker_list = markers | split: '|'
+
+  # Count matches to decide which rule applies.
+  assign alt_hits = 0
+  assign group_hits = 0
+  if selected != blank
+    for media in product.media
+      assign alt_colour = ''
+      assign alt_lower = media.alt | downcase | strip
+      if alt_lower contains ' in '
+        assign alt_colour = alt_lower | split: ' in ' | last | split: ',' | first | split: ' -' | first | split: ' –' | first | split: ' (' | first | strip
+      endif
+      if alt_colour == selected
+        assign alt_hits = alt_hits | plus: 1
+      endif
+      assign group = ''
+      assign best = 0
+      for marker in marker_list
+        assign marker_parts = marker | split: ':'
+        assign marker_position = marker_parts[0] | plus: 0
+        if marker_position > best and marker_position <= media.position
+          assign best = marker_position
+          assign group = marker_parts[1]
+        endif
+      endfor
+      if group == selected
+        assign group_hits = group_hits | plus: 1
+      endif
+    endfor
+  endif
+  assign rule = 'all'
+  if group_hits > 0
+    assign rule = 'group'
+    assign visible_total = group_hits
+  elsif alt_hits > 0
+    assign rule = 'alt'
+    assign visible_total = alt_hits
+  else
+    assign visible_total = product.media.size
+  endif
+  assign shown = 0
+-%}
+<div class="oh-gallery oh-gallery--{{ layout | default: 'viewer' }}" data-oh-gallery data-colour-filter="{% if colour_filter and colour_index >= 0 %}true{% else %}false{% endif %}">
+  {%- if product.media.size > 0 -%}
+    <div class="oh-gallery__stage">
+    <ol class="oh-gallery__sheet" role="list" aria-label="{{ 'products.media.gallery' | t }}"{% if viewer %} data-oh-gallery-track{% endif %}>
+      {%- for media in product.media -%}
+        {%- liquid
+          assign line = model_lines[forloop.index0] | strip
+          assign alt_colour = ''
+          assign alt_lower = media.alt | downcase | strip
+          if alt_lower contains ' in '
+            assign alt_colour = alt_lower | split: ' in ' | last | split: ',' | first | split: ' -' | first | split: ' –' | first | split: ' (' | first | strip
+          endif
+          assign group = ''
+          assign best = 0
+          for marker in marker_list
+            assign marker_parts = marker | split: ':'
+            assign marker_position = marker_parts[0] | plus: 0
+            if marker_position > best and marker_position <= media.position
+              assign best = marker_position
+              assign group = marker_parts[1]
+            endif
+          endfor
+          assign visible = true
+          if rule == 'alt' and alt_colour != selected
+            assign visible = false
+          elsif rule == 'group' and group != selected
+            assign visible = false
+          endif
+          if visible
+            assign shown = shown | plus: 1
+          endif
+          if viewer or layout == 'stack' or shown == 1
+            assign sizes = '(min-width: 990px) 55vw, 100vw'
+          else
+            assign sizes = '(min-width: 990px) 28vw, 100vw'
+          endif
+          assign eager = false
+          if visible and shown == 1
+            assign eager = true
+          endif
+        -%}
+        <li
+          class="oh-gallery__frame"
+          data-media-id="{{ media.id }}"
+          data-alt-colour="{{ alt_colour | escape }}"
+          data-group="{{ group | escape }}"
+          id="Media-{{ section_id }}-{{ media.id }}"
+          {% unless visible %}hidden{% endunless %}
+        >
+          <figure class="oh-gallery__figure">
+            <div class="oh-gallery__media oh-gallery__media--{{ media.media_type }}">
+              {%- if media.media_type == 'image' -%}
+                <button type="button" class="oh-gallery__zoom" data-oh-zoom aria-label="{{ 'products.media.zoom' | t }}">
+                  {% render 'media', media: media, title: product.title, sizes: sizes, eager: eager %}
+                </button>
+              {%- else -%}
+                {% render 'media', media: media, title: product.title, sizes: sizes, eager: eager %}
+              {%- endif -%}
+            </div>
+            <figcaption class="oh-gallery__caption">
+              <span class="oh-gallery__count" aria-hidden="true" data-oh-count>
+                {{- shown | prepend: '0' | slice: -2, 2 }} / {{ visible_total | prepend: '0' | slice: -2, 2 -}}
+              </span>
+              {%- if line != blank -%}
+                <span class="oh-gallery__model">{{ line | escape }}</span>
+              {%- endif -%}
+            </figcaption>
+          </figure>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if viewer and product.media.size > 1 -%}
+      <button type="button" class="oh-icon-button oh-gallery__step oh-gallery__step--prev" data-oh-gallery-step="-1" aria-label="{{ 'products.media.previous' | t }}" disabled>{% render 'icon', name: 'back' %}</button>
+      <button type="button" class="oh-icon-button oh-gallery__step oh-gallery__step--next" data-oh-gallery-step="1" aria-label="{{ 'products.media.next' | t }}">{% render 'icon', name: 'chevron' %}</button>
+    {%- endif -%}
+    </div>
+    {%- if viewer and product.media.size > 1 -%}
+      <ol class="oh-gallery__thumbs" role="list" aria-label="{{ 'products.media.thumbnails' | t }}">
+        {%- for media in product.media -%}
+          {%- liquid
+            assign frame_hidden = false
+            assign alt_colour = ''
+            assign alt_lower = media.alt | downcase | strip
+            if alt_lower contains ' in '
+              assign alt_colour = alt_lower | split: ' in ' | last | split: ',' | first | split: ' -' | first | split: ' –' | first | split: ' (' | first | strip
+            endif
+            assign group = ''
+            assign best = 0
+            for marker in marker_list
+              assign marker_parts = marker | split: ':'
+              assign marker_position = marker_parts[0] | plus: 0
+              if marker_position > best and marker_position <= media.position
+                assign best = marker_position
+                assign group = marker_parts[1]
+              endif
+            endfor
+            if rule == 'alt' and alt_colour != selected
+              assign frame_hidden = true
+            elsif rule == 'group' and group != selected
+              assign frame_hidden = true
+            endif
+          -%}
+          <li class="oh-gallery__thumb"{% if frame_hidden %} hidden{% endif %}>
+            <button type="button" data-oh-thumb="{{ media.id }}" aria-label="{{ 'products.media.show' | t: index: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+              {%- if media.preview_image -%}
+                {% render 'image', image: media.preview_image, sizes: '72px', max: 160, alt: '' %}
+              {%- endif -%}
+              {%- if media.media_type != 'image' -%}
+                <span class="oh-gallery__thumb-badge">{% if media.media_type == 'model' %}{% render 'icon', name: 'cube' %}{% else %}{% render 'icon', name: 'play' %}{% endif %}</span>
+              {%- endif -%}
+            </button>
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+    {%- if models.size > 0 -%}
+      <script type="application/json" data-oh-models>{{ models | json }}</script>
+    {%- endif -%}
+  {%- else -%}
+    <div class="oh-gallery__stage"><div class="oh-gallery__frame">{{ 'product-1' | placeholder_svg_tag: 'oh-placeholder' }}</div></div>
+  {%- endif -%}
+</div>
+
+<dialog class="oh-lightbox" id="Lightbox-{{ section_id }}" aria-label="{{ 'products.media.gallery' | t }}">
+  <div class="oh-lightbox__track" data-oh-lightbox-track tabindex="0"></div>
+  <p class="oh-lightbox__count" data-oh-lightbox-count aria-live="polite"></p>
+  <button type="button" class="oh-icon-button oh-lightbox__nav oh-lightbox__nav--prev" data-oh-lightbox-step="-1" aria-label="{{ 'products.media.previous' | t }}">{% render 'icon', name: 'back' %}</button>
+  <button type="button" class="oh-icon-button oh-lightbox__nav oh-lightbox__nav--next" data-oh-lightbox-step="1" aria-label="{{ 'products.media.next' | t }}">{% render 'icon', name: 'chevron' %}</button>
+  <button type="button" class="oh-icon-button oh-lightbox__close" data-oh-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+</dialog>

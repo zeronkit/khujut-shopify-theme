@@ -1,0 +1,261 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Search page: the query console on top. Under it the start column holds the result types as a numbered
+  index (and the filters on wide screens); the end column lists products as a spec table and articles
+  and pages as a dated log. No results: the console prints the status line, "Try:" command chips and a
+  short table of parts to start with. On phones the rows become spec cards.
+{%- endcomment -%}
+{%- liquid
+  assign current_type = 'all'
+  if search.types.size == 1
+    assign current_type = search.types.first
+  endif
+  assign encoded_terms = search.terms | url_encode
+  assign base_url = routes.search_url | append: '?q=' | append: encoded_terms | append: '&options%5Bprefix%5D=last'
+  # A shopper's "Show" choice is kept in a hidden cart attribute, because Liquid cannot read URL parameters.
+  assign per_page = section.settings.per_page
+  assign chosen = cart.attributes['_oh_per_page'] | plus: 0
+  if section.settings.show_per_page and chosen >= 8 and chosen <= 48
+    assign per_page = chosen
+  endif
+  # Spec columns, the same sources as the collection table
+  assign cols = ''
+  assign labels = ''
+  assign col_tokens = section.settings.spec_1 | append: ',' | append: section.settings.spec_2 | append: ',' | append: section.settings.spec_3 | split: ','
+  for token in col_tokens
+    assign token = token | strip | downcase
+    if token == blank
+      continue
+    endif
+    assign short = token | split: '.' | last
+    assign label_key = 'kj.cols.' | append: short
+    assign label = label_key | t
+    if label contains 'ranslation missing' or label contains 'kj.cols.'
+      assign label = short | replace: '_', ' ' | capitalize
+    endif
+    assign cols = cols | append: token | append: ','
+    assign labels = labels | append: label | append: '|'
+  endfor
+  # Parts to start with: the chosen collection (your best sellers), or the newest parts.
+  assign start_list = section.settings.suggested_collection
+  if start_list != blank
+    assign start_products = start_list.products
+    assign start_heading = 'kj.find.best' | t
+  else
+    assign start_products = collections.all.products | sort: 'published_at' | reverse
+    assign start_heading = 'kj.find.start' | t
+  endif
+  assign popular_text = settings.search_popular
+  if popular_text == blank
+    assign popular_text = 'search.popular_terms' | t
+  endif
+  assign popular = popular_text | split: ','
+-%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="oh-section oh-search-page kj-cmp kj-find color-{{ section.settings.color_scheme }}">
+  <div class="oh-wrap">
+    <header class="oh-search-hero oh-console kj-find__console">
+      <div class="oh-console__bar">
+        <p class="oh-eyebrow">{{ 'search.title' | t }}</p>
+        {%- if search.performed -%}
+          <p class="oh-console__count oh-spec-label">{{ 'search.result_total' | t: count: search.results_count }}</p>
+        {%- endif -%}
+      </div>
+      <h1 class="oh-h2">
+        {%- if search.performed -%}
+          {{ 'search.results_for' | t: terms: search.terms }}
+        {%- else -%}
+          {{ 'search.page_heading' | t }}
+        {%- endif -%}
+      </h1>
+      {% render 'search-form', id: 'MainSearch', predictive: settings.predictive_search, value: search.terms %}
+      {%- if search.performed and search.results_count == 0 -%}
+        <p class="kj-find__status" role="status"><span class="kj-find__prompt" aria-hidden="true">&gt;</span> {{ 'kj.find.none' | t: terms: search.terms }}</p>
+        {%- if popular.size > 0 -%}
+          <div class="kj-find__try">
+            <h2 class="kj-find__try-label">{{ 'kj.find.try' | t }}</h2>
+            <ul class="kj-find__cmds" role="list">
+              {%- for term in popular -%}
+                {%- assign clean = term | strip -%}
+                {%- if clean != blank -%}
+                  <li><a class="kj-find__cmd" href="{{ routes.search_url }}?q={{ clean | url_encode }}&amp;options%5Bprefix%5D=last">{{ clean | escape }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- elsif section.settings.show_hint -%}
+        <p class="oh-console__hint oh-small oh-muted">{{ 'search.hint' | t }}</p>
+      {%- endif -%}
+    </header>
+
+    {%- if search.performed and search.results_count > 0 -%}
+      {%- capture types_nav -%}
+        <nav class="kj-types" aria-label="{{ 'search.tabs_label' | t }}">
+          <p class="kj-types__head" aria-hidden="true">{{ 'kj.find.types' | t }}</p>
+          <ol class="kj-types__list" role="list">
+            {%- liquid
+              assign type_keys = 'all,product,article,page' | split: ','
+            -%}
+            {%- for key in type_keys -%}
+              {%- liquid
+                assign href = base_url
+                if key != 'all'
+                  assign href = base_url | append: '&type=' | append: key
+                endif
+                case key
+                  when 'all'
+                    assign type_label = 'search.tab_all' | t
+                  when 'product'
+                    assign type_label = 'search.tab_products' | t
+                  when 'article'
+                    assign type_label = 'search.tab_articles' | t
+                  else
+                    assign type_label = 'search.tab_pages' | t
+                endcase
+              -%}
+              <li>
+                <a class="kj-types__item" href="{{ href }}"{% if current_type == key %} aria-current="page"{% endif %}>
+                  <span class="kj-types__no" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                  <span class="kj-types__label">{{ type_label }}</span>
+                  {%- if current_type == key -%}<span class="kj-types__n">{{ search.results_count }}</span>{%- endif -%}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </nav>
+      {%- endcapture -%}
+
+      <div class="oh-search-block kj-find__colls" data-oh-search-collections data-terms="{{ search.terms | escape }}" hidden>
+        <h2 class="oh-field__label">{{ 'search.matching_collections' | t }}</h2>
+        <ul class="oh-chips" role="list" data-oh-search-collections-list></ul>
+      </div>
+
+      {%- paginate search.results by per_page -%}
+        <oh-facets class="oh-facets kj-find__body" data-section-id="{{ section.id }}">
+          {%- liquid
+            assign clear_url = base_url
+            if current_type != 'all'
+              assign clear_url = clear_url | append: '&type=' | append: current_type
+            endif
+            assign product_hits = 0
+            assign other_hits = 0
+            for item in search.results
+              if item.object_type == 'product'
+                assign product_hits = product_hits | plus: 1
+              else
+                assign other_hits = other_hits | plus: 1
+              endif
+            endfor
+            assign caption = 'kj.find.caption' | t: terms: search.terms
+          -%}
+          {% render 'facets',
+            filters: search.filters,
+            sort_options: search.sort_options,
+            sort_by: search.sort_by,
+            default_sort: search.default_sort_by,
+            count: search.results_count,
+            section_id: section.id,
+            clear_url: clear_url,
+            enable_filtering: section.settings.enable_filtering,
+            enable_sorting: section.settings.enable_sorting,
+            show_colour_bar: false,
+            terms: search.terms,
+            search_type: current_type,
+            scheme: section.settings.color_scheme,
+            show_per_page: section.settings.show_per_page,
+            per_page: per_page,
+            side: types_nav
+          %}
+          <div class="oh-facets__results" data-oh-results>
+            {%- if product_hits > 0 -%}
+              {% render 'kj-spec-table',
+                products: search.results,
+                cols: cols,
+                labels: labels,
+                caption: caption,
+                compare: false,
+                uid: section.id
+              %}
+            {%- endif -%}
+            {%- if other_hits > 0 -%}
+              <section class="kj-log" aria-labelledby="KjLog-{{ section.id }}">
+                <h2 class="kj-log__title" id="KjLog-{{ section.id }}">{{ 'kj.find.log_title' | t }}</h2>
+                <ol class="kj-log__list" role="list" data-kj-items>
+                  {%- for item in search.results -%}
+                    {%- if item.object_type == 'product' -%}{%- continue -%}{%- endif -%}
+                    <li class="kj-log__row">
+                      <span class="kj-log__date">
+                        {%- if item.published_at -%}<time datetime="{{ item.published_at | date: '%Y-%m-%d' }}">{{ item.published_at | date: '%Y-%m-%d' }}</time>{%- else -%}<span aria-hidden="true">-</span>{%- endif -%}
+                      </span>
+                      <span class="kj-log__type">{% if item.object_type == 'article' %}{{ 'kj.find.article' | t }}{% else %}{{ 'search.page' | t }}{% endif %}</span>
+                      <a class="kj-log__link" href="{{ item.url }}">{{ item.title | escape }}</a>
+                      <p class="kj-log__ex">{{ item.content | strip_html | truncatewords: 18 }}</p>
+                    </li>
+                  {%- endfor -%}
+                </ol>
+              </section>
+            {%- endif -%}
+            {%- assign shown = paginate.current_offset | plus: search.results.size -%}
+            {% render 'pagination', paginate: paginate, style: section.settings.pagination_style, shown: shown %}
+          </div>
+        </oh-facets>
+      {%- endpaginate -%}
+    {%- else -%}
+      {%- unless search.performed -%}
+        <div class="kj-find__start">
+          {% render 'search-discovery', id: 'SearchStart', show_products: false, heading_tag: 'h2' %}
+        </div>
+      {%- endunless -%}
+      {%- if start_products.size > 0 -%}
+        {%- assign rank_label = 'kj.find.no' | t -%}
+        <div class="kj-find__best">
+          {% render 'kj-spec-table',
+            products: start_products,
+            limit: 5,
+            cols: cols,
+            labels: labels,
+            caption: start_heading,
+            compare: false,
+            lead: 'rank',
+            lead_label: rank_label,
+            uid: 'start'
+          %}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.search_results",
+  "class": "oh-shopify-section",
+  "enabled_on": { "templates": ["search"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_hint", "label": "t:labels.show_search_hint", "default": true },
+    { "type": "range", "id": "per_page", "label": "t:labels.products_per_page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:labels.pagination_style",
+      "options": [
+        { "value": "sheet", "label": "t:options.kj_pagination_sheet" },
+        { "value": "numbered", "label": "t:options.pagination_numbered" },
+        { "value": "load_more", "label": "t:options.pagination_load_more" },
+        { "value": "infinite", "label": "t:options.pagination_infinite" }
+      ],
+      "default": "sheet"
+    },
+    { "type": "checkbox", "id": "show_per_page", "label": "t:labels.show_per_page", "default": true, "info": "t:info.show_per_page" },
+    { "type": "text", "id": "spec_1", "label": "t:labels.kj_spec_1", "default": "khujut.connectivity", "info": "t:info.kj_spec_columns_search" },
+    { "type": "text", "id": "spec_2", "label": "t:labels.kj_spec_2", "default": "khujut.battery" },
+    { "type": "text", "id": "spec_3", "label": "t:labels.kj_spec_3" },
+    { "type": "checkbox", "id": "enable_filtering", "label": "t:labels.enable_filtering", "default": true, "info": "t:info.filters" },
+    { "type": "checkbox", "id": "enable_sorting", "label": "t:labels.enable_sorting", "default": true },
+    { "type": "collection", "id": "suggested_collection", "label": "t:labels.suggested_collection", "info": "t:info.kj_best_collection" },
+    { "type": "paragraph", "content": "t:info.search_popular_where" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

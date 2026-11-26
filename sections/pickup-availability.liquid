@@ -1,0 +1,50 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Rendered on request through /variants/{id}/?section_id=pickup-availability
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign locations = variant.store_availabilities | where: 'pick_up_enabled', true
+-%}
+{%- if locations.size > 0 -%}
+  {%- assign first = locations.first -%}
+  <div class="oh-pickup__summary">
+    {% render 'icon', name: 'pin' %}
+    <div>
+      {%- if first.available -%}
+        <p>{{ 'products.pickup.available_at_html' | t: location: first.location.name }}</p>
+        <p class="oh-small oh-muted">{{ first.pick_up_time }}</p>
+      {%- else -%}
+        <p>{{ 'products.pickup.unavailable_at_html' | t: location: first.location.name }}</p>
+      {%- endif -%}
+      <details class="oh-pickup__more">
+        <summary class="oh-link-button">{{ 'products.pickup.view_stores' | t }}</summary>
+        <ul class="oh-pickup__list" role="list">
+          {%- for availability in locations -%}
+            <li>
+              <p class="oh-strong">{{ availability.location.name | escape }}</p>
+              <p class="oh-small">
+                {%- if availability.available -%}
+                  {{ 'products.pickup.ready' | t }} {{ availability.pick_up_time }}
+                {%- else -%}
+                  {{ 'products.pickup.not_ready' | t }}
+                {%- endif -%}
+              </p>
+              <address class="oh-small oh-muted">{{ availability.location.address | format_address }}</address>
+              {%- if availability.location.address.phone != blank -%}
+                <p class="oh-small">{{ availability.location.address.phone }}</p>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </details>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:names.pickup_availability",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,108 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- capture kj_suggestions_heading -%}{% render 'kj-t', value: section.settings.suggestions_heading, sid: section.id, key: 'suggestions_heading', def: 'main_cart' %}{%- endcapture -%}
+{%- comment -%}
+  Cart page: line items as spec rows, a sticky order summary panel, and gear suggestions when empty.
+{%- endcomment -%}
+{%- liquid
+  assign form_id = 'CartForm-' | append: section.id
+  assign picks_collection = section.settings.suggestions_collection
+  if picks_collection == blank
+    assign picks_collection = settings.cart_suggestions_collection
+  endif
+-%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="oh-section oh-cart-page kj-bom color-{{ section.settings.color_scheme }}">
+  <oh-cart class="oh-wrap oh-cart" data-section-id="{{ section.id }}">
+    <div data-oh-cart-content data-count="{{ cart.item_count }}" data-count-label="{{ 'cart.title_with_count' | t: count: cart.item_count }}">
+      <div class="oh-cart__head kj-doc-head">
+        <p class="kj-doc-head__ref oh-spec-label">{{ 'cart.bom' | t }}</p>
+        <h1 class="oh-h2 kj-doc-head__title">{{ 'cart.title' | t }}</h1>
+        <p class="kj-doc-head__meta oh-spec-label">{{ 'cart.items_count' | t: count: cart.item_count }} <span aria-hidden="true">/</span> <a href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
+      </div>
+      {%- if cart.item_count > 0 -%}
+        <div class="oh-cart__grid">
+          <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="oh-cart__lines" novalidate>
+            <div class="kj-bom__head" aria-hidden="true">
+              <span>{{ 'cart.col_item' | t }}</span><span>{{ 'cart.col_qty' | t }}</span><span>{{ 'cart.col_total' | t }}</span>
+            </div>
+            {% render 'cart-lines', section_id: section.id %}
+            <noscript><button type="submit" class="oh-button oh-button--ghost" name="update">{{ 'cart.update' | t }}</button></noscript>
+          </form>
+          <div class="oh-cart__aside">
+            {% render 'cart-summary', form_id: form_id, show_note: settings.cart_note, heading: true, show_assurance: section.settings.show_assurance %}
+          </div>
+        </div>
+      {%- else -%}
+        <div class="oh-empty oh-empty--signal">
+          <span class="oh-empty__icon" aria-hidden="true">{% render 'icon', name: 'bag' %}</span>
+          <p class="oh-h4">{{ 'cart.empty' | t }}</p>
+          <a class="oh-button oh-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+        </div>
+        {%- if section.settings.show_suggestions -%}
+          {% render 'cart-suggestions',
+            collection: picks_collection,
+            limit: section.settings.suggestions_count,
+            heading: kj_suggestions_heading
+          %}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </oh-cart>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.cart",
+  "class": "oh-shopify-section",
+  "enabled_on": {
+    "templates": [
+      "cart"
+    ]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_assurance",
+      "label": "t:labels.show_assurance",
+      "default": true,
+      "info": "t:info.assurance"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.empty_cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_suggestions",
+      "label": "t:labels.show_suggestions",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "suggestions_heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "collection",
+      "id": "suggestions_collection",
+      "label": "t:labels.collection",
+      "info": "t:info.cart_suggestions"
+    },
+    {
+      "type": "range",
+      "id": "suggestions_count",
+      "label": "t:labels.products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

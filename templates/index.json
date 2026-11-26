@@ -1,0 +1,340 @@
+{
+  "sections": {
+    "console": {
+      "type": "home-console",
+      "blocks": {
+        "r1": {
+          "type": "readout",
+          "settings": {}
+        },
+        "r2": {
+          "type": "readout",
+          "settings": {}
+        },
+        "r3": {
+          "type": "readout",
+          "settings": {}
+        },
+        "r4": {
+          "type": "readout",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "heading_tag": "h2",
+        "button_link": "shopify://collections/all",
+        "show_caption": true,
+        "stage_side": "end",
+        "eager": true,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "dock": {
+      "type": "home-dock",
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "columns": 4,
+        "show_image": true,
+        "show_count": true,
+        "show_view_all": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "new_in": {
+      "type": "home-rail",
+      "settings": {
+        "limit": 6,
+        "columns": 4,
+        "layout": "log",
+        "show_arrows": true,
+        "show_count": true,
+        "show_view_all": true,
+        "color_scheme": "scheme-1",
+        "log_lead": "date"
+      }
+    },
+    "anatomy": {
+      "type": "home-anatomy",
+      "blocks": {
+        "a1": {
+          "type": "callout",
+          "settings": {
+            "x": 30,
+            "y": 28
+          }
+        },
+        "a2": {
+          "type": "callout",
+          "settings": {
+            "x": 62,
+            "y": 52
+          }
+        },
+        "a3": {
+          "type": "callout",
+          "settings": {
+            "x": 44,
+            "y": 78
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "settings": {
+        "legend_side": "end",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "compare": {
+      "type": "home-spec-table",
+      "blocks": {
+        "s1": {
+          "type": "row",
+          "settings": {
+            "source": "price",
+            "key": ""
+          }
+        },
+        "s2": {
+          "type": "row",
+          "settings": {
+            "source": "metafield",
+            "key": "khujut.battery"
+          }
+        },
+        "s3": {
+          "type": "row",
+          "settings": {
+            "source": "metafield",
+            "key": "khujut.connectivity"
+          }
+        },
+        "s4": {
+          "type": "row",
+          "settings": {
+            "source": "vendor",
+            "key": ""
+          }
+        },
+        "s5": {
+          "type": "row",
+          "settings": {
+            "source": "weight",
+            "key": ""
+          }
+        },
+        "s6": {
+          "type": "row",
+          "settings": {
+            "source": "availability",
+            "key": ""
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "settings": {
+        "limit": 3,
+        "show_images": true,
+        "highlight_first": true,
+        "show_buttons": true,
+        "color_scheme": "scheme-5"
+      }
+    },
+    "promo": {
+      "type": "canvas",
+      "blocks": {
+        "eyebrow": {
+          "type": "text",
+          "settings": {
+            "style": "eyebrow",
+            "alignment": "center"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "size": "h1",
+            "tag": "h2",
+            "alignment": "center"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "style": "large",
+            "alignment": "center"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "style": "ghost",
+            "show_arrow": true
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "layout": "stack",
+        "gap": 16,
+        "narrow": true,
+        "color_scheme": "scheme-4"
+      }
+    },
+    "setups": {
+      "type": "home-setups",
+      "blocks": {
+        "u1": {
+          "type": "setup",
+          "settings": {
+            "icon": "cube"
+          }
+        },
+        "u2": {
+          "type": "setup",
+          "settings": {
+            "icon": "globe"
+          }
+        },
+        "u3": {
+          "type": "setup",
+          "settings": {
+            "icon": "bolt"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3"
+      ],
+      "settings": {
+        "columns": 3,
+        "show_thumbs": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "spotlight": {
+      "type": "home-spotlight",
+      "blocks": {
+        "p1": {
+          "type": "spec",
+          "settings": {
+            "source": "metafield",
+            "key": "khujut.battery"
+          }
+        },
+        "p2": {
+          "type": "spec",
+          "settings": {
+            "source": "metafield",
+            "key": "khujut.connectivity"
+          }
+        },
+        "p3": {
+          "type": "spec",
+          "settings": {
+            "source": "weight",
+            "key": ""
+          }
+        },
+        "p4": {
+          "type": "spec",
+          "settings": {
+            "source": "availability",
+            "key": ""
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "show_vendor": true,
+        "media_limit": 4,
+        "media_side": "start",
+        "show_dynamic_checkout": true,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "best": {
+      "type": "home-rail",
+      "settings": {
+        "limit": 4,
+        "columns": 4,
+        "layout": "log",
+        "show_arrows": true,
+        "show_count": false,
+        "show_view_all": true,
+        "color_scheme": "scheme-1",
+        "offset": 6,
+        "log_lead": "rank"
+      }
+    },
+    "signup": {
+      "type": "home-signup",
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
+    }
+  },
+  "order": [
+    "console",
+    "dock",
+    "new_in",
+    "anatomy",
+    "compare",
+    "promo",
+    "setups",
+    "spotlight",
+    "best",
+    "signup"
+  ]
+}

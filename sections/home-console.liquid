@@ -1,0 +1,245 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- capture kj_eyebrow -%}{% render 'kj-t', value: section.settings.eyebrow, sid: section.id, key: 'eyebrow', def: 'home_console' %}{%- endcapture -%}
+{%- capture kj_heading -%}{% render 'kj-t', value: section.settings.heading, sid: section.id, key: 'heading', def: 'home_console' %}{%- endcapture -%}
+{%- capture kj_text -%}{% render 'kj-t', value: section.settings.text, sid: section.id, key: 'text', def: 'home_console', html: true %}{%- endcapture -%}
+{%- capture kj_button_label -%}{% render 'kj-t', value: section.settings.button_label, sid: section.id, key: 'button_label', def: 'home_console' %}{%- endcapture -%}
+{%- capture kj_button_2_label -%}{% render 'kj-t', value: section.settings.button_2_label, sid: section.id, key: 'button_2_label', def: 'home_console' %}{%- endcapture -%}
+{%- capture kj_stage_label -%}{% render 'kj-t', value: section.settings.stage_label, sid: section.id, key: 'stage_label', def: 'home_console' %}{%- endcapture -%}
+{%- comment -%}
+  Console hero, "full stage": one full-width dark stage with the product centred on it and its Fig. 1 caption.
+  The copy panel sits over the lower start corner of the stage, the readouts run as a column of cells
+  along its end edge. Below 990 px the copy and the readouts follow the stage instead of covering it.
+  Falls back to the first store product with an image when no product or image is chosen.
+{%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product
+  if product == blank
+    for candidate in collections.all.products limit: 20
+      if candidate.featured_media
+        assign product = candidate
+        break
+      endif
+    endfor
+  endif
+  assign stage_image = section.settings.image | default: product.featured_media.preview_image
+  assign tag = section.settings.heading_tag | default: 'h2'
+-%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+<section class="oh-console kj-stage kj-stage--{{ section.settings.stage_side }} color-{{ section.settings.color_scheme }}" aria-labelledby="ConsoleTitle-{{ section.id }}">
+  <div class="kj-stage__floor">
+    <figure class="kj-stage__fig">
+      <div class="kj-stage__plate">
+        {%- if stage_image != blank -%}
+          {% render 'image', image: stage_image, sizes: '(min-width: 990px) 34rem, 90vw', eager: section.settings.eager, class: 'kj-stage__img', max: 1600 %}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'oh-placeholder kj-stage__img' }}
+        {%- endif -%}
+      </div>
+      <figcaption class="kj-stage__cap">
+        <span class="kj-stage__fig-no">{{ 'general.figure' | t: number: 1 }}</span>
+        {%- if kj_stage_label != blank -%}<span class="kj-stage__model">{{ kj_stage_label | escape }}</span>{%- endif -%}
+        {%- if section.settings.show_caption and product != blank -%}
+          <a class="kj-stage__link" href="{{ product.url }}">
+            <span class="kj-stage__name">{{ product.title | escape }}</span>
+            {% render 'price', product: product %}
+            {% render 'icon', name: 'arrow' %}
+          </a>
+        {%- endif -%}
+      </figcaption>
+    </figure>
+
+    <div class="oh-wrap kj-stage__frame">
+      <div class="kj-stage__copy color-scheme-1">
+        {%- if kj_eyebrow != blank -%}<p class="oh-eyebrow">{{ kj_eyebrow | escape }}</p>{%- endif -%}
+        <{{ tag }} class="oh-display kj-stage__title" id="ConsoleTitle-{{ section.id }}">{{ kj_heading | escape }}</{{ tag }}>
+        {%- if kj_text != blank -%}<div class="oh-rte kj-stage__text">{{ kj_text }}</div>{%- endif -%}
+        {%- if kj_button_label != blank or kj_button_2_label != blank -%}
+          <div class="kj-stage__actions">
+            {%- if kj_button_label != blank -%}
+              <a class="oh-button oh-button--primary" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ kj_button_label | escape }}</a>
+            {%- endif -%}
+            {%- if kj_button_2_label != blank -%}
+              <a class="oh-button oh-button--ghost" href="{{ section.settings.button_2_link | default: routes.collections_url }}">{{ kj_button_2_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <dl class="kj-stage__readouts">
+          {%- for block in section.blocks -%}
+            {%- capture kjb_value -%}{% render 'kj-t', value: block.settings.value, sid: section.id, bid: block.id, bt: block.type, key: 'value', def: 'home_console' %}{%- endcapture -%}
+            {%- capture kjb_label -%}{% render 'kj-t', value: block.settings.label, sid: section.id, bid: block.id, bt: block.type, key: 'label', def: 'home_console' %}{%- endcapture -%}
+            <div class="kj-stage__cell" {{ block.shopify_attributes }}>
+              <dt>{{ kjb_label | escape }}</dt>
+              <dd>{{ kjb_value | escape }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_console",
+  "class": "oh-shopify-section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.html_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "t:labels.home_button_2_label"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "t:labels.home_button_2_link"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.home_stage"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:labels.product",
+      "info": "t:info.home_console_product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image",
+      "info": "t:info.home_console_image"
+    },
+    {
+      "type": "text",
+      "id": "stage_label",
+      "label": "t:labels.home_stage_label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_caption",
+      "label": "t:labels.home_show_caption",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "stage_side",
+      "label": "t:labels.home_stage_side",
+      "options": [
+        {
+          "value": "end",
+          "label": "t:options.position_end"
+        },
+        {
+          "value": "start",
+          "label": "t:options.position_start"
+        }
+      ],
+      "default": "end"
+    },
+    {
+      "type": "checkbox",
+      "id": "eager",
+      "label": "t:labels.load_first",
+      "default": true,
+      "info": "t:info.load_first"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "readout",
+      "name": "t:names.home_readout",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:labels.home_value"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.home_label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_console",
+      "blocks": [
+        {
+          "type": "readout",
+          "settings": {
+            "value": "2 yr",
+            "label": "Warranty"
+          }
+        },
+        {
+          "type": "readout",
+          "settings": {
+            "value": "30 day",
+            "label": "Returns"
+          }
+        },
+        {
+          "type": "readout",
+          "settings": {
+            "value": "24 h",
+            "label": "Dispatch"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

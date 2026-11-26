@@ -1,0 +1,47 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Compare tray and drawer. Up to 3 products are kept in this browser only (localStorage), nothing is sent anywhere.
+  Any button with data-oh-compare-toggle, data-handle, data-title and data-image on the page adds or removes a product.
+  The drawer loads each product through sections/product-compare.liquid.
+  Params: section_id, color_scheme
+{%- endcomment -%}
+{%- assign dialog_id = 'Compare-' | append: section_id -%}
+<oh-compare
+  class="oh-compare-tray"
+  data-dialog="{{ dialog_id }}"
+  data-max="3"
+  data-added="{{ 'products.compare.added' | t | escape }}"
+  data-removed="{{ 'products.compare.removed' | t | escape }}"
+  data-full="{{ 'products.compare.full' | t | escape }}"
+  data-remove-label="{{ 'products.compare.remove' | t: title: '[title]' | escape }}"
+  data-in-list="{{ 'products.compare.in_list' | t | escape }}"
+  data-price="{{ 'products.compare.price' | t | escape }}"
+  data-missing="{{ 'products.compare.missing' | t | escape }}"
+  data-error="{{ 'general.error' | t | escape }}"
+  hidden
+>
+  <div class="oh-compare-tray__bar" role="region" aria-label="{{ 'products.compare.tray' | t }}">
+    <p class="oh-compare-tray__count oh-spec-label"><span class="oh-led" aria-hidden="true"></span><span data-oh-compare-count></span></p>
+    <ul class="oh-compare-tray__list" role="list" data-oh-compare-list></ul>
+    <div class="oh-compare-tray__actions">
+      <button type="button" class="oh-button oh-button--primary" data-oh-open="{{ dialog_id }}" aria-haspopup="dialog" data-oh-compare-open>{{ 'products.compare.open' | t }}</button>
+      <button type="button" class="oh-link-button" data-oh-compare-clear>{{ 'products.compare.clear' | t }}</button>
+    </div>
+  </div>
+</oh-compare>
+
+<dialog class="oh-drawer oh-drawer--compare color-{{ color_scheme | default: 'scheme-1' }}" id="{{ dialog_id }}" aria-labelledby="{{ dialog_id }}-title">
+  <div class="oh-drawer__head">
+    <h2 class="oh-h4" id="{{ dialog_id }}-title">{{ 'products.compare.title' | t }}</h2>
+    <button type="button" class="oh-icon-button" data-oh-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <div class="oh-drawer__body oh-compare">
+    <label class="oh-compare__diff">
+      <input type="checkbox" data-oh-compare-diff>
+      <span>{{ 'products.compare.differences' | t }}</span>
+    </label>
+    <p class="oh-muted" data-oh-compare-status aria-live="polite">{{ 'products.compare.empty' | t }}</p>
+    <div class="oh-compare__scroll" data-oh-compare-table tabindex="0" role="region" aria-label="{{ 'products.compare.title' | t }}"></div>
+  </div>
+</dialog>
+<script src="{{ 'compare.js' | asset_url }}" type="module"></script>

@@ -1,0 +1,824 @@
+{
+  "accessibility": {
+    "skip_to_content": "انتقل إلى المحتوى"
+  },
+  "general": {
+    "announcements": "الإعلانات",
+    "back": "رجوع",
+    "close": "إغلاق",
+    "error": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+    "new_window": "يفتح في نافذة جديدة",
+    "pause_video": "إيقاف فيديو الخلفية مؤقتًا",
+    "per": "لكل",
+    "meta": {
+      "tags": "الوسم \"{{ tags }}\"",
+      "page": "الصفحة {{ page }}",
+      "collection": "{{ title }} في {{ shop }}: {{ count }} منتجًا بمواصفاتها الكاملة وأسعارها وتفاصيل توصيلها.",
+      "blog": "{{ title }} من {{ shop }}: أدلة شراء وملاحظات إعداد وإجابات واضحة عن الأجهزة التي نبيعها.",
+      "collections": "كل مجموعات {{ shop }}، مع عدد المنتجات وأقل سعر في كل منها.",
+      "search": "ابحث في {{ shop }} باسم المنتج أو العلامة أو المواصفة.",
+      "search_results": "نتائج البحث عن \"{{ terms }}\" في {{ shop }}.",
+      "cart": "سلتك في {{ shop }}: راجع المنتجات والتوصيل والمجموع قبل الدفع.",
+      "policy": "{{ title }} لطلبات {{ shop }}.",
+      "not_found": "هذه الصفحة غير موجودة في {{ shop }}. ابحث في المتجر أو ابدأ من الصفحة الرئيسية.",
+      "default": "{{ shop }}: أجهزة مجرَّبة بمواصفات صادقة وأسعار واضحة ودعم حقيقي."
+    },
+    "pagination": {
+      "label": "التنقل بين الصفحات",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية",
+      "page": "الصفحة {{ number }}"
+    },
+    "pause_announcements": "إيقاف الإعلانات مؤقتًا",
+    "close_announcements": "إغلاق الإعلانات",
+    "slider": {
+      "previous": "التمرير للخلف: {{ label }}",
+      "next": "التمرير للأمام: {{ label }}"
+    },
+    "document": "مستند",
+    "updated": "آخر تحديث",
+    "contents": "المحتويات",
+    "figure": "شكل {{ number }}"
+  },
+  "header": {
+    "shop": "تسوّق",
+    "primary_nav": "القائمة الرئيسية",
+    "quick_nav": "روابط سريعة",
+    "search": "بحث",
+    "collections": "المجموعات",
+    "view_all_plain": "عرض الكل",
+    "secondary_nav": "روابط إضافية",
+    "search_bar": "ابحث عن منتجات وماركات ومواصفات",
+    "ref": "ورقة المواصفات",
+    "cart": "السلة",
+    "menu": "القائمة"
+  },
+  "localization": {
+    "country_label": "الدولة/المنطقة",
+    "language_label": "اللغة"
+  },
+  "search": {
+    "title": "بحث",
+    "label": "ابحث في المتجر",
+    "placeholder": "ابحث عن منتج",
+    "submit": "بحث",
+    "suggestions": "اقتراحات البحث",
+    "results_for": "نتائج البحث عن \"{{ terms }}\"",
+    "view_all": "عرض كل النتائج لـ \"{{ terms }}\"",
+    "page": "صفحة",
+    "results_count": {
+      "zero": "لا توجد اقتراحات",
+      "one": "اقتراح واحد",
+      "two": "اقتراحان",
+      "few": "{{ count }} اقتراحات",
+      "many": "{{ count }} اقتراحًا",
+      "other": "{{ count }} اقتراح"
+    },
+    "page_heading": "عمّ تبحث؟",
+    "tabs_label": "أنواع النتائج",
+    "tab_all": "الكل",
+    "tab_products": "المنتجات",
+    "tab_articles": "المقالات",
+    "tab_pages": "الصفحات",
+    "matching_collections": "مجموعات مطابقة",
+    "no_results_title": "لا توجد نتائج لـ \"{{ terms }}\"",
+    "no_results_hint": "تحقق من الكتابة، أو جرّب رقم الطراز أو اسم العلامة، أو اختر أحد عمليات البحث أدناه.",
+    "you_may_like": "قد يعجبك أيضًا",
+    "popular": "عمليات بحث شائعة",
+    "recent": "عمليات البحث الأخيرة",
+    "recent_clear": "مسح",
+    "new_in": "وصل حديثًا",
+    "result_total": {
+      "zero": "لا توجد نتائج",
+      "one": "نتيجة واحدة",
+      "two": "نتيجتان",
+      "few": "{{ count }} نتائج",
+      "many": "{{ count }} نتيجة",
+      "other": "{{ count }} نتيجة"
+    },
+    "hint": "نصيحة: ابحث برقم الطراز أو العلامة التجارية أو نوع المنتج.",
+    "popular_terms": "سماعات, شواحن, ساعة ذكية, مكبرات صوت, كابلات"
+  },
+  "products": {
+    "add_to_cart": "أضف إلى السلة",
+    "sold_out": "نفدت الكمية",
+    "unavailable": "غير متوفر",
+    "unavailable_short": "غير متوفر",
+    "new": "جديد",
+    "view_details": "عرض التفاصيل كاملة",
+    "placeholder_title": "منتجك",
+    "placeholder_help": "اختر منتجًا في محرر القالب لعرضه هنا.",
+    "sizes_label": "المقاسات المتوفرة:",
+    "colours_count": {
+      "zero": "لا توجد ألوان",
+      "one": "لون واحد",
+      "two": "لونان",
+      "few": "{{ count }} ألوان",
+      "many": "{{ count }} لونًا",
+      "other": "{{ count }} لون"
+    },
+    "tax_included": "شامل الضريبة.",
+    "shipping_policy_html": "تُحسب تكلفة <a href=\"{{ link }}\">الشحن</a> عند الدفع.",
+    "purchase_options": "خيارات الشراء",
+    "one_time": "شراء لمرة واحدة",
+    "quantity": "الكمية",
+    "quantity_down": "إنقاص الكمية",
+    "quantity_up": "زيادة الكمية",
+    "price": {
+      "regular": "السعر العادي",
+      "sale": "سعر التخفيض",
+      "unit": "سعر الوحدة",
+      "from": "ابتداءً من {{ price }}"
+    },
+    "media": {
+      "gallery": "صور المنتج",
+      "play_video": "تشغيل الفيديو",
+      "load_model": "تحميل النموذج ثلاثي الأبعاد",
+      "view_in_space": "اعرضه في مساحتك",
+      "zoom": "فتح الصورة بحجم أكبر",
+      "previous": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "thumbnails": "اختر صورة",
+      "show": "عرض الصورة {{ index }}"
+    },
+    "pickup": {
+      "available_at_html": "الاستلام متاح في <strong>{{ location }}</strong>",
+      "unavailable_at_html": "الاستلام غير متاح حاليًا في <strong>{{ location }}</strong>",
+      "view_stores": "تحقّق من المتاجر الأخرى",
+      "ready": "جاهز للاستلام:",
+      "not_ready": "غير متاح للاستلام حاليًا"
+    },
+    "tabs": {
+      "shipping_policy": "سياسة الشحن",
+      "refund_policy": "سياسة الإرجاع والاسترداد",
+      "shipping_default_html": "<p>التوصيل الدولي بسعر 49 دولارًا إلى الدول المتاحة عند الدفع، مع تتبع الشحنة حتى باب بيتك.</p><p>لإرجاع منتج، اطلب منا ملصق إرجاع مجانيًا خلال 30 يومًا من الاستلام، على أن يكون المنتج كاملًا وسليمًا.</p>"
+    },
+    "show_colour": "عرض اللون {{ colour }}",
+    "colour_map": "أسود:black,أبيض:white,رمادي:grey,أخضر:green,أرجواني:purple,بنفسجي:purple,أحمر:red,أزرق:blue,كحلي:navy,بيج:beige,بني:brown,وردي:pink,ذهبي:gold,فضي:silver,كريمي:cream,زيتوني:olive,خاكي:khaki,أصفر:yellow,برتقالي:orange,سماوي:sky blue,عاجي:ivory,جملي:camel,رملي:sand,noir:black,blanc:white,gris:grey,vert:green,rouge:red,bleu:blue,marine:navy,rose:pink,jaune:yellow,beige:beige,marron:brown,violet:purple,doré:gold,argenté:silver,crème:cream,negro:black,blanco:white,gris:grey,verde:green,rojo:red,azul:blue,marino:navy,rosa:pink,amarillo:yellow,marrón:brown,morado:purple,dorado:gold,plateado:silver,crema:cream,schwarz:black,weiß:white,weiss:white,grau:grey,grün:green,rot:red,blau:blue,marineblau:navy,gelb:yellow,braun:brown,lila:purple,golden:gold,silbern:silver,طبيعي:natural",
+    "option_names": {
+      "colour": "اللون,لون,الألوان,Color,Colour",
+      "size": "المقاس,مقاس,الحجم,Size"
+    },
+    "breadcrumb": "مسار التنقل",
+    "home": "الرئيسية",
+    "stock": {
+      "in_stock": "متوفر",
+      "backorder": "متاح للطلب المسبق",
+      "low": {
+        "zero": "لم تبقَ أي قطعة",
+        "one": "بقيت قطعة واحدة فقط",
+        "two": "بقيت قطعتان فقط",
+        "few": "بقيت {{ count }} قطع فقط",
+        "many": "بقيت {{ count }} قطعة فقط",
+        "other": "بقيت {{ count }} قطعة فقط"
+      },
+      "dispatch_label": "الشحن",
+      "dispatch": "الطلبات قبل الثانية ظهرًا تُشحن في يوم العمل نفسه",
+      "delivery_label": "التوصيل",
+      "delivery": "داخل الولايات المتحدة 8 دولارات، ومجاني من 70 دولارًا، والسريع 15 دولارًا",
+      "returns_label": "الإرجاع",
+      "returns": "خلال 30 يومًا مع ملصق إرجاع مجاني",
+      "warranty_label": "الضمان"
+    },
+    "specs": {
+      "brand": "العلامة التجارية",
+      "sku": "رمز المنتج",
+      "type": "النوع",
+      "weight": "الوزن",
+      "barcode": "الباركود",
+      "show_all": "عرض كل المواصفات ({{ count }})",
+      "show_less": "عرض مواصفات أقل"
+    },
+    "warranty": {
+      "support": "الدعم",
+      "contact": "تواصل مع الدعم",
+      "returns": "الإرجاع",
+      "returns_link": "اقرأ سياسة الإرجاع"
+    },
+    "sheet": {
+      "nav": "تفاصيل المنتج"
+    },
+    "compare": {
+      "toggle": "قارن",
+      "added": "أُضيف إلى المقارنة.",
+      "removed": "أُزيل من المقارنة.",
+      "full": "يمكنك مقارنة 3 منتجات كحد أقصى. أزل منتجًا أولًا.",
+      "remove": "إزالة {{ title }} من المقارنة",
+      "in_list": "مُضاف",
+      "price": "السعر",
+      "missing": "-",
+      "tray": "منتجات للمقارنة",
+      "open": "قارن الآن",
+      "clear": "مسح",
+      "title": "مقارنة المنتجات",
+      "differences": "عرض الاختلافات فقط",
+      "empty": "أضف منتجين على الأقل لمقارنتهما."
+    },
+    "gift_card": {
+      "delivery": "تصل بالبريد الإلكتروني وتُستخدم فورًا"
+    },
+    "badge_sale": "تخفيض"
+  },
+  "collections": {
+    "eyebrow": "مجموعة",
+    "all_title": "المجموعات",
+    "filter": "تصفية",
+    "sort_by": "ترتيب حسب",
+    "from": "من",
+    "to": "إلى",
+    "clear_all": "مسح الكل",
+    "remove_filter": "إزالة عامل التصفية",
+    "show_results": "عرض النتائج",
+    "shop_by_colour": "تسوّق حسب اللون",
+    "colours_in": "الألوان في {{ collection }}",
+    "empty": "لا توجد منتجات تطابق عوامل التصفية هذه.",
+    "view_all": "عرض الكل",
+    "placeholder_title": "مجموعتك",
+    "product_count": {
+      "zero": "لا توجد منتجات",
+      "one": "منتج واحد",
+      "two": "منتجان",
+      "few": "{{ count }} منتجات",
+      "many": "{{ count }} منتجًا",
+      "other": "{{ count }} منتج"
+    },
+    "showing": "عرض {{ shown }} من {{ total }}",
+    "load_more": "تحميل المزيد",
+    "show": "العرض",
+    "per_page": "{{ number }} في الصفحة",
+    "readout_items": "المنتجات",
+    "readout_brands": "العلامات",
+    "readout_from": "يبدأ من",
+    "index_eyebrow": {
+      "zero": "لا توجد مجموعات",
+      "one": "مجموعة واحدة",
+      "two": "مجموعتان",
+      "few": "{{ count }} مجموعات",
+      "many": "{{ count }} مجموعة",
+      "other": "{{ count }} مجموعة"
+    },
+    "index_ref": "فهرس الفئات",
+    "col_no": "رقم",
+    "col_image": "الصورة",
+    "col_name": "الفئة",
+    "col_items": "المنتجات",
+    "col_from": "يبدأ من",
+    "from_price": "من {{ price }}"
+  },
+  "cart": {
+    "title": "السلة",
+    "title_with_count": {
+      "zero": "السلة، فارغة",
+      "one": "السلة، منتج واحد",
+      "two": "السلة، منتجان",
+      "few": "السلة، {{ count }} منتجات",
+      "many": "السلة، {{ count }} منتجًا",
+      "other": "السلة، {{ count }} منتج"
+    },
+    "added": "تمت الإضافة إلى سلتك",
+    "empty": "سلتك فارغة",
+    "continue": "متابعة التسوق",
+    "remove": "إزالة",
+    "quantity_for": "كمية {{ title }}",
+    "note": "ملاحظة الطلب",
+    "subtotal": "المجموع الفرعي",
+    "duties_taxes_included": "شامل الرسوم الجمركية والضرائب. تُحسب تكلفة الشحن عند الدفع.",
+    "taxes_included": "شامل الضرائب. تُحسب تكلفة الشحن عند الدفع.",
+    "taxes_at_checkout": "تُحسب الضرائب وتكلفة الشحن عند الدفع.",
+    "checkout": "الدفع",
+    "update": "تحديث السلة",
+    "view": "عرض السلة",
+    "items_count": {
+      "zero": "لا توجد قطع",
+      "one": "قطعة واحدة",
+      "two": "قطعتان",
+      "few": "{{ count }} قطع",
+      "many": "{{ count }} قطعة",
+      "other": "{{ count }} قطعة"
+    },
+    "summary": "ملخص الطلب",
+    "items": "القطع",
+    "shipping_remaining": "أضف {{ amount }} ليصبح التوصيل مجانيًا",
+    "shipping_unlocked": "طلبك صار مؤهلًا للتوصيل المجاني",
+    "assurance": "دفع آمن ومشفّر",
+    "suggestions": "أجهزة رائجة للبدء",
+    "sku": "رمز المنتج",
+    "bom": "قائمة المواد",
+    "col_item": "المنتج",
+    "col_qty": "الكمية",
+    "col_total": "إجمالي البند",
+    "each": "{{ price }} للقطعة",
+    "gauge_label": "التوصيل المجاني"
+  },
+  "sections": {
+    "home": {
+      "in_stock": "متوفر",
+      "sold_out": "نفد من المخزون",
+      "not_listed": "غير مذكور",
+      "specification": "المواصفة",
+      "top_pick": "الخيار الأفضل",
+      "showing": "{{ shown }} من {{ total }}"
+    }
+  },
+  "newsletter": {
+    "label": "البريد الإلكتروني",
+    "button": "اشترك",
+    "success": "شكرًا لاشتراكك."
+  },
+  "contact": {
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "message": "الرسالة",
+    "send": "إرسال",
+    "success": "شكرًا لتواصلك معنا. سنرد عليك في أقرب وقت ممكن.",
+    "title": "نموذج التواصل",
+    "order": "رقم الطلب",
+    "topic": "الموضوع",
+    "consent": "الموافقة",
+    "consent_yes": "نعم",
+    "consent_default": "أوافق على استخدام بياناتي للرد على هذه الرسالة.",
+    "error_heading": "يرجى مراجعة النموذج:",
+    "required_note": "الحقول المميزة بعلامة * مطلوبة.",
+    "info_label": "طرق أخرى للتواصل معنا",
+    "hours": "ساعات العمل",
+    "address": "العنوان",
+    "desk": "مكتب الدعم",
+    "device": "الجهاز أو رقم الطراز",
+    "checklist_title": "يفيدنا أن تذكر",
+    "checklist_order": "رقم طلبك",
+    "checklist_model": "الجهاز أو رقم الطراز",
+    "checklist_issue": "ما الذي يحدث ومنذ متى"
+  },
+  "blogs": {
+    "all": "الكل",
+    "tags": "المواضيع",
+    "empty": "لا توجد مقالات بعد.",
+    "comments": {
+      "title": {
+        "zero": "لا توجد تعليقات",
+        "one": "تعليق واحد",
+        "two": "تعليقان",
+        "few": "{{ count }} تعليقات",
+        "many": "{{ count }} تعليقًا",
+        "other": "{{ count }} تعليق"
+      },
+      "leave": "اترك تعليقًا",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "message": "التعليق",
+      "post": "نشر التعليق",
+      "posted": "تم نشر تعليقك.",
+      "moderated": "شكرًا. سيظهر تعليقك بعد الموافقة عليه.",
+      "moderation_note": "تتم مراجعة التعليقات قبل نشرها."
+    },
+    "read_time": "قراءة {{ minutes }} دقيقة",
+    "more_posts": "مقالات أخرى",
+    "previous": "المقال السابق",
+    "next": "المقال التالي",
+    "tag_names": {
+      "audio": "الصوتيات",
+      "buying_guide": "دليل الشراء",
+      "charging": "الشحن",
+      "explainer": "شرح مبسّط",
+      "desk_setup": "تجهيز المكتب",
+      "checklist": "قائمة تحقق",
+      "wearables": "الأجهزة القابلة للارتداء"
+    },
+    "notes_count": {
+      "one": "ملاحظة واحدة",
+      "other": "{{ count }} ملاحظة",
+      "zero": "لا توجد ملاحظات",
+      "two": "ملاحظتان",
+      "few": "{{ count }} ملاحظات",
+      "many": "{{ count }} ملاحظة"
+    },
+    "note_number": "الملاحظة {{ number }}"
+  },
+  "footer": {
+    "credit": "قالب من ZeronKit",
+    "payment_methods": "طرق الدفع",
+    "policies": "السياسات",
+    "store_label": "المتجر",
+    "currency_label": "العملة",
+    "language_label": "اللغة",
+    "year_label": "السنة",
+    "sheet": "الورقة {{ number }}"
+  },
+  "social": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "facebook": "Facebook",
+    "pinterest": "Pinterest",
+    "youtube": "YouTube",
+    "snapchat": "Snapchat",
+    "twitter": "X"
+  },
+  "not_found": {
+    "title": "هذه الصفحة غير موجودة",
+    "text": "ربما يكون الرابط قديمًا أو نُقلت الصفحة. جرّب البحث بدلًا من ذلك.",
+    "collections": "مجموعات شائعة",
+    "tag": "المقاس: مفقود",
+    "code": "خطأ 404",
+    "no_signal": "لا توجد إشارة",
+    "status_label": "الحالة",
+    "status": "لا توجد صفحة على هذا العنوان",
+    "path_label": "العنوان",
+    "next_label": "الخطوة التالية",
+    "next": "ابحث في المتجر أو افتح الكتالوج"
+  },
+  "password": {
+    "opening_soon": "نفتح قريبًا",
+    "newsletter": "اترك بريدك الإلكتروني لنخبرك عند الافتتاح.",
+    "enter": "الدخول بكلمة المرور",
+    "label": "كلمة المرور",
+    "submit": "دخول",
+    "owner_html": "هل أنت صاحب المتجر؟ <a href=\"{{ link }}\">سجّل الدخول هنا</a>",
+    "powered_by_html": "سيعمل هذا المتجر بواسطة {{ shopify }}",
+    "status": "مغلق للمعايرة",
+    "ref": "حالة الوحدة"
+  },
+  "gift_card": {
+    "title": "بطاقة هدايا بقيمة {{ value }} من {{ shop }}",
+    "heading": "بطاقة الهدايا الخاصة بك",
+    "initial_value": "القيمة الأصلية {{ value }}",
+    "expired": "منتهية الصلاحية أو معطّلة",
+    "expires_on": "تنتهي في {{ date }}",
+    "code_label": "رمز بطاقة الهدايا",
+    "copy": "نسخ الرمز",
+    "copied": "تم نسخ الرمز",
+    "qr_label": "رمز QR لبطاقة الهدايا هذه",
+    "apple_wallet": "أضف إلى Apple Wallet",
+    "shop": "ابدأ التسوق",
+    "print": "طباعة"
+  },
+  "kj": {
+    "d": {
+      "button": {
+        "label": "تسوّق المجموعة"
+      },
+      "heading": {
+        "heading_html": "مصمَّم لطريقة عملك"
+      },
+      "text": {
+        "text_html": "<p>اختر جهازًا، ثم أضف الكابلات والشواحن المناسبة له.</p>"
+      },
+      "announcement": {
+        "message_text_html": "إرجاع مجاني خلال 30 يومًا"
+      },
+      "collection_list": {
+        "heading": "تسوّق حسب الفئة"
+      },
+      "contact_form": {
+        "eyebrow": "مكتب الدعم",
+        "heading": "تحدّث إلى الدعم",
+        "intro_html": "<p>لديك سؤال عن طلب أو جهاز أو إرجاع؟ أرسل لنا رسالة وسنرد عليك بالبريد الإلكتروني.</p>",
+        "button_label": "إرسال الرسالة",
+        "success_message": "شكرًا على رسالتك. سنرد عليك خلال يوم عمل واحد.",
+        "desk_label": "مكتب الدعم",
+        "info_hours_html": "<p>من الاثنين إلى الجمعة، من 9:00 إلى 17:00</p>",
+        "name_label": "الاسم",
+        "email_label": "البريد الإلكتروني",
+        "phone_label": "رقم الهاتف",
+        "order_label": "رقم الطلب",
+        "order_placeholder": "#1001",
+        "device_label": "الجهاز أو رقم الطراز",
+        "device_placeholder": "مثال: سماعات Arc ANC",
+        "topic_label": "الموضوع",
+        "topic_options": "حالة الطلب, مساعدة تقنية, الضمان أو الإصلاح, الإرجاع, موضوع آخر",
+        "topic_placeholder": "اختر موضوعًا",
+        "message_label": "الرسالة",
+        "consent_text_html": "أوافق على استخدام بياناتي للرد على هذه الرسالة."
+      },
+      "featured_collection": {
+        "heading": "الأكثر مبيعًا"
+      },
+      "featured_product": {
+        "eyebrow": "تحت المجهر"
+      },
+      "footer": {
+        "brand_text_html": "<p>أجهزة مختبَرة ومواصفات صادقة ودعم يرد عليك.</p>",
+        "perk_title": "ضمان حتى سنتين",
+        "perk_text_html": "إصلاح أو استبدال نتولاه بأنفسنا.",
+        "menu_heading": "المساعدة",
+        "text_heading": "من نحن",
+        "text_text_html": "<p>أخبر المتسوقين كيف تختبر أجهزتك ومن يجيب عن أسئلتهم.</p>",
+        "newsletter_heading": "نشرة الإصدارات",
+        "newsletter_text_html": "<p>إطلاقات جديدة وعودة المخزون وتخفيضات. رسالة قصيرة واحدة عند وجود جديد.</p>"
+      },
+      "header": {
+        "navigator_label": "المتجر"
+      },
+      "hero": {
+        "frame_label": "الطراز 01"
+      },
+      "home_anatomy": {
+        "eyebrow": "داخل التصميم",
+        "heading": "كل تفصيل بشرح واضح",
+        "text_html": "<p>الأجزاء التي تجعل الجهاز جديرًا بالشراء، موضّحة على الجهاز نفسه.</p>",
+        "button_label": "عرض المنتج",
+        "callout_title": "منفذ USB-C",
+        "callout_text": "شحن سريع ونقل بيانات عبر كابل واحد."
+      },
+      "home_console": {
+        "eyebrow": "الطلبات قبل الثانية ظهرًا تُشحن اليوم",
+        "heading": "أجهزة تعمل كما ينبغي",
+        "text_html": "<p>أجهزة مختبَرة وأوراق مواصفات كاملة وأسعار صادقة. اختر ما يناسب تجهيزاتك.</p>",
+        "button_label": "تسوّق كل الأجهزة",
+        "button_2_label": "تصفّح الفئات",
+        "stage_label": "الطراز 01",
+        "readout_value": "30 ساعة",
+        "readout_label": "البطارية"
+      },
+      "home_dock": {
+        "eyebrow": "الفئات",
+        "heading": "اعثر على جهازك"
+      },
+      "home_rail": {
+        "eyebrow": "وصل حديثًا",
+        "heading": "الجديد"
+      },
+      "home_setups": {
+        "eyebrow": "تسوّق حسب التجهيز",
+        "heading": "ماذا تجهّز؟",
+        "text_html": "<p>ابدأ من طريقة عملك أو لعبك، ثم اختر المعدات.</p>",
+        "setup_title": "المكتب المنزلي",
+        "setup_text": "لوحات مفاتيح وحوامل وصوتيات لأيام طويلة على المكتب."
+      },
+      "home_signup": {
+        "eyebrow": "نشرة الإصدارات",
+        "heading": "الإطلاقات وعودة المخزون أولًا بأول",
+        "text_html": "<p>أجهزة جديدة وتنبيهات بعودة المخزون وتخفيضات في الأسعار. رسالة قصيرة واحدة عند وجود جديد.</p>",
+        "note": "بلا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت."
+      },
+      "home_spec_table": {
+        "eyebrow": "جنبًا إلى جنب",
+        "heading": "قارن المواصفات",
+        "text_html": "<p>الأرقام المهمة في جدول واحد.</p>",
+        "note": "تأتي المواصفات من كل منتج، والشرطة تعني أن المواصفة لا تنطبق عليه.",
+        "row_label": "البطارية"
+      },
+      "home_spotlight": {
+        "eyebrow": "على طاولة الاختبار",
+        "spec_label": "البطارية"
+      },
+      "main_blog": {
+        "eyebrow": "ملاحظات من طاولة الاختبار"
+      },
+      "main_cart": {
+        "suggestions_heading": "معدات رائجة للبداية"
+      },
+      "main_product": {
+        "stock_note": "الطلبات قبل الثانية ظهرًا تُشحن في يوم العمل نفسه.",
+        "key_features_heading": "أبرز المزايا",
+        "key_features_feature_1_title": "بطارية تدوم طوال اليوم",
+        "key_features_feature_1_text": "ساعات من الاستخدام بشحنة واحدة.",
+        "key_features_feature_2_title": "شحن سريع",
+        "key_features_feature_2_text": "شحنة قصيرة تعيدك إلى العمل.",
+        "key_features_feature_3_title": "لاسلكي",
+        "key_features_feature_3_text": "يقترن في ثوانٍ مع الهواتف والحواسيب.",
+        "key_features_feature_4_title": "متين ويدوم",
+        "key_features_feature_4_text": "مختبَر للاستخدام اليومي ومشمول بالضمان.",
+        "description_heading": "نظرة عامة",
+        "specs_heading": "المواصفات",
+        "in_box_heading": "محتويات العلبة",
+        "in_box_items": "الجهاز\nكابل شحن USB-C\nدليل البدء السريع",
+        "warranty_heading": "الضمان والدعم",
+        "warranty_warranty_title": "الضمان",
+        "warranty_warranty_text_html": "<p>إصلاح أو استبدال مجاني للأعطال غير الناتجة عن تلف أو سوء استخدام.</p>",
+        "warranty_support_text_html": "<p>مساعدة في الإعداد من أشخاص حقيقيين، عادة خلال يوم عمل واحد.</p>",
+        "collapsible_heading": "الشحن والإرجاع",
+        "complementary_heading": "يتناسب مع",
+        "text_text_html": "لست متأكدًا من ملاءمته لتجهيزاتك؟ اسألنا قبل الطلب."
+      },
+      "newsletter": {
+        "heading": "كن أول من يعلم",
+        "text_html": "<p>تعرّف على الإطلاقات الجديدة وعودة المخزون. بلا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.</p>"
+      },
+      "product_recommendations": {
+        "eyebrow": "من الطاولة نفسها",
+        "heading": "يعمل مع"
+      }
+    },
+    "s": {
+      "console": {
+        "r1": {
+          "value": "سنتان",
+          "label": "الضمان حتى"
+        },
+        "r2": {
+          "value": "30 يومًا",
+          "label": "الإرجاع"
+        },
+        "r3": {
+          "value": "اليوم نفسه",
+          "label": "الشحن"
+        },
+        "r4": {
+          "value": "$70",
+          "label": "توصيل مجاني من"
+        }
+      },
+      "anatomy": {
+        "a1": {
+          "title": "أزرار التحكم",
+          "text": "أزرار فعلية تجدها دون أن تنظر."
+        },
+        "a2": {
+          "title": "البطارية",
+          "text": "طاقة طوال اليوم مع شحن سريع."
+        },
+        "a3": {
+          "title": "منفذ USB-C",
+          "text": "اشحن واتصل بكابل واحد."
+        }
+      },
+      "compare": {
+        "s1": {
+          "label": "السعر"
+        },
+        "s2": {
+          "label": "البطارية"
+        },
+        "s3": {
+          "label": "الاتصال"
+        },
+        "s4": {
+          "label": "العلامة التجارية"
+        },
+        "s5": {
+          "label": "الوزن"
+        },
+        "s6": {
+          "label": "التوفر"
+        }
+      },
+      "promo": {
+        "eyebrow": {
+          "text_html": "<p>مشمول بالضمان</p>"
+        },
+        "heading": {
+          "heading_html": "ضمان حتى سنتين على كل جهاز"
+        },
+        "text": {
+          "text_html": "<p>إذا توقف عن العمل، نصلحه أو نستبدله. مدة الضمان لكل منتج مذكورة في ورقة مواصفاته.</p>"
+        },
+        "button": {
+          "label": "اقرأ شروط الضمان"
+        }
+      },
+      "setups": {
+        "u1": {
+          "title": "المكتب المنزلي",
+          "text": "لوحات مفاتيح وحوامل وصوتيات لأيام طويلة على المكتب."
+        },
+        "u2": {
+          "title": "أثناء التنقل",
+          "text": "خفيفة ومشحونة وجاهزة للسفر."
+        },
+        "u3": {
+          "title": "التصوير والتسجيل",
+          "text": "حوامل وإضاءة وحقائب للتصوير والفيديو."
+        }
+      },
+      "spotlight": {
+        "p1": {
+          "label": "البطارية"
+        },
+        "p2": {
+          "label": "الاتصال"
+        },
+        "p3": {
+          "label": "الوزن"
+        },
+        "p4": {
+          "label": "المخزون"
+        }
+      },
+      "best": {
+        "eyebrow": "تصفّح",
+        "heading": "المزيد لاستكشافه"
+      },
+      "main": {
+        "features": {
+          "heading": "أبرز المزايا"
+        },
+        "box": {
+          "heading": "محتويات العلبة"
+        }
+      },
+      "page_head": {
+        "eyebrow": "المساعدة والدعم"
+      },
+      "footer": {
+        "menu_1": {
+          "heading": "المتجر"
+        },
+        "menu_2": {
+          "heading": "المساعدة"
+        },
+        "newsletter_1": {
+          "heading": "نشرة الإصدارات"
+        },
+        "perk_1": {
+          "title": "ضمان حتى سنتين",
+          "text_html": "إصلاح أو استبدال نتولاه بأنفسنا."
+        },
+        "perk_2": {
+          "title": "توصيل مع التتبع",
+          "text_html": "الطلبات قبل الثانية ظهرًا تُشحن في اليوم نفسه."
+        },
+        "perk_3": {
+          "title": "إرجاع خلال 30 يومًا",
+          "text_html": "غيّرت رأيك؟ أعده إلينا."
+        },
+        "perk_4": {
+          "title": "دعم تقني حقيقي",
+          "text_html": "مساعدة في الإعداد من أشخاص يعرفون الأجهزة."
+        }
+      },
+      "announcement": {
+        "message_1": {
+          "text_html": "توصيل مجاني في أمريكا فوق <bdi>$70</bdi>"
+        },
+        "message_2": {
+          "text_html": "ضمان يصل إلى سنتين"
+        },
+        "message_3": {
+          "text_html": "إرجاع مجاني خلال 30 يومًا"
+        }
+      }
+    },
+    "sheet": {
+      "caption": "{{ name }}: مقارنة القطع حسب المواصفات",
+      "col_image": "الصورة",
+      "col_part": "القطعة",
+      "col_price": "السعر",
+      "col_buy": "الشراء",
+      "sort_az": "ترتيب حسب الاسم تصاعديًا",
+      "sort_za": "ترتيب حسب الاسم تنازليًا",
+      "sort_low": "ترتيب حسب السعر من الأقل إلى الأعلى",
+      "sort_high": "ترتيب حسب السعر من الأعلى إلى الأقل",
+      "add": "أضف",
+      "option_for": "الخيار لـ {{ title }}",
+      "view": "طريقة العرض",
+      "view_table": "جدول",
+      "view_cards": "بطاقات",
+      "fig": "شكل",
+      "sheet_of": "الورقة {{ current }} من {{ total }}",
+      "rank": "الترتيب"
+    },
+    "cols": {
+      "connectivity": "الاتصال",
+      "battery": "البطارية",
+      "warranty": "الضمان",
+      "weight": "الوزن",
+      "type": "النوع",
+      "vendor": "العلامة التجارية",
+      "sku": "رمز المنتج",
+      "key": "المواصفة الأساسية"
+    },
+    "find": {
+      "none": "0 نتائج لـ «{{ terms }}»",
+      "try": "جرّب:",
+      "types": "نوع النتائج",
+      "caption": "القطع المطابقة لـ «{{ terms }}»",
+      "log_title": "المقالات والصفحات",
+      "article": "مقال",
+      "best": "الأكثر مبيعًا",
+      "start": "قطع للبدء بها",
+      "no": "رقم"
+    },
+    "panel": {
+      "readout": "القراءات",
+      "in_box": {
+        "zero": "قطعة في العلبة",
+        "one": "قطعة في العلبة",
+        "two": "قطعتان في العلبة",
+        "few": "قطع في العلبة",
+        "many": "قطعة في العلبة",
+        "other": "قطعة في العلبة"
+      },
+      "all_specs": "كل المواصفات",
+      "jump": "محتويات الورقة"
+    },
+    "log": {
+      "added": "أُضيف في",
+      "caption": "{{ title }}: سجل الإصدارات"
+    },
+    "blog": {
+      "latest": "الأحدث",
+      "date": "التاريخ",
+      "topic": "الموضوع",
+      "read": "مدة القراءة",
+      "read_more": "اقرأ",
+      "years": "السنوات"
+    },
+    "docu": {
+      "contents": "المحتويات",
+      "author": "الكاتب",
+      "sections": "الأقسام",
+      "products": "منتجات في هذا المقال"
+    }
+  }
+}

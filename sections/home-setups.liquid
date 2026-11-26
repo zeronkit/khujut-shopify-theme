@@ -1,0 +1,225 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- capture kj_eyebrow -%}{% render 'kj-t', value: section.settings.eyebrow, sid: section.id, key: 'eyebrow', def: 'home_setups' %}{%- endcapture -%}
+{%- capture kj_heading -%}{% render 'kj-t', value: section.settings.heading, sid: section.id, key: 'heading', def: 'home_setups' %}{%- endcapture -%}
+{%- capture kj_text -%}{% render 'kj-t', value: section.settings.text, sid: section.id, key: 'text', def: 'home_setups', html: true %}{%- endcapture -%}
+{%- comment -%}
+  Shop by setup: use-case modules (desk, travel, gaming...) with an icon, a short note,
+  a strip of product thumbnails from the linked collection and its product count.
+  Blocks without a collection use the store collections that have products, in order.
+{%- endcomment -%}
+{%- liquid
+  assign auto_list = ''
+  for c in collections limit: 30
+    if c.products_count > 0 and c.handle != 'all' and c.handle != 'frontpage'
+      assign auto_list = auto_list | append: c.handle | append: ','
+    endif
+  endfor
+  assign auto_handles = auto_list | split: ','
+  assign auto_index = 0
+-%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+<section class="oh-section oh-setups color-{{ section.settings.color_scheme }}">
+  <div class="oh-wrap">
+    <div class="oh-section__head oh-section__head--stack">
+      {%- if kj_eyebrow != blank -%}<p class="oh-eyebrow">{{ kj_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="oh-h2">{{ kj_heading | escape }}</h2>
+      {%- if kj_text != blank -%}<div class="oh-rte oh-muted">{{ kj_text }}</div>{%- endif -%}
+    </div>
+    <ul class="oh-grid oh-grid--{{ section.settings.columns }} oh-grid--m1 oh-setups__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- capture kjb_title -%}{% render 'kj-t', value: block.settings.title, sid: section.id, bid: block.id, bt: block.type, key: 'title', def: 'home_setups' %}{%- endcapture -%}
+        {%- capture kjb_text -%}{% render 'kj-t', value: block.settings.text, sid: section.id, bid: block.id, bt: block.type, key: 'text', def: 'home_setups' %}{%- endcapture -%}
+        {%- liquid
+          assign c = block.settings.collection
+          if c == blank and auto_handles[auto_index] != blank
+            assign c = collections[auto_handles[auto_index]]
+            assign auto_index = auto_index | plus: 1
+          endif
+          assign thumb_products = c.products
+          if c == blank
+            assign thumb_products = collections.all.products
+          endif
+          assign url = block.settings.link | default: c.url | default: routes.all_products_collection_url
+        -%}
+        <li class="oh-setup" {{ block.shopify_attributes }}>
+          <div class="oh-setup__top">
+            <span class="oh-setup__icon">{% render 'icon', name: block.settings.icon %}</span>
+            <span class="oh-spec-label oh-muted" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          </div>
+          <h3 class="oh-h4 oh-setup__title"><a class="oh-card__link" href="{{ url }}">{{ kjb_title | escape }}</a></h3>
+          {%- if kjb_text != blank -%}<p class="oh-setup__text oh-muted">{{ kjb_text | escape }}</p>{%- endif -%}
+          {%- if section.settings.show_thumbs -%}
+            <ul class="oh-setup__thumbs" role="list" aria-hidden="true">
+              {%- assign thumb_count = 0 -%}
+              {%- for product in thumb_products limit: 12 -%}
+                {%- if product.featured_media and thumb_count < 3 -%}
+                  <li class="oh-setup__thumb">{% render 'image', image: product.featured_media.preview_image, sizes: '96px', max: 300, alt: '' %}</li>
+                  {%- assign thumb_count = thumb_count | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if thumb_count == 0 -%}
+                {%- for i in (1..3) -%}
+                  <li class="oh-setup__thumb">{{ 'product-' | append: i | placeholder_svg_tag: 'oh-placeholder' }}</li>
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+          {%- endif -%}
+          <p class="oh-setup__foot oh-spec-label">
+            {%- if c != blank -%}{{ 'collections.product_count' | t: count: c.all_products_count }}{%- else -%}{{ 'collections.view_all' | t }}{%- endif -%}
+            {% render 'icon', name: 'arrow' %}
+          </p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_setups",
+  "class": "oh-shopify-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:labels.columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbs",
+      "label": "t:labels.home_show_thumbs",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "setup",
+      "name": "t:names.home_setup",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:labels.icon",
+          "options": [
+            {
+              "value": "bolt",
+              "label": "t:options.icon_bolt"
+            },
+            {
+              "value": "cube",
+              "label": "t:options.home_icon_cube"
+            },
+            {
+              "value": "globe",
+              "label": "t:options.home_icon_globe"
+            },
+            {
+              "value": "chat",
+              "label": "t:options.icon_chat"
+            },
+            {
+              "value": "shield",
+              "label": "t:options.icon_shield"
+            },
+            {
+              "value": "spark",
+              "label": "t:options.icon_spark"
+            },
+            {
+              "value": "truck",
+              "label": "t:options.icon_truck"
+            },
+            {
+              "value": "gift",
+              "label": "t:options.icon_gift"
+            },
+            {
+              "value": "tag",
+              "label": "t:options.icon_tag"
+            }
+          ],
+          "default": "bolt"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.heading"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:labels.text"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:labels.collection",
+          "info": "t:info.home_auto_collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:labels.link_override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_setups",
+      "blocks": [
+        {
+          "type": "setup",
+          "settings": {
+            "icon": "cube",
+            "title": "Home office",
+            "text": "Screens, keyboards and audio for long days at the desk."
+          }
+        },
+        {
+          "type": "setup",
+          "settings": {
+            "icon": "globe",
+            "title": "On the move",
+            "text": "Light, charged and ready for travel."
+          }
+        },
+        {
+          "type": "setup",
+          "settings": {
+            "icon": "bolt",
+            "title": "Play and stream",
+            "text": "Low latency gear for games and video."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

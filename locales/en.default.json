@@ -1,0 +1,780 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "announcements": "Announcements",
+    "back": "Back",
+    "close": "Close",
+    "error": "Something went wrong. Please try again.",
+    "new_window": "opens in a new window",
+    "pause_video": "Pause background video",
+    "per": "per",
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}",
+      "collection": "{{ title }} at {{ shop }}: {{ count }} products with full specs, prices and delivery details.",
+      "blog": "{{ title }} from {{ shop }}: buying guides, setup notes and plain answers about the gear we sell.",
+      "collections": "All collections at {{ shop }}, with item counts and starting prices.",
+      "search": "Search {{ shop }} by product, brand or spec.",
+      "search_results": "Results for \"{{ terms }}\" at {{ shop }}.",
+      "cart": "Your cart at {{ shop }}: review items, delivery and totals before checkout.",
+      "policy": "{{ title }} for orders at {{ shop }}.",
+      "not_found": "This page is not at {{ shop }}. Search the store or start from the home page.",
+      "default": "{{ shop }}: tested gadgets with honest specs, clear prices and real support."
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{ number }}"
+    },
+    "pause_announcements": "Pause announcements",
+    "close_announcements": "Close announcements",
+    "slider": {
+      "previous": "Scroll back: {{ label }}",
+      "next": "Scroll forward: {{ label }}"
+    },
+    "document": "Document",
+    "updated": "Updated",
+    "contents": "Contents",
+    "figure": "Fig. {{ number }}"
+  },
+  "header": {
+    "shop": "Shop",
+    "primary_nav": "Primary",
+    "quick_nav": "Quick links",
+    "search": "Search",
+    "collections": "Collections",
+    "view_all_plain": "View all",
+    "secondary_nav": "More links",
+    "search_bar": "Search products, brands, specs",
+    "ref": "Spec sheet",
+    "cart": "Cart",
+    "menu": "Menu"
+  },
+  "localization": {
+    "country_label": "Country/region",
+    "language_label": "Language"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the store",
+    "placeholder": "Search products",
+    "submit": "Search",
+    "suggestions": "Search suggestions",
+    "results_for": "Results for \"{{ terms }}\"",
+    "view_all": "See all results for \"{{ terms }}\"",
+    "page": "Page",
+    "results_count": {
+      "one": "{{ count }} suggestion",
+      "other": "{{ count }} suggestions"
+    },
+    "page_heading": "What are you looking for?",
+    "tabs_label": "Result types",
+    "tab_all": "All",
+    "tab_products": "Products",
+    "tab_articles": "Articles",
+    "tab_pages": "Pages",
+    "matching_collections": "Matching collections",
+    "no_results_title": "Nothing found for \"{{ terms }}\"",
+    "no_results_hint": "Check the spelling, try a model number or a brand, or pick one of the searches below.",
+    "you_may_like": "You may like",
+    "popular": "Popular searches",
+    "recent": "Recent searches",
+    "recent_clear": "Clear",
+    "new_in": "New in",
+    "result_total": {
+      "one": "{{ count }} result",
+      "other": "{{ count }} results"
+    },
+    "hint": "Tip: search by model number, brand or product type.",
+    "popular_terms": "Headphones, Chargers, Smartwatch, Speakers, Cables"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "unavailable_short": "out of stock",
+    "new": "New",
+    "view_details": "View full details",
+    "placeholder_title": "Your product",
+    "placeholder_help": "Choose a product in the theme editor to show it here.",
+    "sizes_label": "Sizes in stock:",
+    "colours_count": {
+      "one": "{{ count }} colour",
+      "other": "{{ count }} colours"
+    },
+    "tax_included": "Tax included.",
+    "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+    "purchase_options": "Purchase options",
+    "one_time": "One-time purchase",
+    "quantity": "Quantity",
+    "quantity_down": "Decrease quantity",
+    "quantity_up": "Increase quantity",
+    "price": {
+      "regular": "Regular price",
+      "sale": "Sale price",
+      "unit": "Unit price",
+      "from": "From {{ price }}"
+    },
+    "media": {
+      "gallery": "Product images",
+      "play_video": "Play video",
+      "load_model": "Load 3D model",
+      "view_in_space": "View in your space",
+      "zoom": "Open larger image",
+      "previous": "Previous image",
+      "next": "Next image",
+      "thumbnails": "Choose an image",
+      "show": "Show image {{ index }}"
+    },
+    "pickup": {
+      "available_at_html": "Pickup available at <strong>{{ location }}</strong>",
+      "unavailable_at_html": "Pickup currently unavailable at <strong>{{ location }}</strong>",
+      "view_stores": "Check other stores",
+      "ready": "Ready for pickup:",
+      "not_ready": "Not available for pickup right now"
+    },
+    "tabs": {
+      "shipping_policy": "Shipping policy",
+      "refund_policy": "Returns and refunds policy",
+      "shipping_default_html": "<p>International delivery is $49 to the countries offered at checkout, tracked from our desk to your door.</p><p>To send something back, ask us for a free return label within 30 days of delivery. The item needs to be complete and undamaged.</p>"
+    },
+    "show_colour": "Show {{ colour }}",
+    "colour_map": "noir:black,blanc:white,gris:grey,vert:green,rouge:red,bleu:blue,marine:navy,rose:pink,jaune:yellow,beige:beige,marron:brown,violet:purple,doré:gold,argenté:silver,crème:cream,negro:black,blanco:white,gris:grey,verde:green,rojo:red,azul:blue,marino:navy,rosa:pink,amarillo:yellow,marrón:brown,morado:purple,dorado:gold,plateado:silver,crema:cream,schwarz:black,weiß:white,weiss:white,grau:grey,grün:green,rot:red,blau:blue,marineblau:navy,gelb:yellow,braun:brown,lila:purple,golden:gold,silbern:silver",
+    "option_names": {
+      "colour": "Color,Colour,Couleur,Farbe,Colore,Kleur,Kolor,Renk,Cor",
+      "size": "Size,Taille,Größe,Talla,Taglia,Maat,Rozmiar,Beden,Tamanho"
+    },
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "stock": {
+      "in_stock": "In stock",
+      "backorder": "Available to order",
+      "low": {
+        "one": "Only {{ count }} left",
+        "other": "Only {{ count }} left"
+      },
+      "dispatch_label": "Dispatch",
+      "dispatch": "Orders before 2 pm leave the same working day",
+      "delivery_label": "Delivery",
+      "delivery": "US $8, free from $70, express $15",
+      "returns_label": "Returns",
+      "returns": "30 days, free return label",
+      "warranty_label": "Warranty"
+    },
+    "specs": {
+      "brand": "Brand",
+      "sku": "SKU",
+      "type": "Type",
+      "weight": "Weight",
+      "barcode": "Barcode",
+      "show_all": "Show all {{ count }} specs",
+      "show_less": "Show fewer specs"
+    },
+    "warranty": {
+      "support": "Support",
+      "contact": "Contact support",
+      "returns": "Returns",
+      "returns_link": "Read the returns policy"
+    },
+    "sheet": {
+      "nav": "Product details"
+    },
+    "compare": {
+      "toggle": "Compare",
+      "added": "Added to compare.",
+      "removed": "Removed from compare.",
+      "full": "You can compare up to 3 products. Remove one first.",
+      "remove": "Remove {{ title }} from compare",
+      "in_list": "Added",
+      "price": "Price",
+      "missing": "-",
+      "tray": "Products to compare",
+      "open": "Compare now",
+      "clear": "Clear",
+      "title": "Compare products",
+      "differences": "Show differences only",
+      "empty": "Add at least two products to compare them."
+    },
+    "gift_card": {
+      "delivery": "Sent by email, ready to use straight away"
+    },
+    "badge_sale": "Sale"
+  },
+  "collections": {
+    "eyebrow": "Collection",
+    "all_title": "Collections",
+    "filter": "Filter",
+    "sort_by": "Sort by",
+    "from": "From",
+    "to": "To",
+    "clear_all": "Clear all",
+    "remove_filter": "Remove filter",
+    "show_results": "Show results",
+    "shop_by_colour": "Shop by colour",
+    "colours_in": "Colours in {{ collection }}",
+    "empty": "No products match these filters.",
+    "view_all": "View all",
+    "placeholder_title": "Your collection",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "showing": "Showing {{ shown }} of {{ total }}",
+    "load_more": "Load more",
+    "show": "Show",
+    "per_page": "{{ number }} per page",
+    "readout_items": "Items",
+    "readout_brands": "Brands",
+    "readout_from": "From",
+    "index_eyebrow": {
+      "one": "{{ count }} collection",
+      "other": "{{ count }} collections"
+    },
+    "index_ref": "Index of categories",
+    "col_no": "No.",
+    "col_image": "Image",
+    "col_name": "Category",
+    "col_items": "Items",
+    "col_from": "From",
+    "from_price": "From {{ price }}"
+  },
+  "cart": {
+    "title": "Cart",
+    "title_with_count": {
+      "one": "Cart, {{ count }} item",
+      "other": "Cart, {{ count }} items"
+    },
+    "added": "Added to your cart",
+    "empty": "Your cart is empty",
+    "continue": "Continue shopping",
+    "remove": "Remove",
+    "quantity_for": "Quantity for {{ title }}",
+    "note": "Order note",
+    "subtotal": "Subtotal",
+    "duties_taxes_included": "Duties and taxes included. Shipping calculated at checkout.",
+    "taxes_included": "Taxes included. Shipping calculated at checkout.",
+    "taxes_at_checkout": "Taxes and shipping calculated at checkout.",
+    "checkout": "Check out",
+    "update": "Update cart",
+    "view": "View cart",
+    "items_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "summary": "Order summary",
+    "items": "Items",
+    "shipping_remaining": "Add {{ amount }} more for free delivery",
+    "shipping_unlocked": "Free delivery unlocked for this order",
+    "assurance": "Secure, encrypted checkout",
+    "suggestions": "Popular gear to start with",
+    "sku": "SKU",
+    "bom": "Bill of materials",
+    "col_item": "Item",
+    "col_qty": "Quantity",
+    "col_total": "Line total",
+    "each": "{{ price }} each",
+    "gauge_label": "Free delivery"
+  },
+  "sections": {
+    "home": {
+      "in_stock": "In stock",
+      "sold_out": "Sold out",
+      "not_listed": "Not listed",
+      "specification": "Specification",
+      "top_pick": "Top pick",
+      "showing": "{{ shown }} of {{ total }}"
+    }
+  },
+  "newsletter": {
+    "label": "Email address",
+    "button": "Sign up",
+    "success": "Thanks for signing up."
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number",
+    "message": "Message",
+    "send": "Send",
+    "success": "Thanks for writing to us. We will get back to you as soon as we can.",
+    "title": "Contact form",
+    "order": "Order number",
+    "topic": "Topic",
+    "consent": "Consent",
+    "consent_yes": "Yes",
+    "consent_default": "I agree that my details are used to answer this message.",
+    "error_heading": "Please check the form:",
+    "required_note": "Fields marked * are required.",
+    "info_label": "Other ways to reach us",
+    "hours": "Opening hours",
+    "address": "Address",
+    "desk": "Support desk",
+    "device": "Device or model number",
+    "checklist_title": "Helpful to include",
+    "checklist_order": "Your order number",
+    "checklist_model": "The device or model number",
+    "checklist_issue": "What happens, and since when"
+  },
+  "blogs": {
+    "all": "All",
+    "tags": "Topics",
+    "empty": "No posts yet.",
+    "comments": {
+      "title": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      },
+      "leave": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "post": "Post comment",
+      "posted": "Your comment was posted.",
+      "moderated": "Thanks. Your comment will appear once it is approved.",
+      "moderation_note": "Comments are checked before they are published."
+    },
+    "read_time": "{{ minutes }} min read",
+    "more_posts": "More posts",
+    "previous": "Previous post",
+    "next": "Next post",
+    "tag_names": {
+      "audio": "Audio",
+      "buying_guide": "Buying guide",
+      "charging": "Charging",
+      "explainer": "Explainer",
+      "desk_setup": "Desk setup",
+      "checklist": "Checklist",
+      "wearables": "Wearables"
+    },
+    "notes_count": {
+      "one": "{{ count }} note",
+      "other": "{{ count }} notes"
+    },
+    "note_number": "Note {{ number }}"
+  },
+  "footer": {
+    "credit": "Theme by ZeronKit",
+    "payment_methods": "Payment methods",
+    "policies": "Policies",
+    "store_label": "Store",
+    "currency_label": "Currency",
+    "language_label": "Language",
+    "year_label": "Year",
+    "sheet": "Sheet {{ number }}"
+  },
+  "social": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "facebook": "Facebook",
+    "pinterest": "Pinterest",
+    "youtube": "YouTube",
+    "snapchat": "Snapchat",
+    "twitter": "X"
+  },
+  "not_found": {
+    "title": "This page is not here",
+    "text": "The link may be old or the page may have moved. Try a search instead.",
+    "collections": "Popular collections",
+    "tag": "SIZE: LOST",
+    "code": "Error 404",
+    "no_signal": "NO SIGNAL",
+    "status_label": "Status",
+    "status": "No page at this address",
+    "path_label": "Address",
+    "next_label": "Next step",
+    "next": "Search the store or open the catalogue"
+  },
+  "password": {
+    "opening_soon": "Opening soon",
+    "newsletter": "Leave your email to hear when we open.",
+    "enter": "Enter with password",
+    "label": "Password",
+    "submit": "Enter",
+    "owner_html": "Are you the store owner? <a href=\"{{ link }}\">Log in here</a>",
+    "powered_by_html": "This shop will be powered by {{ shopify }}",
+    "status": "Sealed for calibration",
+    "ref": "Unit status"
+  },
+  "gift_card": {
+    "title": "Your {{ value }} gift card for {{ shop }}",
+    "heading": "Your gift card",
+    "initial_value": "Original value {{ value }}",
+    "expired": "Expired or disabled",
+    "expires_on": "Expires on {{ date }}",
+    "code_label": "Gift card code",
+    "copy": "Copy code",
+    "copied": "Code copied",
+    "qr_label": "QR code for this gift card",
+    "apple_wallet": "Add to Apple Wallet",
+    "shop": "Start shopping",
+    "print": "Print"
+  },
+  "kj": {
+    "d": {
+      "button": {
+        "label": "Shop the collection"
+      },
+      "heading": {
+        "heading_html": "Built for the way you work"
+      },
+      "text": {
+        "text_html": "<p>Pick a device, then add the cables and chargers that go with it.</p>"
+      },
+      "announcement": {
+        "message_text_html": "Free 30-day returns"
+      },
+      "collection_list": {
+        "heading": "Shop by category"
+      },
+      "contact_form": {
+        "eyebrow": "Support desk",
+        "heading": "Talk to support",
+        "intro_html": "<p>Questions about an order, a device or a return? Send us a message and we will reply by email.</p>",
+        "button_label": "Send message",
+        "success_message": "Thanks for your message. We will get back to you within one working day.",
+        "desk_label": "Support desk",
+        "info_hours_html": "<p>Monday to Friday, 9:00 to 17:00</p>",
+        "name_label": "Name",
+        "email_label": "Email",
+        "phone_label": "Phone number",
+        "order_label": "Order number",
+        "order_placeholder": "#1001",
+        "device_label": "Device or model number",
+        "device_placeholder": "For example Arc ANC headphones",
+        "topic_label": "Topic",
+        "topic_options": "Order status, Technical help, Warranty or repair, Returns, Other",
+        "topic_placeholder": "Choose a topic",
+        "message_label": "Message",
+        "consent_text_html": "I agree that my details are used to answer this message."
+      },
+      "featured_collection": {
+        "heading": "Bestsellers"
+      },
+      "featured_product": {
+        "eyebrow": "Spotlight"
+      },
+      "footer": {
+        "brand_text_html": "<p>Tested gadgets, honest specs and support that picks up.</p>",
+        "perk_title": "Warranty up to 2 years",
+        "perk_text_html": "Repair or replacement, handled by us.",
+        "menu_heading": "Help",
+        "text_heading": "About us",
+        "text_text_html": "<p>Tell shoppers how you test your gear and who answers their questions.</p>",
+        "newsletter_heading": "Release notes",
+        "newsletter_text_html": "<p>Launches, restocks and price drops. One short email when there is news.</p>"
+      },
+      "header": {
+        "navigator_label": "Shop"
+      },
+      "hero": {
+        "frame_label": "Model 01"
+      },
+      "home_anatomy": {
+        "eyebrow": "Inside the build",
+        "heading": "Every detail, explained",
+        "text_html": "<p>The parts that make a device worth buying, labelled on the device itself.</p>",
+        "button_label": "View the product",
+        "callout_title": "USB-C port",
+        "callout_text": "Fast charging and data on one cable."
+      },
+      "home_console": {
+        "eyebrow": "Orders before 2 pm ship today",
+        "heading": "Gear that just works",
+        "text_html": "<p>Tested devices, full spec sheets and honest prices. Pick what fits your setup.</p>",
+        "button_label": "Shop all devices",
+        "button_2_label": "Browse categories",
+        "stage_label": "Model 01",
+        "readout_value": "30 h",
+        "readout_label": "Battery"
+      },
+      "home_dock": {
+        "eyebrow": "Categories",
+        "heading": "Find your device"
+      },
+      "home_rail": {
+        "eyebrow": "Just landed",
+        "heading": "New in"
+      },
+      "home_setups": {
+        "eyebrow": "Shop by setup",
+        "heading": "What are you building?",
+        "text_html": "<p>Start from how you work or play, then pick the gear.</p>",
+        "setup_title": "Home office",
+        "setup_text": "Keyboards, stands and audio for long days at the desk."
+      },
+      "home_signup": {
+        "eyebrow": "Release notes",
+        "heading": "Launches and restocks, first",
+        "text_html": "<p>New devices, back in stock alerts and price drops. One short email when there is news.</p>",
+        "note": "No spam. Unsubscribe any time."
+      },
+      "home_spec_table": {
+        "eyebrow": "Side by side",
+        "heading": "Compare the specs",
+        "text_html": "<p>The numbers that matter, in one table.</p>",
+        "note": "Specs come from each product. A dash means the spec does not apply.",
+        "row_label": "Battery"
+      },
+      "home_spotlight": {
+        "eyebrow": "On the bench",
+        "spec_label": "Battery"
+      },
+      "main_blog": {
+        "eyebrow": "Notes from the bench"
+      },
+      "main_cart": {
+        "suggestions_heading": "Popular gear to start with"
+      },
+      "main_product": {
+        "stock_note": "Orders before 2 pm ship the same working day.",
+        "key_features_heading": "Key features",
+        "key_features_feature_1_title": "All-day battery",
+        "key_features_feature_1_text": "Hours of use on a single charge.",
+        "key_features_feature_2_title": "Fast charging",
+        "key_features_feature_2_text": "A short top-up gets you going again.",
+        "key_features_feature_3_title": "Wireless",
+        "key_features_feature_3_text": "Pairs in seconds with phones and laptops.",
+        "key_features_feature_4_title": "Built to last",
+        "key_features_feature_4_text": "Tested for daily use, backed by warranty.",
+        "description_heading": "Overview",
+        "specs_heading": "Specifications",
+        "in_box_heading": "In the box",
+        "in_box_items": "The device\nUSB-C charging cable\nQuick start guide",
+        "warranty_heading": "Warranty and support",
+        "warranty_warranty_title": "Warranty",
+        "warranty_warranty_text_html": "<p>Free repair or replacement for faults that are not caused by damage or misuse.</p>",
+        "warranty_support_text_html": "<p>Setup help from real people, usually within one working day.</p>",
+        "collapsible_heading": "Shipping and returns",
+        "complementary_heading": "Pairs well with",
+        "text_text_html": "Not sure it fits your setup? Ask us before you order."
+      },
+      "newsletter": {
+        "heading": "First to know",
+        "text_html": "<p>Hear about launches and restocks. No spam, unsubscribe any time.</p>"
+      },
+      "product_recommendations": {
+        "eyebrow": "Same bench",
+        "heading": "Works with"
+      }
+    },
+    "s": {
+      "console": {
+        "r1": {
+          "value": "2 yr",
+          "label": "Warranty, up to"
+        },
+        "r2": {
+          "value": "30 days",
+          "label": "Returns"
+        },
+        "r3": {
+          "value": "Same day",
+          "label": "Dispatch"
+        },
+        "r4": {
+          "value": "$70",
+          "label": "Free delivery from"
+        }
+      },
+      "anatomy": {
+        "a1": {
+          "title": "Controls",
+          "text": "Physical buttons you can find without looking."
+        },
+        "a2": {
+          "title": "Battery",
+          "text": "All-day power with fast top-ups."
+        },
+        "a3": {
+          "title": "USB-C port",
+          "text": "Charge and connect with one cable."
+        }
+      },
+      "compare": {
+        "s1": {
+          "label": "Price"
+        },
+        "s2": {
+          "label": "Battery"
+        },
+        "s3": {
+          "label": "Connectivity"
+        },
+        "s4": {
+          "label": "Brand"
+        },
+        "s5": {
+          "label": "Weight"
+        },
+        "s6": {
+          "label": "Availability"
+        }
+      },
+      "promo": {
+        "eyebrow": {
+          "text_html": "<p>Covered</p>"
+        },
+        "heading": {
+          "heading_html": "Up to two years of warranty on every device"
+        },
+        "text": {
+          "text_html": "<p>If it stops working, we repair or replace it. The period for each product is on its spec sheet.</p>"
+        },
+        "button": {
+          "label": "Read the warranty terms"
+        }
+      },
+      "setups": {
+        "u1": {
+          "title": "Home office",
+          "text": "Keyboards, stands and audio for long days at the desk."
+        },
+        "u2": {
+          "title": "On the move",
+          "text": "Light, charged and ready for travel."
+        },
+        "u3": {
+          "title": "Create and record",
+          "text": "Tripods, lights and bags for photo and video."
+        }
+      },
+      "spotlight": {
+        "p1": {
+          "label": "Battery"
+        },
+        "p2": {
+          "label": "Connectivity"
+        },
+        "p3": {
+          "label": "Weight"
+        },
+        "p4": {
+          "label": "Stock"
+        }
+      },
+      "best": {
+        "eyebrow": "Browse",
+        "heading": "More to explore"
+      },
+      "main": {
+        "features": {
+          "heading": "Key features"
+        },
+        "box": {
+          "heading": "In the box"
+        }
+      },
+      "page_head": {
+        "eyebrow": "Help and support"
+      },
+      "footer": {
+        "menu_1": {
+          "heading": "Shop"
+        },
+        "menu_2": {
+          "heading": "Help"
+        },
+        "newsletter_1": {
+          "heading": "Release notes"
+        },
+        "perk_1": {
+          "title": "Warranty up to 2 years",
+          "text_html": "Repair or replacement, handled by us."
+        },
+        "perk_2": {
+          "title": "Tracked delivery",
+          "text_html": "Orders before 2 pm leave the same day."
+        },
+        "perk_3": {
+          "title": "30-day returns",
+          "text_html": "Changed your mind? Send it back."
+        },
+        "perk_4": {
+          "title": "Real tech support",
+          "text_html": "Setup help from people who know the gear."
+        }
+      },
+      "announcement": {
+        "message_1": {
+          "text_html": "Free US delivery over <bdi>$70</bdi>"
+        },
+        "message_2": {
+          "text_html": "Warranty up to 2 years"
+        },
+        "message_3": {
+          "text_html": "Free 30-day returns"
+        }
+      }
+    },
+    "sheet": {
+      "caption": "{{ name }}: parts compared by spec",
+      "col_image": "Photo",
+      "col_part": "Part",
+      "col_price": "Price",
+      "col_buy": "Buy",
+      "sort_az": "sort by name, A to Z",
+      "sort_za": "sort by name, Z to A",
+      "sort_low": "sort by price, low to high",
+      "sort_high": "sort by price, high to low",
+      "add": "Add",
+      "option_for": "Option for {{ title }}",
+      "view": "View",
+      "view_table": "Table",
+      "view_cards": "Cards",
+      "fig": "Fig.",
+      "sheet_of": "Sheet {{ current }} of {{ total }}",
+      "rank": "Rank"
+    },
+    "cols": {
+      "connectivity": "Connectivity",
+      "battery": "Battery",
+      "warranty": "Warranty",
+      "weight": "Weight",
+      "type": "Type",
+      "vendor": "Brand",
+      "sku": "SKU",
+      "key": "Key spec"
+    },
+    "find": {
+      "none": "0 results for “{{ terms }}”",
+      "try": "Try:",
+      "types": "Result type",
+      "caption": "Parts matching “{{ terms }}”",
+      "log_title": "Articles and pages",
+      "article": "Article",
+      "best": "Best sellers",
+      "start": "Parts to start with",
+      "no": "No."
+    },
+    "panel": {
+      "readout": "Readout",
+      "in_box": {
+        "one": "part in the box",
+        "other": "parts in the box"
+      },
+      "all_specs": "All specifications",
+      "jump": "Sheet contents"
+    },
+    "log": {
+      "added": "Added",
+      "caption": "{{ title }}: release log"
+    },
+    "blog": {
+      "latest": "Latest",
+      "date": "Date",
+      "topic": "Topic",
+      "read": "Read time",
+      "read_more": "Read",
+      "years": "Years"
+    },
+    "docu": {
+      "contents": "Contents",
+      "author": "Author",
+      "sections": "Sections",
+      "products": "Products in this article"
+    }
+  }
+}

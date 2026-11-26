@@ -1,0 +1,67 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="oh-section oh-collections-index kj-index color-{{ section.settings.color_scheme }}">
+  <div class="oh-wrap">
+    <header class="kj-doc-head">
+      <p class="kj-doc-head__ref oh-spec-label">{{ 'collections.index_ref' | t }}</p>
+      <h1 class="oh-h1 kj-doc-head__title">{{ 'collections.all_title' | t }}</h1>
+      <p class="kj-doc-head__meta oh-spec-label">{{ 'collections.index_eyebrow' | t: count: collections.size }}</p>
+    </header>
+    {%- paginate collections by 24 -%}
+      <div class="kj-index__table" role="table" aria-label="{{ 'collections.all_title' | t }}">
+        <div class="kj-index__row kj-index__row--head" role="row">
+          <span role="columnheader" class="kj-index__no">{{ 'collections.col_no' | t }}</span>
+          <span role="columnheader" class="kj-index__thumb"><span class="oh-visually-hidden">{{ 'collections.col_image' | t }}</span></span>
+          <span role="columnheader" class="kj-index__name">{{ 'collections.col_name' | t }}</span>
+          <span role="columnheader" class="kj-index__count">{{ 'collections.col_items' | t }}</span>
+          <span role="columnheader" class="kj-index__from">{{ 'collections.col_from' | t }}</span>
+        </div>
+        {%- assign row = 0 -%}
+        {%- for collection in collections -%}
+          {%- if collection.all_products_count == 0 -%}{%- continue -%}{%- endif -%}
+          {%- assign row = row | plus: 1 -%}
+          {%- liquid
+            assign card_image = collection.featured_image
+            if card_image == blank
+              assign card_image = collection.products.first.featured_media.preview_image
+            endif
+          -%}
+          <div class="kj-index__row" role="row">
+            <span role="cell" class="kj-index__no">{% if row < 10 %}0{% endif %}{{ row }}</span>
+            <span role="cell" class="kj-index__thumb">
+              {%- if card_image -%}{% render 'image', image: card_image, sizes: '96px', max: 300, alt: '' %}{%- endif -%}
+            </span>
+            <span role="cell" class="kj-index__name">
+              <a class="kj-index__link" href="{{ collection.url }}">{{ collection.title | escape }}</a>
+              {%- if collection.description != blank -%}<span class="kj-index__desc">{{ collection.description | strip_html | truncatewords: 16 }}</span>{%- endif -%}
+            </span>
+            <span role="cell" class="kj-index__count">{{ 'collections.product_count' | t: count: collection.all_products_count }}</span>
+            {%- liquid
+              assign kj_min = collection.products.first.price_min
+              for kp in collection.products limit: 50
+                if kp.price_min < kj_min
+                  assign kj_min = kp.price_min
+                endif
+              endfor
+              assign kj_from = kj_min | money
+            -%}
+            <span role="cell" class="kj-index__from">{{ 'collections.from_price' | t: price: kj_from }}{% render 'icon', name: 'arrow' %}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.collections_list",
+  "class": "oh-shopify-section",
+  "enabled_on": { "templates": ["list-collections"] },
+  "settings": [
+    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 5, "step": 1, "default": 3 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

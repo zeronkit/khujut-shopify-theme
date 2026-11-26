@@ -1,0 +1,31 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Params: id (unique), predictive (boolean), value (optional current terms)
+{%- endcomment -%}
+<form action="{{ routes.search_url }}" method="get" role="search" class="oh-search-form">
+  <label class="oh-visually-hidden" for="{{ id }}">{{ 'search.label' | t }}</label>
+  {%- if predictive -%}<oh-predictive-search class="oh-predictive" data-url="{{ routes.predictive_search_url }}">{%- endif -%}
+  <div class="oh-search-form__field">
+    <input
+      class="oh-input oh-search-form__input"
+      type="search"
+      id="{{ id }}"
+      name="q"
+      value="{{ value | escape }}"
+      placeholder="{{ 'search.placeholder' | t }}"
+      autocomplete="off"
+      {% if predictive %}
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="{{ id }}-results"
+        aria-autocomplete="list"
+      {% endif %}
+    >
+    <input type="hidden" name="options[prefix]" value="last">
+    <button type="submit" class="oh-icon-button" aria-label="{{ 'search.submit' | t }}">{% render 'icon', name: 'search' %}</button>
+  </div>
+  {%- if predictive -%}
+      <div class="oh-predictive__results" id="{{ id }}-results" data-oh-results hidden></div>
+    </oh-predictive-search>
+  {%- endif -%}
+</form>

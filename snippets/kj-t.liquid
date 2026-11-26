@@ -1,0 +1,45 @@
+{%- comment -%}
+  Section and block text in the page language. Merchant text always wins. Without it the text comes from
+  the locale files: first the key for this section instance (kj.s.<section key>.<setting>), then the theme
+  default (kj.d.<default>). Keys for rich text end in _html.
+  Instance key: kj.s.<section key>.[<block id>.]<setting>. Default key: kj.d.<file>.[<block type>_]<setting>.
+  Usage: {%- capture kj_heading -%}{% render 'kj-t', value: section.settings.heading, sid: section.id, key: 'heading', def: 'hero' %}{%- endcapture -%}
+  Blocks add bid: block.id and, inside a section file, bt: block.type.
+{%- endcomment -%}
+{%- liquid
+  if value != blank
+    echo value
+  else
+    assign kj_sk = sid | split: '__' | last | replace: '-', '_'
+    assign kj_path = key
+    if bid != blank
+      assign kj_path = bid | split: '__' | last | replace: '-', '_' | append: '.' | append: key
+    endif
+    assign kj_key = 'kj.s.' | append: kj_sk | append: '.' | append: kj_path
+    if html
+      assign kj_key = kj_key | append: '_html'
+    endif
+    assign kj_out = kj_key | t
+    if kj_out contains 'ranslation missing' or kj_out contains 'kj.s.'
+      assign kj_out = ''
+      if def != blank
+        assign kj_key = 'kj.d.' | append: def | append: '.'
+        if bt != blank
+          assign kj_key = kj_key | append: bt | append: '_'
+        endif
+        assign kj_key = kj_key | append: key
+        if html
+          assign kj_key = kj_key | append: '_html'
+        endif
+        assign kj_out = kj_key | t
+        if kj_out contains 'ranslation missing' or kj_out contains 'kj.d.'
+          assign kj_out = ''
+        endif
+      endif
+    endif
+    unless html
+      assign kj_out = kj_out | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&'
+    endunless
+    echo kj_out
+  endif
+-%}

@@ -1,0 +1,32 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  A small Add to cart form: an option list when the product has variants, then Add. Works without JavaScript;
+  theme.js sends it in the background and opens the cart drawer.
+  Params: product, uid (unique on the page)
+{%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+<form method="post" action="{{ routes.cart_add_url }}" class="kj-add" data-kj-add accept-charset="UTF-8">
+  <input type="hidden" name="form_type" value="product">
+  <input type="hidden" name="utf8" value="✓">
+  <input type="hidden" name="quantity" value="1">
+  {%- if product.has_only_default_variant -%}
+    <input type="hidden" name="id" value="{{ v.id }}">
+  {%- else -%}
+    <label class="oh-visually-hidden" for="{{ uid }}-id">{{ 'kj.sheet.option_for' | t: title: product.title }}</label>
+    <div class="oh-select kj-add__pick">
+      <select id="{{ uid }}-id" name="id">
+        {%- for variant in product.variants limit: 50 -%}
+          <option value="{{ variant.id }}"{% if variant.id == v.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>
+            {{- variant.title | escape }}{% unless variant.available %} ({{ 'products.sold_out' | t }}){% endunless -%}
+          </option>
+        {%- endfor -%}
+      </select>
+      {% render 'icon', name: 'down' %}
+    </div>
+  {%- endif -%}
+  <button type="submit" class="oh-button kj-add__go"{% unless product.available %} disabled{% endunless %}>
+    {%- if product.available -%}{{ 'kj.sheet.add' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+    <span class="oh-visually-hidden"> {{ product.title | escape }}</span>
+  </button>
+  <p class="kj-add__msg" role="status" data-kj-add-msg hidden></p>
+</form>

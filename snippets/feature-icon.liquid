@@ -1,0 +1,71 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Device feature icons for the product page.
+  Params: name (an icon name, or 'auto' to pick one from text), text (used with 'auto')
+  Names that are not drawn here fall back to snippets/icon.liquid (shield, chat, bolt, truck, return, spark, gift, tag).
+{%- endcomment -%}
+{%- liquid
+  assign icon_name = name | default: 'auto'
+  if icon_name == 'auto'
+    assign words = text | downcase
+    assign icon_name = 'spark'
+    if words contains 'battery' or words contains 'hour' or words contains 'بطارية' or words contains 'ساعة'
+      assign icon_name = 'battery'
+    elsif words contains 'charg' or words contains 'power' or words contains 'watt' or words contains 'شحن' or words contains 'واط'
+      assign icon_name = 'bolt'
+    elsif words contains 'bluetooth' or words contains 'wireless'
+      assign icon_name = 'bluetooth'
+    elsif words contains 'wi-fi' or words contains 'wifi' or words contains 'network' or words contains '5g'
+      assign icon_name = 'wifi'
+    elsif words contains 'water' or words contains 'ماء' or words contains 'ip6' or words contains 'splash' or words contains 'dust'
+      assign icon_name = 'water'
+    elsif words contains 'display' or words contains 'screen' or words contains 'oled' or words contains 'resolution'
+      assign icon_name = 'display'
+    elsif words contains 'chip' or words contains 'processor' or words contains 'cpu' or words contains 'memory' or words contains 'storage'
+      assign icon_name = 'chip'
+    elsif words contains 'camera' or words contains 'كاميرا' or words contains 'lens' or words contains 'photo' or words contains 'video'
+      assign icon_name = 'camera'
+    elsif words contains 'sound' or words contains 'audio' or words contains 'صوت' or words contains 'ضوضاء' or words contains 'noise' or words contains 'speaker' or words contains 'mic'
+      assign icon_name = 'audio'
+    elsif words contains 'weigh' or words contains 'light' or words contains 'gram' or words contains 'وزن' or words contains 'خفيف'
+      assign icon_name = 'weight'
+    elsif words contains 'usb' or words contains 'cable' or words contains 'port' or words contains 'كابل' or words contains 'منفذ'
+      assign icon_name = 'cable'
+    elsif words contains 'warranty' or words contains 'ضمان' or words contains 'secure' or words contains 'protect'
+      assign icon_name = 'shield'
+    endif
+  endif
+-%}
+{%- case icon_name -%}
+  {%- when 'battery', 'bluetooth', 'wifi', 'water', 'display', 'chip', 'camera', 'audio', 'weight', 'cable', 'compare', 'box' -%}
+    <svg class="oh-icon oh-icon--{{ icon_name }}" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      {%- case icon_name -%}
+        {%- when 'battery' -%}
+          <rect x="2.5" y="7" width="17" height="10" rx="2"/><path d="M21.5 10.5v3M6 10v4M9.5 10v4M13 10v4"/>
+        {%- when 'bluetooth' -%}
+          <path d="M7 7.5l10 9-5 4.5v-18l5 4.5-10 9"/>
+        {%- when 'wifi' -%}
+          <path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/>
+        {%- when 'water' -%}
+          <path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/>
+        {%- when 'display' -%}
+          <rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8.5 20.5h7M12 17v3.5"/>
+        {%- when 'chip' -%}
+          <rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>
+        {%- when 'camera' -%}
+          <path d="M3 8h4l1.8-2.5h6.4L17 8h4v11.5H3z"/><circle cx="12" cy="13.5" r="3.5"/>
+        {%- when 'audio' -%}
+          <path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.2"/><rect x="17" y="14" width="4" height="6" rx="1.2"/>
+        {%- when 'weight' -%}
+          <path d="M6.5 8.5h11l2.5 12H4z"/><circle cx="12" cy="5.5" r="2.5"/>
+        {%- when 'cable' -%}
+          <path d="M9 3v4M15 3v4M7 7h10v4a5 5 0 0 1-10 0z"/><path d="M12 16v5.5"/>
+        {%- when 'compare' -%}
+          <rect x="3" y="4" width="7.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.2"/><path d="M5.5 9h2.5M5.5 12.5h2.5M16 9h2.5M16 12.5h2.5"/>
+        {%- when 'box' -%}
+          <path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/>
+      {%- endcase -%}
+    </svg>
+  {%- else -%}
+    {% render 'icon', name: icon_name %}
+{%- endcase -%}

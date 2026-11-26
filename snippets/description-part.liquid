@@ -1,0 +1,43 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Splits a product description at its <h3> headings.
+  Params:
+    description: product.description
+    want: 'main' (everything except the moved sections), 'specs', 'box', 'warranty' or 'shipping'
+    moved: comma list of keys that have their own block (used with want: 'main')
+  Heading words decide the key: specification, technical, tech specs -> specs,
+  in the box, included, package -> box, warranty, guarantee -> warranty,
+  shipping, returns, delivery -> shipping.
+{%- endcomment -%}
+{%- liquid
+  assign parts = description | split: '<h3'
+  assign moved_keys = moved | default: '' | split: ','
+  for part in parts
+    if forloop.first
+      if want == 'main'
+        echo part
+      endif
+      continue
+    endif
+    assign heading_html = part | split: '</h3>' | first
+    assign heading = heading_html | split: '>' | last | strip_html | strip | downcase
+    assign key = 'other'
+    if heading contains 'specification' or heading contains 'technical' or heading contains 'tech spec' or heading == 'specs'
+      assign key = 'specs'
+    elsif heading contains 'in the box' or heading contains 'included' or heading contains 'package' or heading contains 'box contents'
+      assign key = 'box'
+    elsif heading contains 'warranty' or heading contains 'guarantee'
+      assign key = 'warranty'
+    elsif heading contains 'shipping' or heading contains 'return' or heading contains 'delivery'
+      assign key = 'shipping'
+    endif
+    if want == 'main'
+      unless moved_keys contains key
+        echo '<h3' | append: part
+      endunless
+    elsif want == key
+      assign body = part | remove_first: heading_html | remove_first: '</h3>'
+      echo body
+    endif
+  endfor
+-%}

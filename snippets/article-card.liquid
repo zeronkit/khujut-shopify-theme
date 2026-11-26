@@ -1,0 +1,63 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Params: article, sizes, feature (wide card for the first post), show_excerpt (default true), number (note number, optional),
+          variant ('spec': a horizontal spec card for the blog list, with a meta grid of Date, Topic and Read time; latest: true marks it)
+  Read time assumes about 200 words a minute.
+{%- endcomment -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 33vw, 100vw'
+  # Words are counted across line breaks too; minutes round up at about 200 words a minute.
+  assign words = article.content | strip_html | newline_to_br | replace: '<br />', ' ' | split: ' ' | compact | size
+  assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1
+-%}
+{%- if variant == 'spec' -%}
+  <article class="kj-post{% if latest %} kj-post--latest{% endif %}">
+    <div class="kj-post__media">
+      {%- if article.image -%}
+        {% render 'image', image: article.image, sizes: '(min-width: 750px) 13rem, 100vw', max: 900, alt: '' %}
+      {%- else -%}
+        <span class="kj-post__blank" aria-hidden="true">{{ number | prepend: '0' | slice: -2, 2 }}</span>
+      {%- endif -%}
+      {%- if latest -%}<span class="kj-post__latest">{{ 'kj.blog.latest' | t }}</span>{%- endif -%}
+    </div>
+    <div class="kj-post__body">
+      <dl class="kj-post__meta">
+        <div class="kj-post__cell"><dt>{{ 'kj.blog.date' | t }}</dt><dd>{{ article.published_at | time_tag: '%Y-%m-%d' }}</dd></div>
+        <div class="kj-post__cell"><dt>{{ 'kj.blog.topic' | t }}</dt><dd>{%- if article.tags.size > 0 -%}{% render 'tag-label', tag: article.tags.first %}{%- else -%}-{%- endif -%}</dd></div>
+        <div class="kj-post__cell"><dt>{{ 'kj.blog.read' | t }}</dt><dd>{{ 'blogs.read_time' | t: minutes: minutes }}</dd></div>
+      </dl>
+      <h2 class="kj-post__title"><a class="kj-post__link" href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+      {%- unless show_excerpt == false -%}
+        <p class="kj-post__ex">{%- if article.excerpt != blank -%}{{ article.excerpt | strip_html | truncatewords: 30 }}{%- else -%}{{ article.content | strip_html | truncatewords: 30 }}{%- endif -%}</p>
+      {%- endunless -%}
+      <span class="kj-post__read" aria-hidden="true">{{ 'kj.blog.read_more' | t }} {% render 'icon', name: 'arrow' %}</span>
+    </div>
+  </article>
+{%- else -%}
+<article class="oh-text-card oh-article-card{% if feature %} oh-article-card--feature{% endif %}">
+  {%- if article.image -%}
+    <div class="oh-article-card__media">
+      {% render 'image', image: article.image, sizes: sizes, max: 1600 %}
+    </div>
+  {%- endif -%}
+  <div class="oh-article-card__body">
+    {%- if number -%}<p class="kj-note__no oh-spec-label">{{ 'blogs.note_number' | t: number: number }}</p>{%- endif -%}
+    <p class="oh-article-card__meta oh-spec-label oh-muted">
+      {{ article.published_at | time_tag: format: 'date' }}
+      <span aria-hidden="true">/</span>
+      {{ 'blogs.read_time' | t: minutes: minutes }}
+    </p>
+    <h3 class="{% if feature %}oh-h3{% else %}oh-h4{% endif %}"><a class="oh-card__link" href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+    {%- unless show_excerpt == false -%}
+      {%- if article.excerpt != blank -%}
+        <div class="oh-small oh-muted">{{ article.excerpt | strip_html | truncatewords: 24 }}</div>
+      {%- else -%}
+        <p class="oh-small oh-muted">{{ article.content | strip_html | truncatewords: 24 }}</p>
+      {%- endif -%}
+    {%- endunless -%}
+    {%- if article.tags.size > 0 -%}
+      <p class="oh-article-card__tag"><span class="oh-badge">{% render 'tag-label', tag: article.tags.first %}</span></p>
+    {%- endif -%}
+  </div>
+</article>
+{%- endif -%}
