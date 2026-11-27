@@ -184,6 +184,7 @@
           {%- endif -%}
           {%- assign shown = paginate.current_offset | plus: collection.products.size -%}
           {% render 'pagination', paginate: paginate, style: section.settings.pagination_style, shown: shown %}
+          {% render 'kj-list-ld', kind: 'collection', items: collection.products, offset: paginate.current_offset %}
         </div>
       </oh-facets>
     {%- endpaginate -%}

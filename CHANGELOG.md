@@ -2,6 +2,29 @@
 
 All notable changes to the Khujut theme by ZeronKit.
 
+## 1.0.1 (2026-11-26)
+
+A patch after the owner's review of all six ZeronKit stores on 26 November 2026. The review found four things missing in every store: a favicon, a share picture on pages without a photo, structured data for lists and posts, and a few phone tap targets under 44 px. The design does not change.
+
+### Added
+
+- **Favicon and home screen icon.** Theme settings > Brand assets > Favicon now gives a 32 px browser icon and a 180 px apple-touch-icon (the image is cropped square). *Why:* the review found no icon in browser tabs or on phone home screens.
+- **Default share image** setting in Theme settings > Brand assets (1200 x 630 px). Every page now has og:image and twitter:image: the page's own image (product, collection, blog post), else the Default share image, else the brand logo. *Why:* links to the home page, About, Contact, FAQ, the policies and the journal were shared without a picture.
+- **Structured data for lists and posts.** Collection pages describe themselves as a CollectionPage with an ItemList of the products shown. The journal is a Blog with its posts. Blog posts use BlogPosting with the author, the dates, the image, the publisher and the blog. Product, BreadcrumbList, Organization and WebSite data stay as they were. *Why:* search engines had no data for collections and the journal, and posts were marked as a plain Article.
+
+### Fixed
+
+- **Tap targets on phones.** Text links in page copy (Shipping and Returns, About), in the store policies and the "Continue shopping" link on the cart page now have a 44 px tap area. The extra area is invisible padding, so the text, the underline and the line spacing do not move. *Why:* the review counted links of 20 px and 15 px height.
+
+### How to update
+
+1. In Online Store > Themes, duplicate your current theme as a backup.
+2. Upload the new zip (Add theme > Upload zip file). It arrives unpublished.
+3. Copy your settings across in the editor, as listed for 1.0.0, and set the two new images:
+   - Theme settings > Brand assets > Favicon: a square image, at least 180 x 180 px.
+   - Theme settings > Brand assets > Default share image: 1200 x 630 px, for pages with no image of their own.
+4. Preview the home, a collection, a product, the journal, a post and the cart in both languages, then publish.
+
 ## 1.0.0 (2026-11-26)
 
 First public release. It includes a second round of fixes from four store reviews. Those reviews found the same problems in several stores and a few problems only in this one. It also gives the theme page layouts of its own: products are rows and columns of specs, panels sit side by side like instruments, and navigation reads like a numbered index.
@@ -83,6 +106,29 @@ First public release. It includes a second round of fixes from four store review
 ---
 
 ## القسم العربي
+
+### الإصدار 1.0.1 (2026-11-26)
+
+إصدار تصحيحي بعد مراجعة المالك لمتاجر ZeronKit الستة في 26 نوفمبر 2026. وجدت المراجعة أربعة أمور ناقصة في كل المتاجر: أيقونة الموقع، وصورة المشاركة في الصفحات التي لا صورة لها، والبيانات المنظمة للقوائم والمقالات، وبعض أهداف اللمس على الهاتف أصغر من 44 بكسل. التصميم لم يتغير.
+
+#### إضافات
+
+- **أيقونة الموقع وأيقونة الشاشة الرئيسية.** إعداد إعدادات القالب > عناصر العلامة التجارية > أيقونة الموقع يعطي الآن أيقونة 32 بكسل للمتصفح وأيقونة apple-touch-icon بمقاس 180 بكسل (تُقص الصورة مربعة). *السبب:* لم تظهر أي أيقونة في تبويبات المتصفح ولا على الشاشة الرئيسية للهاتف.
+- **صورة المشاركة الافتراضية** في إعدادات القالب > عناصر العلامة التجارية (1200 × 630 بكسل). لكل صفحة الآن og:image وtwitter:image: صورة الصفحة نفسها (منتج أو مجموعة أو مقال)، وإلا صورة المشاركة الافتراضية، وإلا شعار العلامة. *السبب:* روابط الصفحة الرئيسية ومن نحن والتواصل والأسئلة الشائعة والسياسات والمدونة كانت تُشارك بلا صورة.
+- **بيانات منظمة للقوائم والمقالات.** صفحات المجموعات من نوع CollectionPage مع ItemList بالمنتجات المعروضة، والمدونة من نوع Blog مع مقالاتها، والمقالات من نوع BlogPosting مع الكاتب والتواريخ والصورة والناشر والمدونة. بيانات المنتج ومسار التنقل والمنظمة والموقع باقية كما هي. *السبب:* لم تكن لمحركات البحث بيانات عن المجموعات والمدونة، وكانت المقالات من نوع Article عام.
+
+#### إصلاحات
+
+- **أهداف اللمس على الهاتف.** روابط النص في الصفحات (الشحن والإرجاع، من نحن) وفي سياسات المتجر ورابط "متابعة التسوق" في صفحة السلة صار لها مساحة لمس 44 بكسل. المساحة الإضافية حشوة غير مرئية، فلا يتحرك النص ولا الخط تحته ولا تباعد الأسطر. *السبب:* وجدت المراجعة روابط بارتفاع 20 و15 بكسل.
+
+#### طريقة التحديث
+
+1. من المتجر الإلكتروني > القوالب، انسخ قالبك الحالي احتياطيًا.
+2. ارفع الملف المضغوط الجديد. يصل القالب غير منشور.
+3. انقل إعداداتك في المحرر كما في الإصدار 1.0.0، وأضف الصورتين الجديدتين:
+   - أيقونة الموقع: صورة مربعة لا تقل عن 180 × 180 بكسل.
+   - صورة المشاركة الافتراضية: 1200 × 630 بكسل، للصفحات التي لا صورة لها.
+4. عاين الرئيسية ومجموعة ومنتجًا والمدونة ومقالًا والسلة باللغتين، ثم انشر القالب.
 
 ### الإصدار 1.0.0 (2026-11-26)
 

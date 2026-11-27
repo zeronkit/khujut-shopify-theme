@@ -1432,3 +1432,10 @@ body.kj:has(.oh-compare-tray:not([hidden])) { padding-block-end: 6.5rem; }
   .kj .kj-sheet:not(.kj-sheet--log) .kj-row { margin: 0; align-content: start; }
 }
 @media (max-width: 989px) { .kj .kj-sheet .kj-row > .kj-row__act { inline-size: auto; min-inline-size: 0; } }
+/* Phones: text links inside page copy, store policies and the cart head get a 44px tap area from padding that is not painted and does not move the text (negative inline margin, underline kept on the text) */
+@media (max-width: 749px) {
+  .kj .oh-rte a:not([class*="button"]), .kj .shopify-policy__body a, .kj .kj-doc-head__meta a {
+    padding-block: calc((2.75rem - 1.25em) / 2 + 1px); padding-inline: 0.75rem; margin-inline: -0.75rem;
+    background-origin: content-box; background-clip: content-box;
+  }
+}

@@ -1,0 +1,42 @@
+{%- comment -%} Khujut theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  BlogPosting structured data for a blog post: headline, description, image, author, dates, publisher and the blog it belongs to.
+  Params: article, blog
+{%- endcomment -%}
+{%- liquid
+  assign kj_origin = request.origin
+  assign kj_desc = article.excerpt | strip_html | strip_newlines | strip
+  if kj_desc == blank
+    assign kj_desc = article.content | strip_html | strip_newlines | truncatewords: 40
+  endif
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": {{ kj_origin | append: article.url | append: '#article' | json }},
+    "mainEntityOfPage": { "@type": "WebPage", "@id": {{ kj_origin | append: article.url | json }} },
+    "url": {{ kj_origin | append: article.url | json }},
+    "headline": {{ article.title | json }},
+    "description": {{ kj_desc | json }},
+    "articleBody": {{ article.content | strip_html | strip | json }},
+    "inLanguage": {{ request.locale.iso_code | json }},
+    {%- if article.image -%}
+    "image": {{ article.image | image_url: width: 1920 | prepend: 'https:' | json }},
+    {%- endif -%}
+    {%- if article.tags.size > 0 -%}
+    "keywords": {{ article.tags | join: ', ' | json }},
+    {%- endif -%}
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+    "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+    "author": { "@type": "Person", "name": {{ article.author | json }} },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+      {%- if settings.logo_social != blank -%},
+        "logo": { "@type": "ImageObject", "url": {{ settings.logo_social | image_url: width: 600 | prepend: 'https:' | json }} }
+      {%- endif %}
+    },
+    "isPartOf": { "@type": "Blog", "name": {{ blog.title | json }}, "url": {{ kj_origin | append: blog.url | json }} }
+  }
+</script>

@@ -97,6 +97,7 @@
             {%- endfor -%}
           </ol>
           {% render 'pagination', paginate: paginate, style: 'sheet' %}
+          {% render 'kj-list-ld', kind: 'blog', items: blog.articles, offset: paginate.current_offset %}
         {%- endpaginate -%}
       </div>
     </div>

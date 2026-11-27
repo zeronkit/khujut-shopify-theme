@@ -7,7 +7,7 @@
 <p align="center">
 <a href="docs/guide.md"><img alt="Read the guide in English" src="https://img.shields.io/badge/Guide-English-15181B?style=for-the-badge"></a>
 <a href="docs/guide-ar.md"><img alt="Read the guide in Arabic" src="https://img.shields.io/badge/Guide-Arabic-15181B?style=for-the-badge"></a>
-<a href="https://zeronkit.com/downloads/khujut-1.0.0.zip"><img alt="Download Khujut" src="https://img.shields.io/badge/Download-khujut--1.0.0.zip-0A6A4C?style=for-the-badge"></a>
+<a href="https://zeronkit.com/downloads/khujut-1.0.1.zip"><img alt="Download Khujut" src="https://img.shields.io/badge/Download-khujut--1.0.1.zip-0A6A4C?style=for-the-badge"></a>
 </p>
 
 <table><tr><td valign="top" width="50%">
@@ -68,7 +68,10 @@ Khujut Rabu is the village near Baghdad where a small clay jar with a copper cyl
 
 ## Download
 
-- Latest version: [khujut-1.0.0.zip](https://zeronkit.com/downloads/khujut-1.0.0.zip).
+- Latest version: 1.0.1, [khujut-1.0.1.zip](https://zeronkit.com/downloads/khujut-1.0.1.zip).
+- The same zip on GitHub: [Khujut 1.0.1 release](https://github.com/zeronkit/khujut-shopify-theme/releases/tag/v1.0.1).
+- What changed: [CHANGELOG.md](CHANGELOG.md).
+- Setup guide on the website: [English](https://zeronkit.com/khujut-guide/) and [Arabic](https://zeronkit.com/khujut-guide-ar/).
 - In Shopify admin: `Online Store` > `Themes` > `Add theme` > `Upload zip file`.
 
 ## What it does for an electronics store
